@@ -86,21 +86,63 @@
   "macOS - Выгрузка паролей из Keychain (security dump-keychain)": {
     "positive": [
       {"why": "ручной: security действительно печатает пароль Keychain",
-       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_cmdline": "/usr/bin/security find-generic-password -w -s lab-test", "source": "rt-mac"}}
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/usr/bin/security", "columns_cmdline": "/usr/bin/security find-generic-password -w -s lab-test", "source": "rt-mac"}},
+      {"why": "регрессия 21.11: security -g также выводит пароль Keychain",
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/usr/bin/security", "columns_cmdline": "/usr/bin/security find-generic-password -s lab-test -g", "source": "rt-mac"}}
     ],
     "negative": [
       {"why": "ручной: Python обрабатывает PDF со строкой find-generic-password, не вызывая security",
-       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_cmdline": "/usr/bin/python3 export_pdf.py --text find-generic-password", "message": "find-generic-password", "source": "rt-mac"}}
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/usr/bin/python3", "columns_cmdline": "/usr/bin/python3 export_pdf.py --text find-generic-password", "message": "find-generic-password", "source": "rt-mac"}},
+      {"why": "регрессия 21.11: упоминание security -w внутри Bash не является процессом security",
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/bin/bash", "columns_cmdline": "/bin/bash -c 'security find-generic-password -w -s lab-test'", "source": "rt-mac"}},
+      {"why": "регрессия 21.11: security без -w и -g читает метаданные, но не выводит пароль",
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/usr/bin/security", "columns_cmdline": "/usr/bin/security find-generic-password -s lab-test", "source": "rt-mac"}}
+    ]
+  },
+  "macOS - Копирование данных браузера": {
+    "positive": [
+      {"why": "регрессия 21.11: версионный python3.12 работает с базой Login Data",
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/usr/local/bin/python3.12", "columns_cmdline": "/usr/local/bin/python3.12 read.py '/Users/lab/Library/Application Support/Google/Chrome/Default/Login Data'", "source": "rt-mac"}}
+    ],
+    "negative": [
+      {"why": "регрессия 21.11: версионный python3.12 без файлов браузера не должен срабатывать",
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/usr/local/bin/python3.12", "columns_cmdline": "/usr/local/bin/python3.12 export.py --format json", "source": "rt-mac"}}
+    ]
+  },
+  "macOS - Подозрительный процесс открыл TCP-порт": {
+    "positive": [
+      {"why": "регрессия 21.11: python3.12 открыл нестандартный порт",
+       "doc": {"log_type": "macos_osquery", "name": "listening_ports", "columns_name": "python3.12", "columns_port": "18083", "action": "added", "source": "rt-mac"}}
+    ],
+    "negative": [
+      {"why": "регрессия 21.11: исключение порта 443 действует и для python3.12",
+       "doc": {"log_type": "macos_osquery", "name": "listening_ports", "columns_name": "python3.12", "columns_port": "443", "action": "added", "source": "rt-mac"}},
+      {"why": "регрессия 21.11: похожее имя python3.12-helper не является версионным python",
+       "doc": {"log_type": "macos_osquery", "name": "listening_ports", "columns_name": "python3.12-helper", "columns_port": "18083", "action": "added", "source": "rt-mac"}}
+    ]
+  },
+  "macOS - Включение удалённого доступа (SSH, Screen Sharing, ARD)": {
+    "positive": [
+      {"why": "регрессия 21.11: реальный kickstart внутри shell сохраняется под детектом",
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/bin/sh", "columns_cmdline": "/bin/sh -c 'sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate'", "source": "rt-mac"}}
+    ],
+    "negative": [
+      {"why": "регрессия 21.11: URL-кодированный текст поискового запроса не является запуском kickstart",
+       "doc": {"log_type": "macos_osquery", "name": "es_process_events", "columns_path": "/usr/bin/ssh", "columns_cmdline": "ssh lab 'curl http://graylog/api/search/universal/relative?query=kickstart%20-activate'", "source": "rt-mac"}}
     ]
   },
   "LNX - Запуск из /tmp, /dev/shm, /var/tmp": {
     "positive": [
       {"why": "ручной: точное правило сохраняет запуск исполняемого файла из /tmp",
-       "doc": {"audit_type": "EXECVE", "a0": "/tmp/dropper", "source": "rt-linux"}}
+       "doc": {"audit_type": "EXECVE", "a0": "/tmp/dropper", "source": "rt-linux"}},
+      {"why": "регрессия 21.11: версионный интерпретатор python3.12 запускает скрипт из /tmp",
+       "doc": {"audit_type": "EXECVE", "a0": "/usr/bin/python3.12", "a1": "/tmp/lab-test.py", "source": "rt-linux"}}
     ],
     "negative": [
       {"why": "ручной: curl с cookie в /tmp не является запуском программы из /tmp",
-       "doc": {"audit_type": "EXECVE", "a0": "/usr/bin/curl", "a1": "https://example.test", "message": "curl --cookie /tmp/cookies.txt", "source": "rt-linux"}}
+       "doc": {"audit_type": "EXECVE", "a0": "/usr/bin/curl", "a1": "https://example.test", "message": "curl --cookie /tmp/cookies.txt", "source": "rt-linux"}},
+      {"why": "регрессия 21.11: python3.12 с упоминанием /tmp в аргументе не является запуском скрипта оттуда",
+       "doc": {"audit_type": "EXECVE", "a0": "/usr/bin/python3.12", "a1": "-c", "a2": "print('/tmp/lab-test.py')", "source": "rt-linux"}}
     ]
   },
   "LNX - Закрепление через cron": {

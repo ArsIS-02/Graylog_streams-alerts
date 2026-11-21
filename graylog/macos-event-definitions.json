@@ -1523,7 +1523,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(systemsetup.*-setremotelogin[ ]+on|kickstart.*-activate|launchctl[ ]+(load|enable|bootstrap|kickstart).*(com[.]apple[.]screensharing|com[.]openssh[.]sshd)).*/",
+      "query": "log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(systemsetup.*-setremotelogin[ ]+on|kickstart[ ]+.*-activate|launchctl[ ]+(load|enable|bootstrap|kickstart).*(com[.]apple[.]screensharing|com[.]openssh[.]sshd)).*/",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -1542,7 +1542,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "Включён удалённый вход по SSH, общий экран или Remote Desktop. Простые launchctl print не учитываются.\nMITRE ATT&CK. Тактики: Lateral Movement. Техники: T1021.004 SSH.",
+    "description": "Включён удалённый вход по SSH, общий экран или Remote Desktop. Простые launchctl print и URL-кодированный текст диагностических поисковых запросов не учитываются.\nMITRE ATT&CK. Тактики: Lateral Movement. Техники: T1021.004 SSH.",
     "field_spec": {
       "event": {
         "data_type": "string",
@@ -1909,7 +1909,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*w).*/",
+      "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:\"/usr/bin/security\" AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*[wg]).*/",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -1928,7 +1928,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "Команда security выгружает связку ключей или печатает пароль из неё.\nMITRE ATT&CK. Тактики: Credential Access. Техники: T1555.001 Keychain.",
+    "description": "Реальный процесс /usr/bin/security выгружает связку ключей или печатает пароль из неё: dump-keychain либо find-generic-password/find-internet-password с флагом -w или -g. Упоминания команды внутри Bash, Python, SSH и диагностических скриптов не считаются событием.\nMITRE ATT&CK. Тактики: Credential Access. Техники: T1555.001 Keychain.",
     "field_spec": {
       "event": {
         "data_type": "string",
@@ -3393,7 +3393,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "name:es_process_events AND columns_cmdline:/.*(sqlite3|cp|cat|strings|python3?|tar|zip) .*(Login Data|Cookies\\.binarycookies|key4\\.db|logins\\.json|Local State).*/",
+      "query": "name:es_process_events AND columns_cmdline:/.*(sqlite3|cp|cat|strings|python([0-9]+(\\.[0-9]+)?)?|tar|zip) .*(Login Data|Cookies\\.binarycookies|key4\\.db|logins\\.json|Local State).*/",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -3412,7 +3412,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "sqlite3, cp, cat, strings, tar, zip или python, работающие с Login Data, Cookies.binarycookies, key4.db, logins.json, Local State. Видны только команды, чтение файлов самим процессом не видно.\nMITRE ATT&CK. Тактики: Credential Access. Техники: T1555.003 Credentials from Web Browsers.",
+    "description": "sqlite3, cp, cat, strings, tar, zip или python, включая версионные python3.x, работающие с Login Data, Cookies.binarycookies, key4.db, logins.json, Local State. Видны только команды, чтение файлов самим процессом не видно.\nMITRE ATT&CK. Тактики: Credential Access. Техники: T1555.003 Credentials from Web Browsers.",
     "field_spec": {
       "cmdline": {
         "data_type": "string",
@@ -5370,7 +5370,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "name:listening_ports AND (columns_name:(nc OR ncat OR netcat OR python OR python3 OR bash OR sh) AND NOT columns_port:(22 OR 80 OR 443 OR 4000)) AND action:added",
+      "query": "name:listening_ports AND (columns_name:/(nc|ncat|netcat|python([0-9]+(\\.[0-9]+)?)?|bash|sh)/ AND NOT columns_port:(22 OR 80 OR 443 OR 4000)) AND action:added",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -5389,7 +5389,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "nc/ncat/python/bash/sh начал слушать нестандартный порт. Возможен бэкдор или reverse shell.\nMITRE ATT&CK. Тактики: Command and Control. Техники: T1571 Non-Standard Port.",
+    "description": "nc/ncat/python, включая версионные python3.x, bash/sh начал слушать нестандартный порт. Возможен бэкдор или reverse shell.\nMITRE ATT&CK. Тактики: Command and Control. Техники: T1571 Non-Standard Port.",
     "field_spec": {
       "address": {
         "data_type": "string",

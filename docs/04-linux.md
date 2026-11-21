@@ -134,7 +134,7 @@ program:sshd AND message:"Authentication failure"
 
 | Алерт | Что ловит | MITRE | Приоритет |
 |---|---|---|---|
-| LNX - Запуск из /tmp, /dev/shm, /var/tmp | EXECVE из временных каталогов или интерпретатор со скриптом оттуда | T1059.004 | 3 |
+| LNX - Запуск из /tmp, /dev/shm, /var/tmp | EXECVE из временных каталогов или интерпретатор со скриптом оттуда; поддержаны `python`, `python3` и версионные `python3.x` | T1059.004 | 3 |
 | LNX - Вход по SSH из неизвестной сети | Успешный USER_LOGIN с адреса вне таблицы `homelab-subnets` | T1078 | 3 |
 | LNX - Загрузка модуля ядра | init_module, finit_module, modprobe | T1547.006 | 2 |
 | LNX - Закрепление через cron | Запись в каталоги и файлы cron | T1053.003 | 2 |

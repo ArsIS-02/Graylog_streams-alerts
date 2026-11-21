@@ -152,7 +152,8 @@ BI.ZONE Triage (процессы, сеть, autoruns, baseline). О нём — �
 | Отключение межсетевого экрана | `socketfilterfw --set… off`, `pfctl -d/-F/-f/-e` | T1686 | 3 |
 | Загрузка launchd-задания | `launchctl load/bootstrap/submit`, кроме Apple и своих служб | T1569.001 | 2 |
 | Скачивание и запуск (curl \| sh) | `curl … \| sh`, `bash -c "$(curl …)"` | T1059.004 | 3 |
-| Копирование данных браузера | `sqlite3`, `cp`, `tar` и др. с Login Data, Cookies, key4.db | T1555.003 | 3 |
+| Копирование данных браузера | `sqlite3`, `cp`, `tar`, `python`, включая `python3.x`, и др. с Login Data, Cookies, key4.db | T1555.003 | 3 |
+| Подозрительный процесс открыл TCP-порт | `nc`, `ncat`, `python`, включая `python3.x`, `bash`, `sh`; стандартные порты 22, 80, 443 и 4000 исключены | T1571 | 3 |
 | Очистка журналов | `log erase`, `rm` в /var/log, `killall syslogd` | T1070.002 | 3 |
 | Передача данных наружу | `scp`, `rsync`, `nc`, `socat` на адрес вне частных сетей | T1048 | 2 |
 | Подмена библиотек | `DYLD_INSERT_LIBRARIES` | T1574.006 | 3 |
@@ -196,10 +197,10 @@ BI.ZONE Triage (процессы, сеть, autoruns, baseline). О нём — �
 | Снятие карантина вне Applications | `xattr -d … quarantine`, `spctl --master-disable`; `/Applications` и hostdeck-agent исключены | 2 | 1 |
 | Отключение SIP | `csrutil disable` | 3 | 0 |
 | Доверенный корневой сертификат | `security add-trusted-cert`; свой caddy-root исключён | 3 | 0 |
-| Выгрузка Keychain | `security dump-keychain`, `find-generic-password -w` | 3 | 0 |
+| Выгрузка Keychain | Реальный `/usr/bin/security`: `dump-keychain`, `find-generic-password` и `find-internet-password` с `-w` или `-g`; упоминания внутри других процессов исключены | 3 | 0 |
 | Поддельное окно пароля | `osascript … hidden answer` | 2 | 0 |
 | Новая учётная запись | `dscl . -create /Users`, `sysadminctl -addUser`, `Hide500Users` | 3 | 0 |
-| Включение удалённого доступа | `systemsetup -setremotelogin on`, `kickstart -activate`, `launchctl load` для screensharing и sshd | 3 | 0 |
+| Включение удалённого доступа | `systemsetup -setremotelogin on`, `kickstart -activate`, `launchctl load` для screensharing и sshd; URL-кодированный текст диагностических поисков исключён | 3 | 0 |
 | Конфигурационный профиль | `profiles install` | 3 | 0 |
 | Расширения ядра и системы | `kextload`, `kmutil load`, `systemextensionsctl install`; служебный `logkextloadsd` исключён | 2 | 0 |
 | Смена DNS и прокси | `networksetup -setdnsservers`, `-setwebproxy` и др. | 2 | 0 |

@@ -1991,7 +1991,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "audit_type:EXECVE AND (a0:/\\/(tmp|dev\\/shm|var\\/tmp)\\/.*/ OR (a0:/(.*\\/)?(sh|bash|dash|python3?|perl)/ AND a1:/\\/(tmp|dev\\/shm|var\\/tmp)\\/.*/ AND NOT a1:/\\/tmp\\/execute-.*\\.sh/))",
+      "query": "audit_type:EXECVE AND (a0:/\\/(tmp|dev\\/shm|var\\/tmp)\\/.*/ OR (a0:/(.*\\/)?(sh|bash|dash|python([0-9]+(\\.[0-9]+)?)?|perl)/ AND a1:/\\/(tmp|dev\\/shm|var\\/tmp)\\/.*/ AND NOT a1:/\\/tmp\\/execute-.*\\.sh/))",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -2010,7 +2010,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "EXECVE: программа запущена из /tmp, /dev/shm или /var/tmp, либо интерпретатор (sh, bash, dash, python, perl) исполняет оттуда скрипт. Скрипты Wazuh `execute-*.sh` исключены. Так обычно стартуют загруженные эксплойты и майнеры.\nMITRE ATT&CK. Тактики: Execution, Stealth. Техники: T1059.004 Unix Shell.",
+    "description": "EXECVE: программа запущена из /tmp, /dev/shm или /var/tmp, либо интерпретатор (sh, bash, dash, python, включая версионные python3.x, perl) исполняет оттуда скрипт. Скрипты Wazuh `execute-*.sh` исключены. Так обычно стартуют загруженные эксплойты и майнеры.\nMITRE ATT&CK. Тактики: Execution, Stealth. Техники: T1059.004 Unix Shell.",
     "field_spec": {
       "audit_key": {
         "data_type": "string",

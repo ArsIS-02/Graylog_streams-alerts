@@ -479,9 +479,9 @@ auditd на RED OS; поток RedOS auditd Logs. Правил: 50. Сортир
 | Вход по SSH из неизвестной сети | высокий | RedOS auditd Logs<br>auditd USER_LOGIN | Успешный вход по SSH (USER_LOGIN) с адреса вне справочника homelab-subnets (поле src_zone не заполнено). Требует pipeline «homelab: linux enrichment»: он достаёт IP из addr= и ищет сеть… | каждое событие | Initial Access | `T1078` Valid Accounts<br>`T1021.004` |
 | Добавление SSH-ключа в authorized_keys | высокий | RedOS auditd Logs | Запись в файл authorized_keys. Возможно добавление SSH-ключа для постоянного доступа. Проверьте, кто изменил файл и легитимен ли ключ. | число событий > 0 за 5 мин, группировка по source | Persistence | `T1098.004` SSH Authorized Keys |
 | Добавление/удаление пользователя | высокий | RedOS auditd Logs<br>auditd ADD_USER, auditd DEL_USER | На хосте успешно добавлен или удалён локальный пользователь. В исходных сообщениях: учётка и инициатор (auid). | число событий > 0 за 5 мин, группировка по source | Persistence | `T1136.001` Local Account |
-| Запуск из /tmp, /dev/shm, /var/tmp | высокий | RedOS auditd Logs<br>auditd EXECVE | EXECVE: программа запущена из /tmp, /dev/shm или /var/tmp, либо интерпретатор (sh, bash, dash, python, perl) исполняет оттуда скрипт. Скрипты Wazuh `execute-*.sh` исключены. Так обычно… | каждое событие | Execution | `T1059.004` Unix Shell<br>`T1036` |
+| Запуск из /tmp, /dev/shm, /var/tmp | высокий | RedOS auditd Logs<br>auditd EXECVE | EXECVE: программа запущена из /tmp, /dev/shm или /var/tmp, либо интерпретатор (sh, bash, dash, python, включая версионные python3.x, perl) исполняет оттуда скрипт. Скрипты Wazuh… | каждое событие | Execution | `T1059.004` Unix Shell<br>`T1036` |
 | Затирание следов (shred, history, truncate логов) | высокий | RedOS auditd Logs<br>auditd EXECVE | Уничтожение файлов через shred, работа с .bash_history или обрезка логов в /var/log. Типичное заметание следов после атаки. | каждое событие | Stealth | `T1070` Indicator Removal<br>`T1070.003`, `T1685.006` |
-| Изменение /etc/passwd, shadow, group | высокий | RedOS auditd Logs<br>auditd SYSCALL, ключ identity_modification, etcpasswd, etcgroup, opasswd | Запись или смена атрибутов файлов учётных записей (/etc/passwd, /etc/shadow, /etc/group, /etc/security/opasswd) вне штатных служб. Возможно создание скрытой учётки или смена пароля. | каждое событие | Persistence | `T1098` Account Manipulation |
+| Изменение /etc/passwd, shadow, group | высокий | RedOS auditd Logs<br>auditd SYSCALL, ключ identity_modification, etcpasswd, etcgroup, … | Запись или смена атрибутов файлов учётных записей (/etc/passwd, /etc/shadow, /etc/group, /etc/security/opasswd) вне штатных служб. Возможно создание скрытой учётки или смена пароля. | каждое событие | Persistence | `T1098` Account Manipulation |
 | Изменение sshd_config | высокий | RedOS auditd Logs<br>auditd SYSCALL, ключ sshd | Изменение конфигурации SSH-сервера. Возможны включение входа root, паролей или подмена AuthorizedKeysFile. | каждое событие | Defense Impairment | `T1556` Modify Authentication Process |
 | Массовое удаление файлов (200+ за 5 мин) | высокий | RedOS auditd Logs<br>auditd SYSCALL, ключ file_deletion | Один процесс удалил 200 и более файлов за 5 минут (обычный максимум в лаборатории около 30). Так выглядит затирание данных или шифровальщик. | число событий ≥ 200 за 5 мин, группировка по source, exe | Impact | `T1485` Data Destruction<br>`T1070.004` |
 | Обратная оболочка (/dev/tcp) | высокий | RedOS auditd Logs<br>auditd EXECVE | В командной строке использован /dev/tcp — типичный приём reverse shell в bash. | каждое событие | Execution | `T1059.004` Unix Shell |
@@ -525,11 +525,6 @@ auditd на RED OS; поток RedOS auditd Logs. Правил: 50. Сортир
 | Разведка (id, whoami) | низкий | RedOS auditd Logs<br>auditd SYSCALL, ключ recon | Запуск команд разведки системы. Сами по себе безобидны, важны в связке с другими событиями. | каждое событие | Discovery | `T1033` System Owner/User Discovery |
 | Ручная смена системного времени | низкий | RedOS auditd Logs<br>auditd PROCTITLE | Время вручную изменено. Сбивает корреляцию событий. | каждое событие; повтор не чаще раза в 1 ч | Stealth | `T1070` Indicator Removal |
 
-### Проверка отключённых PATH-дублей (21.11.2026)
-
-- **Cron:** comment-only файл в `/etc/cron.d` дал 3 SYSCALL с `cron_persistence` и 3 срабатывания активного правила. Старый запрос `audit AND PATH AND cron` тестовые PATH-записи не вернул; правило `AUDIT - Изменение расписаний cron` оставлено отключённым.
-- **Учётные записи:** `useradd`, `usermod`, `userdel` временной записи дали 6 SYSCALL с `identity_modification` и 6 срабатываний активного правила. PATH-записи тех же изменений присутствуют; правило `AUDIT - Изменение файлов учётных записей` оставлено отключённым как дубль. Тестовые файл и пользователь удалены.
-
 <details><summary>Запросы Graylog (очищенные)</summary>
 
 **LNX - Брутфорс SSH (5+ неудачных входов за 5 мин)**
@@ -565,7 +560,7 @@ message:"authorized_keys" AND (message:"CREATE" OR message:"write")
 **LNX - Запуск из /tmp, /dev/shm, /var/tmp**
 
 ```
-audit_type:EXECVE AND (a0:/\/(tmp|dev\/shm|var\/tmp)\/.*/ OR (a0:/(.*\/)?(sh|bash|dash|python3?|perl)/ AND a1:/\/(tmp|dev\/shm|var\/tmp)\/.*/ AND NOT a1:/\/tmp\/execute-.*\.sh/))
+audit_type:EXECVE AND (a0:/\/(tmp|dev\/shm|var\/tmp)\/.*/ OR (a0:/(.*\/)?(sh|bash|dash|python([0-9]+(\.[0-9]+)?)?|perl)/ AND a1:/\/(tmp|dev\/shm|var\/tmp)\/.*/ AND NOT a1:/\/tmp\/execute-.*\.sh/))
 ```
 
 **LNX - Затирание следов (shred, history, truncate логов)**
@@ -840,13 +835,13 @@ osquery Endpoint Security и unified log; поток MacOS Logs. Правил: 5
 
 | Правило | Приоритет | Источник логов | Что проверяет | Корреляция | Тактика | Техника |
 |---|---|---|---|---|---|---|
-| Включение удалённого доступа (SSH, Screen Sharing, ARD) | высокий | MacOS Logs<br>osquery es_process_events | Включён удалённый вход по SSH, общий экран или Remote Desktop. Простые launchctl print не учитываются. | каждое событие; повтор не чаще раза в 1 ч | Lateral Movement | `T1021.004` SSH<br>`T1021.005` |
+| Включение удалённого доступа (SSH, Screen Sharing, ARD) | высокий | MacOS Logs<br>osquery es_process_events | Включён удалённый вход по SSH, общий экран или Remote Desktop. Простые launchctl print и URL-кодированный текст диагностических поисковых запросов не учитываются. | каждое событие; повтор не чаще раза в 1 ч | Lateral Movement | `T1021.004` SSH<br>`T1021.005` |
 | Вмешательство в TCC | высокий | MacOS Logs<br>osquery es_process_events | Сброс разрешений приватности (tccutil) или прямой доступ к базе TCC.db. | каждое событие | Privilege Escalation | `T1548.006` TCC Manipulation |
 | Выгрузка паролей из Keychain | высокий | MacOS Logs<br>osquery es_process_events | Команда security читает пароли из Keychain (dump-keychain, find-generic-password, find-internet-password). Типично для стилеров. | ОТКЛЮЧЕНО; каждое событие | Credential Access | `T1555.001` Keychain |
-| Выгрузка паролей из Keychain (security dump-keychain) | высокий | MacOS Logs<br>osquery es_process_events | Команда security выгружает связку ключей или печатает пароль из неё. | каждое событие; повтор не чаще раза в 1 ч | Credential Access | `T1555.001` Keychain |
+| Выгрузка паролей из Keychain (security dump-keychain) | высокий | MacOS Logs<br>osquery es_process_events | Реальный процесс /usr/bin/security выгружает связку ключей или печатает пароль из неё: dump-keychain либо find-generic-password/find-internet-password с флагом -w или -g. Упоминания… | каждое событие; повтор не чаще раза в 1 ч | Credential Access | `T1555.001` Keychain |
 | Изменение /etc/sudoers | высокий | MacOS Logs<br>osquery file_events | Изменён файл /etc/sudoers, задающий права суперпользователя. Возможна эскалация привилегий. | число событий > 0 за 5 мин, группировка по source | Privilege Escalation | `T1548.003` Sudo and Sudo Caching |
 | Изменение базы авторизации (authorizationdb) | высокий | MacOS Logs<br>osquery es_process_events | security authorizationdb: правка прав на системные действия. Позволяет выполнять привилегированные операции без пароля. | каждое событие | Privilege Escalation | `T1548` Abuse Elevation Control Mechanism |
-| Копирование данных браузера | высокий | MacOS Logs<br>osquery es_process_events | sqlite3, cp, cat, strings, tar, zip или python, работающие с Login Data, Cookies.binarycookies, key4.db, logins.json, Local State. Видны только команды, чтение файлов самим процессом не… | каждое событие | Credential Access | `T1555.003` Credentials from Web Browsers |
+| Копирование данных браузера | высокий | MacOS Logs<br>osquery es_process_events | sqlite3, cp, cat, strings, tar, zip или python, включая версионные python3.x, работающие с Login Data, Cookies.binarycookies, key4.db, logins.json, Local State. Видны только команды,… | каждое событие | Credential Access | `T1555.003` Credentials from Web Browsers |
 | Новый/изменённый plist в автозагрузке | высокий | MacOS Logs<br>osquery file_events | Создан, изменён или удалён plist в LaunchDaemons/LaunchAgents (кроме com.apple.*). Типичный способ закрепления (persistence). | число событий > 0 за 5 мин, группировка по source | Persistence | `T1543.004` Launch Daemon<br>`T1543.001` |
 | Обратная оболочка (/dev/tcp, pty.spawn) | высокий | MacOS Logs<br>osquery es_process_events | В командной строке /dev/tcp, pty.spawn или socket.socket — признаки reverse shell. | каждое событие | Execution | `T1059.004` Unix Shell |
 | Отключение SIP (csrutil disable) | высокий | MacOS Logs<br>osquery es_process_events | Запрошено отключение защиты целостности системы (SIP). | каждое событие; повтор не чаще раза в 1 ч | Defense Impairment | `T1685` Disable or Modify Tools |
@@ -855,7 +850,7 @@ osquery Endpoint Security и unified log; поток MacOS Logs. Правил: 5
 | Очистка журналов | высокий | MacOS Logs<br>osquery es_process_events | log erase, log config, rm в /var/log или diagnostics, killall syslogd, truncate логов. Так заметают следы. | каждое событие | Stealth | `T1070.002` Clear Linux or Mac System Logs<br>`T1070` |
 | Подключено мобильное устройство (не Apple) | высокий | MacOS Logs<br>журнал macos_wifi_usb | По USB подключено мобильное устройство не Apple (isApple N). Возможна попытка первоначального доступа. | каждое событие | Initial Access | `T1200` Hardware Additions |
 | Подмена библиотек (DYLD_INSERT_LIBRARIES) | высокий | MacOS Logs<br>osquery es_process_events | DYLD_INSERT_LIBRARIES в окружении или командной строке процесса: внедрение динамической библиотеки. | каждое событие | Persistence | `T1574.006` Dynamic Linker Hijacking |
-| Подозрительный процесс открыл TCP-порт | высокий | MacOS Logs<br>osquery listening_ports | nc/ncat/python/bash/sh начал слушать нестандартный порт. Возможен бэкдор или reverse shell. | каждое событие | Command and Control | `T1571` Non-Standard Port |
+| Подозрительный процесс открыл TCP-порт | высокий | MacOS Logs<br>osquery listening_ports | nc/ncat/python, включая версионные python3.x, bash/sh начал слушать нестандартный порт. Возможен бэкдор или reverse shell. | каждое событие | Command and Control | `T1571` Non-Standard Port |
 | Скачивание и запуск (curl \| sh) | высокий | MacOS Logs<br>osquery es_process_events | curl или wget с конвейером в sh, bash, zsh либо bash -c "$(curl …)". Типичный способ запустить загруженный скрипт без файла. | каждое событие | Execution | `T1059.004` Unix Shell<br>`T1105` |
 | Создана учётная запись (dscl, sysadminctl) | высокий | MacOS Logs<br>osquery es_process_events | Создана локальная учётная запись или скрыты учётные записи с экрана входа. | каждое событие; повтор не чаще раза в 1 ч | Persistence | `T1136.001` Local Account |
 | Уничтожение резервных копий или дисков (tmutil, diskutil) | высокий | MacOS Logs<br>osquery es_process_events | Удалены резервные копии Time Machine или стёрт диск. | каждое событие; повтор не чаще раза в 1 ч | Impact | `T1490` Inhibit System Recovery<br>`T1485` |
@@ -896,7 +891,7 @@ osquery Endpoint Security и unified log; поток MacOS Logs. Правил: 5
 **macOS - Включение удалённого доступа (SSH, Screen Sharing, ARD)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(systemsetup.*-setremotelogin[ ]+on|kickstart.*-activate|launchctl[ ]+(load|enable|bootstrap|kickstart).*(com[.]apple[.]screensharing|com[.]openssh[.]sshd)).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(systemsetup.*-setremotelogin[ ]+on|kickstart[ ]+.*-activate|launchctl[ ]+(load|enable|bootstrap|kickstart).*(com[.]apple[.]screensharing|com[.]openssh[.]sshd)).*/
 ```
 
 **macOS - Вмешательство в TCC**
@@ -914,7 +909,7 @@ name:es_process_events AND message:("dump-keychain" OR "find-generic-password" O
 **macOS - Выгрузка паролей из Keychain (security dump-keychain)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*w).*/
+log_type:macos_osquery AND name:es_process_events AND columns_path:"/usr/bin/security" AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*[wg]).*/
 ```
 
 **macOS - Изменение /etc/sudoers**
@@ -932,7 +927,7 @@ name:es_process_events AND columns_cmdline:/.*authorizationdb[ \t]+write.*/
 **macOS - Копирование данных браузера**
 
 ```
-name:es_process_events AND columns_cmdline:/.*(sqlite3|cp|cat|strings|python3?|tar|zip) .*(Login Data|Cookies\.binarycookies|key4\.db|logins\.json|Local State).*/
+name:es_process_events AND columns_cmdline:/.*(sqlite3|cp|cat|strings|python([0-9]+(\.[0-9]+)?)?|tar|zip) .*(Login Data|Cookies\.binarycookies|key4\.db|logins\.json|Local State).*/
 ```
 
 **macOS - Новый/изменённый plist в автозагрузке**
@@ -986,7 +981,7 @@ name:es_process_events AND (columns_env:/.*DYLD_INSERT_LIBRARIES.*/ OR columns_c
 **macOS - Подозрительный процесс открыл TCP-порт**
 
 ```
-name:listening_ports AND (columns_name:(nc OR ncat OR netcat OR python OR python3 OR bash OR sh) AND NOT columns_port:(22 OR 80 OR 443 OR 4000)) AND action:added
+name:listening_ports AND (columns_name:/(nc|ncat|netcat|python([0-9]+(\.[0-9]+)?)?|bash|sh)/ AND NOT columns_port:(22 OR 80 OR 443 OR 4000)) AND action:added
 ```
 
 **macOS - Скачивание и запуск (curl | sh)**
