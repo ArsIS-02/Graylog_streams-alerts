@@ -1,0 +1,9 @@
+// description: Сохраняет шестнадцатеричный Windows FILETIME в строковом поле и удаляет исходное поле, конфликтующее с date mapping OpenSearch.
+rule "Windows: Preserve hex ProcessCreationTime"
+when
+  has_field("ProcessCreationTime")
+  AND starts_with(to_string($message.ProcessCreationTime), "0x")
+then
+  set_field("win_process_creation_time_hex", to_string($message.ProcessCreationTime));
+  remove_field("ProcessCreationTime");
+end

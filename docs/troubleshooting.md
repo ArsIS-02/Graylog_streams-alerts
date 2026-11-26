@@ -459,16 +459,17 @@ OpenSearch теперь не стартует вовсе, а не пытаетс
 ## 20. `Document contains at least one immense term` в ошибках индексации
 
 **Симптом:** растёт счётчик failed indexing attempts (System → Overview → Indexer failures),
-в тексте ошибки `immense term in field="eventMessage"` (или `columns_cmdline`) и «longer than
-the max length 32766».
+в тексте ошибки `immense term in field="eventMessage"`, `columns` или `columns_cmdline` и
+«longer than the max length 32766».
 
 **Причина:** значение поля с типом keyword не может быть длиннее 32766 байт. Бывает у `eventMessage`
-в unified log macOS и у командной строки osquery (`columns_cmdline`): иногда приходят целые
+в unified log macOS и у полей osquery `columns` / `columns_cmdline`: иногда приходят целые
 простыни. Такой документ индекс отбрасывает целиком.
 
 **Решение:** обрезать значение правилом pipeline до отправки в индекс. Предел с запасом на
-UTF-8 (до 4 байт на символ): 6000 символов для `eventMessage` и 8000 для `columns_cmdline`.
-Правило оставляет пометку `eventMessage_truncated=true`, чтобы обрезанные сообщения можно было найти:
+UTF-8 (до 4 байт на символ): 6000 символов для `eventMessage` и 8000 для `columns` и
+`columns_cmdline`. Правила оставляют пометки `eventMessage_truncated`, `columns_truncated` и
+`columns_cmdline_truncated`, чтобы обрезанные сообщения можно было найти:
 
 ```
 rule "macos: обрезать слишком длинный eventMessage"
@@ -481,8 +482,12 @@ then
 end
 ```
 
-Оба правила и порядок подключения лежат в [graylog/pipelines](../graylog/pipelines/README.md).
-Правило ставят в **последнюю** стадию pipeline, после правил, которые это поле создают или меняют.
+Все три правила и порядок подключения лежат в [graylog/pipelines](../graylog/pipelines/README.md).
+`columns` и `columns_cmdline` обрабатываются в стадии 0, `eventMessage` — в **последней** стадии,
+после правил, которые это поле создают или меняют.
+
+26.11.2026 проверено реальной индексацией macOS-события с полями длиной более 9000 символов:
+значения сокращены до 8000, установлены флаги усечения, новых ошибок индексации нет.
 
 Счётчик ошибок сам не обнуляется. Старые записи хранятся в коллекции `index_failures` MongoDB (она
 ограничена по размеру, поэтому со временем старые вытесняются новыми).
@@ -585,3 +590,43 @@ IP, и проверка по Lookup Table не находила ключ.
 **Решение:** поставить правило в стадию позднее той, где нужное поле готово. В примере с
 [Lookup Table](../graylog/pipelines/README.md) это стадия 2. Поменять номер можно в самом
 pipeline (`stage 2 match pass`); сообщения, пришедшие после правки, обрабатываются уже по новому порядку.
+
+Это относится и к правилам внутри одного pipeline: условия правил одной стадии оцениваются до
+выполнения их действий. Если второе правило читает поле, которое создаёт первое, их нужно разнести
+по разным стадиям. Пример — обработка FILETIME в следующем разделе.
+
+---
+
+## 24. Windows `ProcessCreationTime`: `failed to parse field ... of type [date]`
+
+**Симптом:** Sysmon-событие не индексируется, в System → Overview → Indexer failures ошибка
+`failed to parse field [ProcessCreationTime] of type [date]`, а в preview значение выглядит как
+`0x1dd7c882ef64f8d`.
+
+**Причина:** Winlogbeat передаёт время создания процесса в шестнадцатеричном Windows FILETIME,
+а в mapping OpenSearch поле `ProcessCreationTime` уже имеет тип `date`. HEX-строка не соответствует
+ни `strict_date_optional_time`, ни `epoch_millis`, поэтому OpenSearch отбрасывает весь документ.
+
+**Решение:** два правила из [graylog/pipelines](../graylog/pipelines/README.md), подключённые
+к `Windows Logs` в разные стадии:
+
+1. **Стадия 0 — `Windows: Preserve hex ProcessCreationTime`.** Сохраняет исходное значение в
+   `win_process_creation_time_hex` и удаляет конфликтующее `ProcessCreationTime`.
+2. **Стадия 1 — `Windows: Convert hex FILETIME to ISO`.** Преобразует сохранённый FILETIME и добавляет:
+   - `win_process_creation_time` — ISO 8601 в UTC;
+   - `win_process_creation_time_epoch_ms` — миллисекунды Unix epoch.
+
+Исходный HEX остаётся доступным для проверки. Раздельные стадии обязательны: во второй стадии
+правило уже видит поле, созданное в первой.
+
+Проверка 26.11.2026 на реальном GELF-событии:
+
+```text
+win_process_creation_time_hex:      0x1dd7c882ef64f8d
+win_process_creation_time:          2026-11-25T02:53:43.627Z
+win_process_creation_time_epoch_ms: 1795575223627
+ProcessCreationTime:                отсутствует
+```
+
+ISO и epoch ms совпали с независимым расчётом FILETIME, событие проиндексировалось, новых ошибок
+нет. Старые записи Indexer failures этим исправлением не удаляются.

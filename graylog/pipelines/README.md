@@ -1,6 +1,6 @@
 # Правила pipeline
 
-Правила, которые в лаборатории работают на сервере Graylog 7.2.1. Здесь они лежат файлами,
+Правила, которые в лаборатории работают на сервере Graylog 7.2.2. Здесь они лежат файлами,
 чтобы их можно было восстановить на новом сервере и не вспоминать, что где менялось.
 
 Текст каждого правила в этом каталоге совпадает с боевым. Сверено с работающим Graylog.
@@ -18,11 +18,14 @@
 | `inventory-host-os-hostdeck.rule`, `inventory-host-os-homerepo.rule`, `inventory-host-profile.rule`, `inventory-windows-src-host-hostdeck.rule`, `inventory-windows-src-host-homerepo.rule` | `inventory: …` | Подставляют `host_os`, `host_profile` и `src_host` из инвентаря HostDeck и HomeRepo (таблицы `hostdeck-*`, `homerepo-*`, DSV по HTTP), только если ручные справочники молчат; глава 21 | отдельный pipeline `inventory: fallback`, стадии 3 (HostDeck) и 4 (HomeRepo); те же потоки, что у `homelab: host info` |
 | `lookup-trusted-hosts-flag.rule` | `homelab: пометить доверенные хосты` | Ставит `trusted_host=true`, если хост есть в Lookup Table (см. ниже) | отдельный pipeline `homelab: trusted hosts`, стадия 2, поток Collectors |
 | `macos-truncate-cmdline.rule` | `macos: обрезать слишком длинный cmdline` | Командная строка osquery длиннее 32766 байт отбрасывается индексом ([п. 20](../../docs/troubleshooting.md)) | `macOS Log Processing`, стадия 0 |
+| `macos-truncate-columns.rule` | `macos: обрезать слишком длинный columns` | То же для исходного поля `columns`; ставит `columns_truncated=true` ([п. 20](../../docs/troubleshooting.md)) | `macOS Log Processing`, стадия 0 |
 | `macos-truncate-eventmessage.rule` | `macos: обрезать слишком длинный eventMessage` | То же для `eventMessage` ([п. 20](../../docs/troubleshooting.md)) | `macOS Log Processing`, стадия 2, в конце |
+| `windows-preserve-process-creation-time.rule` | `Windows: Preserve hex ProcessCreationTime` | Сохраняет HEX FILETIME в `win_process_creation_time_hex` и убирает конфликт с date mapping ([п. 24](../../docs/troubleshooting.md)) | `Windows Logs`, стадия 0 |
+| `windows-convert-filetime-iso.rule` | `Windows: Convert hex FILETIME to ISO` | Добавляет ISO UTC и epoch ms, сохраняя исходный HEX ([п. 24](../../docs/troubleshooting.md)) | `Windows Logs`, стадия 1 |
 
-Правила самих Маков (`macOS 00` … `macOS 08`), Windows, Keenetic и FreeIPA сюда не входят: они
-описаны в главах 3, 5 и 6, а правила `collectors: source <имя Мака>` привязаны к идентификатору
-агента и у каждого свои.
+Базовые правила Маков (`macOS 00` … `macOS 08`), остальные правила Windows, Keenetic и FreeIPA
+сюда не входят: они описаны в главах 3, 5 и 6, а правила `collectors: source <имя Мака>`
+привязаны к идентификатору агента и у каждого свои.
 
 ## Как восстановить
 
@@ -113,6 +116,9 @@ TicketBridge по отдельной явной карте fallback hostname. А
 
 - Правила, меняющие поле (`abbreviate`, `set_field`), ставят **после** тех, что это поле
   создают. Обрезку `eventMessage` поэтому поставили в последнюю стадию macOS-pipeline.
+- Если правило читает поле, созданное другим правилом, одной стадии недостаточно: условия всех
+  правил стадии оцениваются до выполнения их действий. Поэтому сохранение Windows FILETIME находится
+  в стадии 0, а преобразование в ISO — в стадии 1.
 - Режим стадии (`match all`, `match either`, `match pass`) определяет только то, перейдёт ли
   обработка к следующей стадии. Правила, у которых условие сработало, выполняются в любом
   режиме. В лаборатории `Container logs` и `macOS Log Processing` работают в режиме `either`,

@@ -1,0 +1,15 @@
+// description: Преобразует сохранённый Windows FILETIME (100-нс интервалы с 1601-01-01 UTC) в ISO UTC и epoch milliseconds; исходный HEX сохраняется.
+rule "Windows: Convert hex FILETIME to ISO"
+when
+  has_field("win_process_creation_time_hex")
+  AND starts_with(to_string($message.win_process_creation_time_hex), "0x")
+then
+  let padded = "0" + substring(to_string($message.win_process_creation_time_hex), 2);
+  let hex = substring(padded, length(padded) - 16);
+  let b = hex_to_decimal_byte_list(hex);
+  let filetime = to_long(list_get(b, 0)) * 72057594037927936 + to_long(list_get(b, 1)) * 281474976710656 + to_long(list_get(b, 2)) * 1099511627776 + to_long(list_get(b, 3)) * 4294967296 + to_long(list_get(b, 4)) * 16777216 + to_long(list_get(b, 5)) * 65536 + to_long(list_get(b, 6)) * 256 + to_long(list_get(b, 7));
+  let epoch_ms = to_long(filetime / 10000) - 11644473600000;
+  let dt = parse_unix_milliseconds(epoch_ms, "UTC");
+  set_field("win_process_creation_time", format_date(dt, "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", "UTC"));
+  set_field("win_process_creation_time_epoch_ms", epoch_ms);
+end

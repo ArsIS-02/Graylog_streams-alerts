@@ -1,0 +1,9 @@
+// description: Исходное поле columns osquery также может превышать предел OpenSearch 32766 байт; columns_cmdline обрабатывается отдельным правилом.
+rule "macos: обрезать слишком длинный columns"
+when
+  has_field("columns")
+  AND length(to_string($message.columns)) > 8000
+then
+  set_field("columns", abbreviate(to_string($message.columns), 8000));
+  set_field("columns_truncated", true);
+end
