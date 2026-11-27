@@ -678,6 +678,28 @@
    "techniques": null
   },
   {
+   "title": "FREEIPA - Сбой Winbind или доверия AD",
+   "priority": 3,
+   "streams": [
+    "FreeIPA Logs"
+   ],
+   "notifications": [
+    "GLPI Ticket (TicketBridge)",
+    "Mail.ru Alert FreeIPA"
+   ],
+   "state": "ENABLED",
+   "description": "Heartbeat с IPA-сервера выявил сбой SMB/Winbind, проверки секрета доверия, доступности доверенного домена или одну из известных ошибок Samba 4.23 в свежем журнале. Нормальные проверки имеют trust_status=OK и алерт не создают. Порядок восстановления: https://<домен>/rules/art-freeipa-ad-trust-06",
+   "query": "application_name:freeipa_trust_monitor AND message:\"trust_status=ERROR\"",
+   "group_by": [],
+   "condition": null,
+   "aggregated": false,
+   "window_min": 5.0,
+   "grace_min": 60.0,
+   "tactic": "Defense Impairment",
+   "technique": "T1685 Disable or Modify Tools",
+   "techniques": "T1685"
+  },
+  {
    "title": "FREEIPA - Успешный вход в веб-интерфейс",
    "priority": 1,
    "streams": [

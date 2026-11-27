@@ -475,6 +475,7 @@ BI.ZONE Triage присылает не события, а **снимки сос�
 | Массовая выгрузка из LDAP | журнал доступа 389: `nentries` из трёх и более цифр | 2 | 0 |
 | Успешный вход в веб-интерфейс | `login_password … 200`; входов около десяти в месяц | 1 | 10 |
 | Остановка служб IPA на сервере | `SERVICE_STOP` для krb5kdc, kadmin, httpd, dirsrv, pki, named, ipa (поток auditd, хост `server`) | 3 | 0 |
+| Сбой Winbind или доверия AD | heartbeat `freeipa_trust_monitor`: SMB/Winbind, `wbinfo -t`, доступность доменов и сигнатуры Samba 4.23; `trust_status=ERROR` | 3 | synthetic-тест |
 | Сбои certmonger | «Cannot contact», `CA_UNREACHABLE`, `NEED_GUIDANCE`, `CA_REJECTED`; повтор раз в сутки | 2 | 20 |
 | Прямое изменение атрибутов в каталоге 389 | `nsAccountLock`, `userPassword`, `krbPrincipalKey` в журнале аудита | 2 | 0 |
 
