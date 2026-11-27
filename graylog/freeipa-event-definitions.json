@@ -1981,7 +1981,7 @@
       "host"
     ],
     "notification_settings": {
-      "grace_period_ms": 3600000,
+      "grace_period_ms": 28800000,
       "backlog_size": 5
     },
     "notifications": [

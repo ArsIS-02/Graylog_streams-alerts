@@ -694,7 +694,7 @@
    "condition": null,
    "aggregated": false,
    "window_min": 5.0,
-   "grace_min": 60.0,
+   "grace_min": 480.0,
    "tactic": "Defense Impairment",
    "technique": "T1685 Disable or Modify Tools",
    "techniques": "T1685"
