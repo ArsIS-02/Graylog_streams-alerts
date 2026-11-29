@@ -55,6 +55,16 @@
     "source": "rule \"keenetic: lockout ban IP\"\nwhen\n  contains(to_string($message.message), \"Netfilter::Lockout::Manager\")\n  AND regex(\"Lockout::Manager: .([A-Za-z]+).: (ban|unban) remote host ([0-9a-fA-F:.]*[0-9a-fA-F])\", to_string($message.message)).matches == true\nthen\n  let m = regex(\"Lockout::Manager: .([A-Za-z]+).: (ban|unban) remote host ([0-9a-fA-F:.]*[0-9a-fA-F])\", to_string($message.message));\n  set_field(\"kn_lockout_service\", to_string(m[\"0\"]));\n  set_field(\"kn_lockout_action\", to_string(m[\"1\"]));\n  set_field(\"kn_ban_ip\", to_string(m[\"2\"]));\nend"
   },
   {
+    "title": "Keenetic: Wireguard Failed",
+    "description": "Parse Wireguard failed handshakes; добавляет kn_wg_failed=1 для корреляции восстановления",
+    "source": "rule \"Keenetic: Wireguard Failed\"\nwhen\n  contains(to_string($message.message), \"did not complete\")\nthen\n  let m = grok(pattern: \"handshake for peer %{QS:kn_peer_id} \\\\(%{INT}\\\\) \\\\(%{IP:kn_src_ip}:%{INT:kn_src_port}\\\\) did not complete\", value: to_string($message.message), only_named_captures: true);\n  set_field(\"kn_event_type\", \"Wireguard_Failed\");\n  set_field(\"kn_src_ip\", m[\"kn_src_ip\"]);\n  set_field(\"kn_src_port\", m[\"kn_src_port\"]);\n  set_field(\"kn_peer_id\", m[\"kn_peer_id\"]);\n  set_field(\"kn_wg_failed\", 1);\nend"
+  },
+  {
+    "title": "Keenetic: Wireguard Success",
+    "description": "Parse Wireguard successful handshakes; добавляет kn_wg_success=1 для корреляции восстановления",
+    "source": "rule \"Keenetic: Wireguard Success\"\nwhen\n  contains(to_string($message.message), \"receiving handshake initiation\")\nthen\n  let m = grok(pattern: \"receiving handshake initiation from peer %{QS:kn_peer_id} \\\\(%{INT}\\\\) \\\\(%{IP:kn_src_ip}:%{INT:kn_src_port}\\\\)\", value: to_string($message.message), only_named_captures: true);\n  set_field(\"kn_event_type\", \"Wireguard_Success\");\n  set_field(\"kn_src_ip\", m[\"kn_src_ip\"]);\n  set_field(\"kn_src_port\", m[\"kn_src_port\"]);\n  set_field(\"kn_peer_id\", m[\"kn_peer_id\"]);\n  set_field(\"kn_wg_success\", 1);\nend"
+  },
+  {
     "title": "homelab: auditd type_name",
     "description": "Добавляет type_name по типу записи auditd (поле type) из Lookup Table homelab-auditd-types.",
     "source": "rule \"homelab: auditd type_name\"\nwhen\n  has_field(\"type\")\n  AND lookup_has_value(\"homelab-auditd-types\", to_string($message.type))\nthen\n  set_field(\"type_name\", lookup_value(\"homelab-auditd-types\", to_string($message.type)));\nend"

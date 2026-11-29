@@ -1335,7 +1335,7 @@
   "platform": "KEN",
   "name": "Неудачный WireGuard-handshake",
   "rules": [
-   "KEENETIC - Отказы WireGuard (ежедневная сводка)"
+   "KEENETIC - Отказы WireGuard без восстановления (5 мин)"
   ],
   "risk": "низкий",
   "needs": "wireguard-tools на тестовой машине; интерфейс WireGuard настроен на роутере",

@@ -9,7 +9,7 @@
 | 3 | HEALTH - Клиенты не могут связаться с KDC | — | — | высокая | операционное событие |
 | 4 | KEENETIC - Вход в админку роутера (SSH) | `T1021.004` SSH | Lateral Movement | средняя |  |
 | 5 | KEENETIC - Новое устройство в сети | `T1200` Hardware Additions | Initial Access | средняя |  |
-| 6 | KEENETIC - Отказы WireGuard (ежедневная сводка) | `T1133` External Remote Services | Persistence, Initial Access | низкая | отказы VPN: возможен подбор |
+| 6 | KEENETIC - Отказы WireGuard без восстановления (5 мин) | `T1133` External Remote Services | Persistence, Initial Access | низкая | отказы VPN: возможен подбор |
 | 7 | LNX - Брутфорс SSH (5+ неудачных входов за 5 мин) | `T1110` Brute Force | Credential Access | высокая |  |
 | 8 | LNX - Добавление SSH-ключа в authorized_keys | `T1098.004` SSH Authorized Keys | Persistence, Privilege Escalation | высокая |  |
 | 9 | LNX - Добавление/удаление пользователя | `T1136.001` Local Account | Persistence | высокая | удаление — T1531 |

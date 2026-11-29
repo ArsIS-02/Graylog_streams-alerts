@@ -64,7 +64,7 @@
    "note": ""
   },
   {
-   "title": "KEENETIC - Отказы WireGuard (ежедневная сводка)",
+   "title": "KEENETIC - Отказы WireGuard без восстановления (5 мин)",
    "techniques": [
     {
      "id": "T1133",

@@ -63,7 +63,7 @@ class FpCheckTest(unittest.TestCase):
         self.assertEqual(row["kind"], "событие")
 
     def test_informational_digest_is_not_false_positive(self):
-        row = rt.fp_check_rule(rule(title="KEENETIC - Отказы WireGuard (ежедневная сводка)",
+        row = rt.fp_check_rule(rule(title="DIGEST - Ежедневная сводка",
                                     cond={"op": ">=", "value": 1}), [doc(), doc()])
         self.assertEqual(row["status"], "НЕ ПРИМЕНИМО")
         self.assertEqual(row["kind"], "сводка")

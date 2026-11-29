@@ -686,10 +686,13 @@
     "title": "KEENETIC - Отказ во входе на роутер"
   },
   {
+    "title": "KEENETIC - Отказы WireGuard без восстановления (5 мин)",
+    "description": "Неудачные WireGuard-handshake без успешного handshake того же peer. Ошибки предыдущего 5-минутного интервала сравниваются с успешными handshake за последние 10 минут. Успех с тем же kn_peer_id подавляет срабатывание; группировка по source и kn_peer_id. Проверка каждые 5 минут. Ежедневная почтовая сводка и уведомления в IRIS сохранены.\nMITRE ATT&CK. Тактики: Persistence, Initial Access. Техники: T1133 External Remote Services.\nОбновлено 29.11.2026 после roaming-сценария MacBookPro-M4Pro: ошибки на прежнем endpoint завершились успешным handshake того же peer с нового адреса.",
+    "priority": 1,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "kn_event_type:Wireguard_Failed",
+      "query": "(kn_event_type:Wireguard_Failed AND timestamp:[now-10m TO now-5m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-10m TO now])",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -697,36 +700,55 @@
       ],
       "stream_categories": [],
       "group_by": [
-        "source"
+        "source",
+        "kn_peer_id"
       ],
       "series": [
         {
-          "type": "count",
-          "id": "count-",
-          "field": null
+          "type": "sum",
+          "id": "failed-",
+          "field": "kn_wg_failed"
+        },
+        {
+          "type": "sum",
+          "id": "success-",
+          "field": "kn_wg_success"
         }
       ],
       "conditions": {
         "expression": {
-          "expr": ">=",
+          "expr": "&&",
           "left": {
-            "expr": "number-ref",
-            "ref": "count-"
+            "expr": ">=",
+            "left": {
+              "expr": "number-ref",
+              "ref": "failed-"
+            },
+            "right": {
+              "expr": "number",
+              "value": 1.0
+            }
           },
           "right": {
-            "expr": "number",
-            "value": 1.0
+            "expr": "==",
+            "left": {
+              "expr": "number-ref",
+              "ref": "success-"
+            },
+            "right": {
+              "expr": "number",
+              "value": 0.0
+            }
           }
         }
       },
-      "search_within_ms": 86400000,
-      "execute_every_ms": 86400000,
-      "use_cron_scheduling": true,
-      "cron_expression": "0 0 9 * * ?",
-      "cron_timezone": "Asia/Yekaterinburg",
+      "search_within_ms": 600000,
+      "execute_every_ms": 300000,
+      "use_cron_scheduling": false,
+      "cron_expression": null,
+      "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "Количество неудачных WireGuard-handshake за прошедшие сутки. Высокое число (сотни-тысячи) может означать подбор ключа или скан извне. Проверяется раз в сутки в 09:00, одно письмо в день.\nMITRE ATT&CK. Тактики: Persistence, Initial Access. Техники: T1133 External Remote Services.",
     "field_spec": {
       "host": {
         "data_type": "string",
@@ -771,10 +793,22 @@
             "exclude_empty_fields": false
           }
         ]
+      },
+      "peer": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.kn_peer_id}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
       }
     },
     "key_spec": [
-      "host"
+      "host",
+      "peer"
     ],
     "notification_settings": {
       "grace_period_ms": 300000,
@@ -790,7 +824,6 @@
         "notification_parameters": null
       }
     ],
-    "priority": 1,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -803,9 +836,9 @@
       "detection",
       "low",
       "keenetic",
-      "daily-digest"
+      "recovery-aware"
     ],
-    "title": "KEENETIC - Отказы WireGuard (ежедневная сводка)"
+    "tactics_techniques": []
   },
   {
     "alert": true,

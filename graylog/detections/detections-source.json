@@ -1400,7 +1400,7 @@
    "techniques": "T1110"
   },
   {
-   "title": "KEENETIC - Отказы WireGuard (ежедневная сводка)",
+   "title": "KEENETIC - Отказы WireGuard без восстановления (5 мин)",
    "priority": 1,
    "streams": [
     "Syslog Logs"
@@ -1409,17 +1409,17 @@
     "Mail.ru Alert Daily Digest"
    ],
    "state": "ENABLED",
-   "description": "Количество неудачных WireGuard-handshake за прошедшие сутки. Высокое число (сотни-тысячи) может означать подбор ключа или скан извне. Проверяется раз в сутки в 09:00, одно письмо в день.",
-   "query": "kn_event_type:Wireguard_Failed",
+   "description": "Неудачные WireGuard-handshake без успешного handshake того же peer. Ошибки предыдущего 5-минутного интервала сравниваются с успехами за последние 10 минут. Успех с тем же kn_peer_id подавляет срабатывание. Проверка каждые 5 минут; ежедневная почтовая сводка и IRIS сохранены.",
+   "query": "(kn_event_type:Wireguard_Failed AND timestamp:[now-10m TO now-5m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-10m TO now])",
    "group_by": [
-    "source"
+    "source",
+    "kn_peer_id"
    ],
    "condition": {
-    "op": ">=",
-    "value": 1.0
+    "op": "&&"
    },
    "aggregated": true,
-   "window_min": 1440.0,
+   "window_min": 10.0,
    "grace_min": 5.0,
    "tactic": "Persistence",
    "technique": "T1133 External Remote Services",
