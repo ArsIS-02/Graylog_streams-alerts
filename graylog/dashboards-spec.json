@@ -2770,7 +2770,7 @@
   "description": "",
   "pages": [
    {
-    "title": "",
+    "title": "Безопасность · 30 дней",
     "timerange": 2592000,
     "widgets": [
      {
@@ -2851,31 +2851,6 @@
         "v",
         "event_definition_id",
         15
-       ]
-      ],
-      "cols": [],
-      "m": [
-       "count()"
-      ],
-      "sort": []
-     },
-     {
-      "t": "Доли потоков за 7 дней",
-      "v": "pie",
-      "w": 6,
-      "h": 5,
-      "pos": [
-       1,
-       15
-      ],
-      "q": "",
-      "s": [],
-      "r": 604800,
-      "rows": [
-       [
-        "v",
-        "streams",
-        10
        ]
       ],
       "cols": [],
@@ -2980,6 +2955,37 @@
        "count()"
       ],
       "sort": []
+     }
+    ]
+   },
+   {
+    "title": "Объём логов · 7 дней",
+    "timerange": 604800,
+    "widgets": [
+     {
+      "t": "Доли потоков за 7 дней",
+      "v": "pie",
+      "w": 6,
+      "h": 5,
+      "pos": [
+       1,
+       1
+      ],
+      "q": "",
+      "s": [],
+      "r": 604800,
+      "rows": [
+       [
+        "v",
+        "streams",
+        10
+       ]
+      ],
+      "cols": [],
+      "m": [
+       "count()"
+      ],
+      "sort": []
      },
      {
       "t": "Объём логов по дням и потокам (7 дней)",
@@ -2988,7 +2994,7 @@
       "h": 6,
       "pos": [
        7,
-       9
+       1
       ],
       "q": "",
       "s": [],
@@ -3261,7 +3267,7 @@
     ]
    },
    {
-    "title": "",
+    "title": "BI.ZONE Triage",
     "timerange": 300,
     "widgets": [
      {
@@ -3535,284 +3541,6 @@
       ],
       "sort": [],
       "bm": "group"
-     }
-    ]
-   },
-   {
-    "title": "",
-    "timerange": 300,
-    "widgets": [
-     {
-      "t": "🖥️ Топ хостов (Horizontal Bar Chart)",
-      "v": "bar",
-      "w": 5,
-      "h": 4,
-      "pos": [
-       1,
-       9
-      ],
-      "q": "",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "rows": [
-       [
-        "v",
-        "mac_bz_host",
-        10
-       ]
-      ],
-      "cols": [],
-      "m": [
-       "count()"
-      ],
-      "sort": [],
-      "bm": "group"
-     },
-     {
-      "t": "🥧 Типы событий (Donut Chart)",
-      "v": "pie",
-      "w": 5,
-      "h": 5,
-      "pos": [
-       1,
-       4
-      ],
-      "q": "",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "rows": [
-       [
-        "v",
-        "mac_bz_event_type",
-        8
-       ]
-      ],
-      "cols": [],
-      "m": [
-       "count()"
-      ],
-      "sort": []
-     },
-     {
-      "t": "📋 Журнал событий (Message Table)",
-      "v": "messages",
-      "w": "Infinity",
-      "h": 6,
-      "pos": [
-       1,
-       13
-      ],
-      "q": "",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "f": [
-       "timestamp",
-       "mac_bz_host",
-       "mac_bz_event_type",
-       "mac_bz_rule",
-       "mac_bz_os"
-      ],
-      "lim": 150
-     },
-     {
-      "t": "📉 Активность во времени (Line Chart)",
-      "v": "line",
-      "w": "Infinity",
-      "h": 3,
-      "pos": [
-       1,
-       1
-      ],
-      "q": "",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "rows": [
-       [
-        "t",
-        "timestamp",
-        "auto"
-       ]
-      ],
-      "cols": [],
-      "m": [
-       "count()"
-      ],
-      "sort": []
-     },
-     {
-      "t": "💻 Инвентаризация сенсоров",
-      "v": "messages",
-      "w": "Infinity",
-      "h": 5,
-      "pos": [
-       1,
-       35
-      ],
-      "q": "mac_bz_event_type:HostInfo",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "f": [
-       "timestamp",
-       "mac_bz_host",
-       "source",
-       "dev_serial",
-       "mac_bz_os",
-       "mac_bz_sensor_version"
-      ],
-      "lim": 150
-     },
-     {
-      "t": "🌳 Дерево процессов (Parent → Child)",
-      "v": "messages",
-      "w": "Infinity",
-      "h": 5,
-      "pos": [
-       1,
-       30
-      ],
-      "q": "mac_bz_event_type:ProcessInfo",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "f": [
-       "timestamp",
-       "source",
-       "mac_bz_host",
-       "mac_bz_cmdline"
-      ],
-      "lim": 150
-     },
-     {
-      "t": "👥 Топ пользователей (Horizontal Bar Chart)",
-      "v": "bar",
-      "w": 7,
-      "h": 5,
-      "pos": [
-       6,
-       4
-      ],
-      "q": "_exists_: mac_bz_user",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "rows": [
-       [
-        "v",
-        "mac_bz_user",
-        10
-       ]
-      ],
-      "cols": [],
-      "m": [
-       "count()"
-      ],
-      "sort": [],
-      "bm": "group"
-     },
-     {
-      "t": "🔐 Admin Access Monitor (таблица)",
-      "v": "messages",
-      "w": 7,
-      "h": 4,
-      "pos": [
-       6,
-       9
-      ],
-      "q": "event_type:LogonInfo OR mac_bz_event_type:LogonInfo",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 300,
-      "f": [
-       "timestamp",
-       "mac_bz_host",
-       "mac_bz_user",
-       "usr_tgt_groups",
-       "mac_bz_rule"
-      ],
-      "lim": 150
-     },
-     {
-      "t": "🛡️Неподписанные процессы",
-      "v": "messages",
-      "w": "Infinity",
-      "h": 5,
-      "pos": [
-       1,
-       22
-      ],
-      "q": "proc_file_signed:false",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 3600,
-      "f": [
-       "timestamp",
-       "mac_bz_host",
-       "usr_tgt_name",
-       "proc_file_path",
-       "proc_file_name",
-       "proc_file_sha256"
-      ],
-      "lim": 150
-     },
-     {
-      "t": "🔍 Подозрительные командные строки",
-      "v": "messages",
-      "w": "Infinity",
-      "h": 3,
-      "pos": [
-       1,
-       27
-      ],
-      "q": "mac_bz_cmdline:(curl OR wget OR base64 OR python OR osascript OR \"hidden\")",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "f": [
-       "timestamp",
-       "source",
-       "mac_bz_host",
-       "mac_bz_user",
-       "mac_bz_cmdline"
-      ],
-      "lim": 150
-     },
-     {
-      "t": "Виджет для поиска администраторов",
-      "v": "messages",
-      "w": "Infinity",
-      "h": 3,
-      "pos": [
-       1,
-       19
-      ],
-      "q": "usr_tgt_groups:80(admin)",
-      "s": [
-       "BiZone_macOS"
-      ],
-      "r": 86400,
-      "f": [
-       "timestamp",
-       "mac_bz_host",
-       "mac_bz_user",
-       "usr_tgt_groups",
-       "mac_bz_rule"
-      ],
-      "lim": 150
      }
     ]
    }
@@ -5129,7 +4857,7 @@
        1,
        5
       ],
-      "q": "",
+      "q": "message:(\"permission denied\" OR \"access denied\" OR \"Operation not permitted\" OR unauthorized OR forbidden)",
       "s": [
        "Containers"
       ],
@@ -5183,7 +4911,7 @@
        7,
        10
       ],
-      "q": "",
+      "q": "container_name:(loki OR promtail)",
       "s": [
        "Containers"
       ],
@@ -5210,7 +4938,7 @@
        1,
        10
       ],
-      "q": "",
+      "q": "container_name:komodo_mongo_1",
       "s": [
        "Containers"
       ],
@@ -5237,7 +4965,7 @@
        7,
        1
       ],
-      "q": "",
+      "q": "container_name:observiumdb AND message:\"Starting MariaDB\"",
       "s": [
        "Containers"
       ],
@@ -5304,7 +5032,7 @@
        1,
        5
       ],
-      "q": "",
+      "q": "container_name:komodo_mongo_1",
       "s": [
        "Containers"
       ],
@@ -5323,7 +5051,7 @@
       "sort": []
      },
      {
-      "t": "Loki и Promtail: компоненты с ошибками",
+      "t": "Loki и Promtail: ошибки и предупреждения по компонентам",
       "v": "pie",
       "w": 6,
       "h": 4,
@@ -5331,7 +5059,7 @@
        1,
        9
       ],
-      "q": "",
+      "q": "container_name:(loki OR promtail) AND loglevel:(error OR warn OR fatal)",
       "s": [
        "Containers"
       ],
@@ -5358,7 +5086,7 @@
        7,
        1
       ],
-      "q": "",
+      "q": "container_name:observiumdb AND message:\"Normal shutdown\"",
       "s": [
        "Containers"
       ],
@@ -5385,7 +5113,7 @@
        1,
        1
       ],
-      "q": "",
+      "q": "container_name:observiumdb AND message:\"ready for connections\"",
       "s": [
        "Containers"
       ],
@@ -5412,7 +5140,7 @@
        7,
        9
       ],
-      "q": "",
+      "q": "container_name:observiumapp",
       "s": [
        "Containers"
       ],
@@ -5431,24 +5159,24 @@
       "sort": []
      },
      {
-      "t": "MongoDB: подключения без авторизации (клиенты)",
-      "v": "bar",
+      "t": "MongoDB: подключения без авторизации по времени",
+      "v": "area",
       "w": 6,
       "h": 4,
       "pos": [
        7,
        5
       ],
-      "q": "",
+      "q": "container_name:komodo_mongo_1 AND log_msg:\"Connection not authenticating\"",
       "s": [
        "Containers"
       ],
       "r": 86400,
       "rows": [
        [
-        "v",
-        "log_attr_client",
-        15
+        "t",
+        "timestamp",
+        "auto"
        ]
       ],
       "cols": [],
@@ -6378,9 +6106,10 @@
        1,
        15
       ],
-      "q": "message:homerepo OR message:hostdeck OR message:zaslon OR message:trafficlens OR message:logatlas",
+      "q": "message:homerepo OR message:hostdeck OR message:zaslon OR message:trafficlens OR message:logatlas OR message:blockboard",
       "s": [
-       "All events"
+       "All events",
+       "Default Stream"
       ],
       "r": 604800,
       "rows": [
@@ -6406,9 +6135,10 @@
        7,
        15
       ],
-      "q": "message:homerepo OR message:hostdeck OR message:zaslon OR message:trafficlens OR message:logatlas",
+      "q": "message:homerepo OR message:hostdeck OR message:zaslon OR message:trafficlens OR message:logatlas OR message:blockboard",
       "s": [
-       "All events"
+       "All events",
+       "Default Stream"
       ],
       "r": 604800,
       "f": [
@@ -6427,6 +6157,50 @@
        20
       ],
       "txt": "Норма: пульс каждого сервиса — раз в час (~24 в сутки). Тишина дольше 3 ч ловится алертами «Тишина: HomeRepo / HostDeck / ZaSlon / TrafficLens (3 часа)». Деградация без тишины: «молчат 3+ агентов HomeRepo» (hr_hosts_silent) и «провалов проверок 3+» (hd_checks_failing) — пороги по известной базовой линии, при изменении парка обновить. LogAtlas — находки разборов архивов: событийно, пульса нет, ноль за сутки — не авария. Молчание агентов HomeRepo дольше суток ловит алерт «Агент молчит больше суток». Разборы правил — в HomeWiki: https://homewiki.apps.monitoring.test/"
+     },
+     {
+      "t": "🛡️ BlockBoard · 24 ч",
+      "v": "numeric",
+      "w": 3,
+      "h": 2,
+      "pos": [
+       1,
+       23
+      ],
+      "q": "tool:blockboard",
+      "s": [
+       "Default Stream"
+      ],
+      "r": 86400,
+      "rows": [],
+      "cols": [],
+      "m": [
+       "count()"
+      ],
+      "sort": []
+     },
+     {
+      "t": "🛡️ BlockBoard · последние события · 24 ч",
+      "v": "messages",
+      "w": 12,
+      "h": 6,
+      "pos": [
+       1,
+       25
+      ],
+      "q": "tool:blockboard",
+      "s": [
+       "Default Stream"
+      ],
+      "r": 86400,
+      "f": [
+       "timestamp",
+       "action",
+       "indicator",
+       "level",
+       "message"
+      ],
+      "lim": 10
      }
     ]
    }
