@@ -686,13 +686,13 @@
     "title": "KEENETIC - Отказ во входе на роутер"
   },
   {
-    "title": "KEENETIC - Отказы WireGuard без восстановления (5 мин)",
-    "description": "Неудачные WireGuard-handshake без успешного handshake того же peer. Ошибки предыдущего 5-минутного интервала сравниваются с успешными handshake за последние 10 минут. Успех с тем же kn_peer_id подавляет срабатывание; группировка по source и kn_peer_id. Проверка каждые 5 минут. Ежедневная почтовая сводка и уведомления в IRIS сохранены.\nMITRE ATT&CK. Тактики: Persistence, Initial Access. Техники: T1133 External Remote Services.\nОбновлено 29.11.2026 после roaming-сценария MacBookPro-M4Pro: ошибки на прежнем endpoint завершились успешным handshake того же peer с нового адреса.",
+    "title": "KEENETIC - Отказы WireGuard без восстановления (30 мин)",
+    "description": "Неудачные WireGuard-handshake без восстановления. Оценивается пятиминутный интервал, завершившийся 30 минут назад: для срабатывания нужно не менее 5 отказов и отсутствие успешного handshake того же peer за последние 35 минут. Успех подавляет срабатывание, поэтому краткие сбои сети и ручные перезапуски с восстановлением до 30 минут не создают алерт. Длительный отказ без восстановления обнаруживается с задержкой 30–35 минут. Группировка по source и kn_peer_id; проверка каждые 5 минут. Почтовые уведомления и IRIS сохранены.\nMITRE ATT&CK. Тактики: Persistence, Initial Access. Техники: T1133 External Remote Services.\nОбновлено 29.11.2026 после эпизода MacBookPro-M4Pro: network is unreachable и ручной перезапуск завершились успешным handshake; исключение по хосту или peer не применяется.",
     "priority": 1,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "(kn_event_type:Wireguard_Failed AND timestamp:[now-10m TO now-5m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-10m TO now])",
+      "query": "(kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -726,7 +726,7 @@
             },
             "right": {
               "expr": "number",
-              "value": 1.0
+              "value": 5.0
             }
           },
           "right": {
@@ -742,7 +742,7 @@
           }
         }
       },
-      "search_within_ms": 600000,
+      "search_within_ms": 2100000,
       "execute_every_ms": 300000,
       "use_cron_scheduling": false,
       "cron_expression": null,
@@ -836,7 +836,8 @@
       "detection",
       "low",
       "keenetic",
-      "recovery-aware"
+      "recovery-aware",
+      "delayed-recovery"
     ],
     "tactics_techniques": []
   },

@@ -1278,7 +1278,7 @@ syslog роутера; поток Syslog Logs. Правил: 9. Сортиров
 | Сканирование веб-интерфейса из интернета | средний | Syslog Logs | Запросы к веб-интерфейсу роутера несуществующих или служебных файлов (.env, readme.html и т. п.): типичное сканирование уязвимостей. | каждое событие | Reconnaissance | `T1595.002` Vulnerability Scanning<br>`T1190` |
 | Сохранена конфигурация роутера | средний | Syslog Logs | Конфигурация роутера сохранена (StartupConfig: configuration saved). Событие редкое: сверьте, что это ваша правка. | каждое событие | Defense Impairment | `T1686` Disable or Modify System Firewall |
 | Обрыв PPPoE-соединения с провайдером | низкий | Syslog Logs | Роутер потерял PPPoE-соединение с провайдером (pppd: Connection terminated или Modem hangup). Интернет пропал или роутер переподключился. | каждое событие; повтор не чаще раза в 1 ч | — | — |
-| Отказы WireGuard без восстановления (5 мин) | низкий | Syslog Logs<br>событие Keenetic Wireguard_Failed, событие Keenetic Wireguard_Success | Неудачные WireGuard-handshake без успешного handshake того же peer. Ошибки предыдущего 5-минутного интервала сравниваются с успехами за последние 10 минут. Успех с тем же kn_peer_id… | составное условие && за 10 мин, группировка по source, kn_peer_id | Persistence | `T1133` External Remote Services |
+| Отказы WireGuard без восстановления (30 мин) | низкий | Syslog Logs<br>событие Keenetic Wireguard_Failed, событие Keenetic Wireguard_Success | Не менее 5 неудачных WireGuard-handshake в пятиминутном интервале, оцениваемом после 30-минутной паузы на восстановление. Успешный handshake того же peer за последние 35 минут подавляет… | составное условие && за 35 мин, группировка по source, kn_peer_id | Persistence | `T1133` External Remote Services |
 
 <details><summary>Запросы Graylog (очищенные)</summary>
 
@@ -1330,10 +1330,10 @@ source:"Keenetic-7625" AND message:"StartupConfig" AND message:"configuration sa
 process:pppd* AND message:("Connection terminated" OR "Modem hangup")
 ```
 
-**KEENETIC - Отказы WireGuard без восстановления (5 мин)**
+**KEENETIC - Отказы WireGuard без восстановления (30 мин)**
 
 ```
-(kn_event_type:Wireguard_Failed AND timestamp:[now-10m TO now-5m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-10m TO now])
+(kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])
 ```
 
 </details>

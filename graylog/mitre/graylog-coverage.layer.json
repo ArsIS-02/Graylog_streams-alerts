@@ -176,7 +176,7 @@
   {
    "techniqueID": "T1133",
    "score": 1,
-   "comment": "KEENETIC - Отказы WireGuard без восстановления (5 мин)",
+   "comment": "KEENETIC - Отказы WireGuard без восстановления (30 мин)",
    "enabled": true,
    "showSubtechniques": true
   },
