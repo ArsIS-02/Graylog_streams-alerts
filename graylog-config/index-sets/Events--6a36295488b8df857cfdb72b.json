@@ -1,0 +1,36 @@
+{
+  "can_be_default": false,
+  "creation_date": "2026-06-20T05:47:00.695Z",
+  "data_tiering": {
+    "index_lifetime_max": "P40D",
+    "index_lifetime_min": "P30D",
+    "type": "hot_only"
+  },
+  "default": false,
+  "description": "Stores events created by event definitions.",
+  "field_restrictions": null,
+  "field_type_profile": null,
+  "field_type_refresh_interval": 5000,
+  "id": "6a36295488b8df857cfdb72b",
+  "index_analyzer": "standard",
+  "index_optimization_disabled": false,
+  "index_optimization_max_num_segments": 1,
+  "index_prefix": "gl-events",
+  "index_template_type": "events",
+  "replicas": 0,
+  "retention_strategy": {
+    "max_number_of_indices": 20,
+    "type": "org.graylog2.indexer.retention.strategies.DeletionRetentionStrategyConfig"
+  },
+  "retention_strategy_class": "org.graylog2.indexer.retention.strategies.DeletionRetentionStrategy",
+  "rotation_strategy": {
+    "index_lifetime_max": "P40D",
+    "index_lifetime_min": "P30D",
+    "type": "org.graylog2.indexer.rotation.strategies.TimeBasedSizeOptimizingStrategyConfig"
+  },
+  "rotation_strategy_class": "org.graylog2.indexer.rotation.strategies.TimeBasedSizeOptimizingStrategy",
+  "shards": 1,
+  "title": "Events",
+  "use_legacy_rotation": false,
+  "writable": true
+}

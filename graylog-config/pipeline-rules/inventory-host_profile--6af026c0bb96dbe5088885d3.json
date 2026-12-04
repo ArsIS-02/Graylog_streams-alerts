@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-08T07:37:36.448Z",
+  "description": "Добавляет host_profile (профиль HostDeck: server, laptop, lab) по source из Lookup Table hostdeck-host-profile (глава 21).",
+  "errors": null,
+  "id": "6af026c0bb96dbe5088885d3",
+  "modified_at": "2026-11-08T07:37:36.448Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"inventory: host_profile\"\nwhen\n  has_field(\"source\")\n  AND lookup_has_value(\"hostdeck-host-profile\", to_string($message.source))\nthen\n  set_field(\"host_profile\", lookup_value(\"hostdeck-host-profile\", to_string($message.source)));\nend",
+  "title": "inventory: host_profile"
+}

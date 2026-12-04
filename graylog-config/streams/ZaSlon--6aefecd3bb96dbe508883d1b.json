@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-11-08T03:30:27.212Z",
+  "creator_user_id": "admin",
+  "description": "События ZaSlon по GELF (вход Homelab tools, UDP 12206), глава 21",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6aefecd3bb96dbe508883d1b",
+  "index_set_id": "6a36294c88b8df857cfdb619",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "homelab_app = zaslon",
+      "field": "homelab_app",
+      "id": "6aefecd3bb96dbe508883d1e",
+      "inverted": false,
+      "stream_id": "6aefecd3bb96dbe508883d1b",
+      "type": 1,
+      "value": "zaslon"
+    }
+  ],
+  "title": "ZaSlon"
+}

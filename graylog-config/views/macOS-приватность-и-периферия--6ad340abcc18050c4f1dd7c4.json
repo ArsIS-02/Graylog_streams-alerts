@@ -1,0 +1,605 @@
+{
+  "created_at": "2026-10-17T09:32:27.812Z",
+  "description": "Приватность и активность приложений на хостах macOS.",
+  "favorite": false,
+  "id": "6ad340abcc18050c4f1dd7c4",
+  "last_updated_at": "2026-10-17T09:32:27.812Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad340abcc18050c4f1dd7bc",
+  "state": {
+    "162223c2-0023-471c-8304-449ce1f2ee3d": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "1e03e5d2-5aa4-4a60-bd36-e1ec584f3a88": {
+          "col": 7,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "7a505ec8-10c0-4cb6-937c-c22fce59a1a2": {
+          "col": 7,
+          "height": 5,
+          "row": 3,
+          "width": 6
+        },
+        "88722d64-bf0e-473e-95d4-388052de3777": {
+          "col": 4,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "9435ce23-fec5-4bf2-bb0a-928dbe706863": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "99ce834f-47c9-4247-a260-1efc35c3903a": {
+          "col": 10,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "ca9e1412-db41-4440-8bfc-118454d7c4e0": {
+          "col": 1,
+          "height": 5,
+          "row": 8,
+          "width": 12
+        },
+        "e12e51c7-0e26-4564-9b0c-ebaa586b440b": {
+          "col": 1,
+          "height": 5,
+          "row": 13,
+          "width": 6
+        },
+        "f8a0e8b6-dbed-432b-a4db-451c00c01556": {
+          "col": 1,
+          "height": 6,
+          "row": 18,
+          "width": 12
+        },
+        "fb9dbbce-74da-4158-9e9b-73f25f0caa9a": {
+          "col": 1,
+          "height": 5,
+          "row": 3,
+          "width": 6
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "1e03e5d2-5aa4-4a60-bd36-e1ec584f3a88": "🔒 Обращений к TCC",
+          "7a505ec8-10c0-4cb6-937c-c22fce59a1a2": "📦 Топ запускаемых программ",
+          "88722d64-bf0e-473e-95d4-388052de3777": "⚙️ Запусков процессов",
+          "9435ce23-fec5-4bf2-bb0a-928dbe706863": "🍎 События macOS 24ч",
+          "99ce834f-47c9-4247-a260-1efc35c3903a": "🔌 USB / AirDrop",
+          "ca9e1412-db41-4440-8bfc-118454d7c4e0": "📈 Активность по типам логов",
+          "e12e51c7-0e26-4564-9b0c-ebaa586b440b": "⚙️ Топ процессов (unified log)",
+          "f8a0e8b6-dbed-432b-a4db-451c00c01556": "📦 Запуск программ (Endpoint Security)",
+          "fb9dbbce-74da-4158-9e9b-73f25f0caa9a": "🔒 Категории запросов TCC"
+        }
+      },
+      "widget_mapping": {
+        "1e03e5d2-5aa4-4a60-bd36-e1ec584f3a88": [
+          "500e769f-62ab-49a6-80e7-7def4ca56d1c"
+        ],
+        "7a505ec8-10c0-4cb6-937c-c22fce59a1a2": [
+          "e277d1b0-e08b-4151-9370-f8e00e36929d"
+        ],
+        "88722d64-bf0e-473e-95d4-388052de3777": [
+          "9951c300-6937-43d8-8673-d86a97f67473"
+        ],
+        "9435ce23-fec5-4bf2-bb0a-928dbe706863": [
+          "86174acd-a9a6-4fd2-920c-255d73afa9d3"
+        ],
+        "99ce834f-47c9-4247-a260-1efc35c3903a": [
+          "35e1f12d-cff9-4ffb-80c7-1fc0d7a51acb"
+        ],
+        "ca9e1412-db41-4440-8bfc-118454d7c4e0": [
+          "abed4bad-756b-4b78-9c45-1358f4a161cd"
+        ],
+        "e12e51c7-0e26-4564-9b0c-ebaa586b440b": [
+          "c7de29e6-bd2a-4185-84a2-b00d77489e6a"
+        ],
+        "f8a0e8b6-dbed-432b-a4db-451c00c01556": [
+          "192aec1f-85fa-4a16-9ea9-38da8a18197a"
+        ],
+        "fb9dbbce-74da-4158-9e9b-73f25f0caa9a": [
+          "9856eb66-85dd-4cbf-afd8-597f86a41237"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": 6,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 6,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "log_type"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ca9e1412-db41-4440-8bfc-118454d7c4e0",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "88722d64-bf0e-473e-95d4-388052de3777",
+          "query": {
+            "query_string": "name:es_process_events",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 12,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 12,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "processImagePath"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e12e51c7-0e26-4564-9b0c-ebaa586b440b",
+          "query": {
+            "query_string": "log_type:macos_unified",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "99ce834f-47c9-4247-a260-1efc35c3903a",
+          "query": {
+            "query_string": "log_type:macos_wifi_usb OR processImagePath:\"/usr/libexec/sharingd\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "columns_path"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "7a505ec8-10c0-4cb6-937c-c22fce59a1a2",
+          "query": {
+            "query_string": "name:es_process_events",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "columns_username",
+              "columns_path",
+              "columns_cmdline"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "f8a0e8b6-dbed-432b-a4db-451c00c01556",
+          "query": {
+            "query_string": "name:es_process_events",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "1e03e5d2-5aa4-4a60-bd36-e1ec584f3a88",
+          "query": {
+            "query_string": "processImagePath:\"/System/Library/PrivateFrameworks/TCC.framework/Support/tccd\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "macos_category"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "fb9dbbce-74da-4158-9e9b-73f25f0caa9a",
+          "query": {
+            "query_string": "processImagePath:\"/System/Library/PrivateFrameworks/TCC.framework/Support/tccd\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "9435ce23-fec5-4bf2-bb0a-928dbe706863",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "TCC, USB, AirDrop и запуск программ на Маках",
+  "title": "🍎 macOS: приватность и периферия",
+  "type": "DASHBOARD"
+}

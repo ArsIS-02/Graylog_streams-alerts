@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-10-22T19:41:57.569Z",
+  "creator_user_id": "admin",
+  "description": null,
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6ada67055167fee9b39a9548",
+  "index_set_id": "6a36294c88b8df857cfdb619",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "OR",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "",
+      "field": "agent_fleet_id",
+      "id": "6ada67475167fee9b39a9737",
+      "inverted": false,
+      "stream_id": "6ada67055167fee9b39a9548",
+      "type": 1,
+      "value": "6ad9b1415167fee9b397f96f"
+    }
+  ],
+  "title": "Collectors"
+}

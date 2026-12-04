@@ -1,0 +1,156 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "mac_bz_event_type:ProcessInfo AND proc_file_path:(\\/tmp\\/* OR \\/private\\/tmp\\/* OR \\/Users\\/Shared\\/* OR \\/private\\/var\\/tmp\\/*) AND NOT proc_file_path:(\\/tmp\\/bzt.* OR \\/private\\/tmp\\/bzt.* OR \\/tmp\\/bz_triage_tmp_* OR \\/private\\/tmp\\/bz_triage_tmp_* OR \\/tmp\\/bun-node-* OR \\/private\\/tmp\\/bun-node-*)",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6ace5fc8f4876d4ecb1a556b"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Работает процесс, исполняемый файл которого лежит во временном или общем каталоге (кроме Bi.Zone Triage). Типично для загрузчиков.\nMITRE ATT&CK. Тактики: Execution. Техники: T1059 Command and Scripting Interpreter.",
+  "field_spec": {
+    "cmdline": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.mac_bz_cmdline}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Execution",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1059 Command and Scripting Interpreter",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1059",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "parent": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.mac_bz_parent_path}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "path": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.proc_file_path}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.proc_usr_audit_name}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30e18cc18050c4f1d908f",
+  "key_spec": [
+    "host",
+    "path"
+  ],
+  "matched_at": "2026-12-03T19:51:19.693Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 604800000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4bf7a68bf21dfabbaa3b",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "macos",
+    "bizone",
+    "high"
+  ],
+  "title": "macOS - Bi.Zone: процесс из /tmp или /Users/Shared",
+  "updated_at": "2026-11-11T13:28:17.811Z"
+}

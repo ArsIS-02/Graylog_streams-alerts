@@ -1,0 +1,121 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:11 AND winlogbeat_winlog_event_data_TargetFilename:/.*([.](locked|encrypted|crypt|crypted|enc|lockbit|akira|conti|ryuk|wncry|wnry|blackcat|hive|royal|basta|babuk|djvu|zepto|cerber|petya|phobos|mallox|makop)|[\\\\]([hH][oO][wW]_[tT][oO]_[dD][eE][cC][rR][yY][pP][tT]|[dD][eE][cC][rR][yY][pP][tT]_[iI][nN][sS][tT][rR][uU][cC][tT][iI][oO][nN]|[rR][eE][sS][tT][oO][rR][eE]_[fF][iI][lL][eE][sS]|[rR][eE][aA][dD]_[mM][eE]_[nN][oO][wW]|_[rR][eE][aA][dD][mM][eE]|[hH][oO][wW]_[tT][oO]_[rR][eE][cC][oO][vV][eE][rR]|[rR][eE][cC][oO][vV][eE][rR]_[fF][iI][lL][eE][sS]|[rR][eE][aA][dD][mM][eE]_[tT][oO]_[rR][eE][sS][tT][oO][rR][eE]|@[pP][lL][eE][aA][sS][eE]_[rR][eE][aA][dD]_[mM][eE]@|@[wW][aA][nN][aA][dD][eE][cC][rR][yY][pP][tT][oO][rR]@)[^\\\\]*)/",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a3630b288b8df857cfde575"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Создан файл с расширением известного шифровальщика (locked, lockbit, akira, conti и другие) или файл-записка с требованием выкупа.\nMITRE ATT&CK. Тактики: Impact. Техники: T1486 Data Encrypted for Impact.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Impact",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1486 Data Encrypted for Impact",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1486",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ae6c4a2bb96dbe5087ac535",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4b6da68bf21dfabba5ed",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "windows",
+    "high"
+  ],
+  "title": "Windows - Признаки шифровальщика (расширения и записки)",
+  "updated_at": "2026-11-11T13:28:44.158Z"
+}

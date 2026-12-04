@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-12-04T10:01:29.971Z",
+  "description": "Immense term fix: nested macos_columns.cmdline > 8000 символов ронял индексацию всего сообщения (OpenSearch 32766 байт). Плоское усечённое поле + удаление nested-мапы; данные продублированы в строковом columns.",
+  "errors": null,
+  "id": "6b128f7ab4d04308af688b79",
+  "modified_at": "2026-12-04T10:02:19.011Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"macos: сброс macos_columns при гигантском cmdline\"\nwhen\n  has_field(\"macos_columns\")\n  AND length(to_string(to_map($message.macos_columns).cmdline)) > 8000\nthen\n  set_field(\"macos_columns_cmdline_trunc\", abbreviate(to_string(to_map($message.macos_columns).cmdline), 8000));\n  remove_field(\"macos_columns\");\nend",
+  "title": "macos: сброс macos_columns при гигантском cmdline"
+}

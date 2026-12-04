@@ -1,0 +1,71 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "tool:labscore AND ls_event:weekly",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6af17be161b983feab6b388e"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Lab Score: правила, срабатывания за неделю, покрытие HomeWiki, техники MITRE — одним письмом",
+  "field_spec": {
+    "report": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.ls_text}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af17bff61b983feab6b38a7",
+  "key_spec": [],
+  "matched_at": "2026-11-30T04:23:07.087Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af08eb661b983feab68f814",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 1,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "LABSCORE - Еженедельный отчёт зрелости",
+  "updated_at": "2026-11-11T10:29:45.645Z"
+}

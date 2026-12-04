@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T15:14:27.500Z",
+  "description": "Добавляет level_name (emergency … debug) по числовому level из Lookup Table homelab-syslog-severity.",
+  "errors": null,
+  "id": "6ae605d3bb96dbe50878faa2",
+  "modified_at": "2026-10-31T15:14:27.500Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"homelab: level_name\"\nwhen\n  has_field(\"level\")\n  AND lookup_has_value(\"homelab-syslog-severity\", to_string($message.level))\nthen\n  set_field(\"level_name\", lookup_value(\"homelab-syslog-severity\", to_string($message.level)));\nend",
+  "title": "homelab: level_name"
+}

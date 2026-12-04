@@ -1,0 +1,416 @@
+{
+  "created_at": "2026-11-29T18:42:16.954Z",
+  "description": "Диагностика контейнеров: Observium, MongoDB, Loki/Promtail, источники логов",
+  "favorite": false,
+  "id": "6ad46abdcc18050c4f228fbf",
+  "last_updated_at": "2026-11-29T18:42:16.986Z",
+  "owner": null,
+  "properties": [],
+  "requires": {},
+  "search_id": "6b0c7208c70871deee45ff7f",
+  "state": {
+    "8c535eda-1f63-404d-9c32-fb6293667d59": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "33333333-0000-4000-8000-000000000001": {
+          "col": 1,
+          "height": 4,
+          "row": 1,
+          "width": 6
+        },
+        "33333333-0000-4000-8000-000000000002": {
+          "col": 7,
+          "height": 4,
+          "row": 1,
+          "width": 6
+        },
+        "33333333-0000-4000-8000-000000000003": {
+          "col": 1,
+          "height": 5,
+          "row": 5,
+          "width": 6
+        },
+        "33333333-0000-4000-8000-000000000004": {
+          "col": 7,
+          "height": 5,
+          "row": 5,
+          "width": 6
+        },
+        "33333333-0000-4000-8000-000000000005": {
+          "col": 1,
+          "height": 4,
+          "row": 10,
+          "width": 6
+        },
+        "33333333-0000-4000-8000-000000000006": {
+          "col": 7,
+          "height": 4,
+          "row": 10,
+          "width": 6
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "33333333-0000-4000-8000-000000000001": "Ошибки и предупреждения по времени",
+          "33333333-0000-4000-8000-000000000002": "Перезапуски MariaDB по времени",
+          "33333333-0000-4000-8000-000000000003": "Ошибки прав доступа по контейнерам",
+          "33333333-0000-4000-8000-000000000004": "Источники логов (хосты)",
+          "33333333-0000-4000-8000-000000000005": "Уровни MongoDB (log_s)",
+          "33333333-0000-4000-8000-000000000006": "Уровни Loki и Promtail"
+        }
+      },
+      "widget_mapping": {
+        "33333333-0000-4000-8000-000000000001": [
+          "44444444-0000-4000-8000-000000000001"
+        ],
+        "33333333-0000-4000-8000-000000000002": [
+          "44444444-0000-4000-8000-000000000002"
+        ],
+        "33333333-0000-4000-8000-000000000003": [
+          "44444444-0000-4000-8000-000000000003"
+        ],
+        "33333333-0000-4000-8000-000000000004": [
+          "44444444-0000-4000-8000-000000000004"
+        ],
+        "33333333-0000-4000-8000-000000000005": [
+          "44444444-0000-4000-8000-000000000005"
+        ],
+        "33333333-0000-4000-8000-000000000006": [
+          "44444444-0000-4000-8000-000000000006"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "source"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "33333333-0000-4000-8000-000000000004",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "log_s"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "33333333-0000-4000-8000-000000000005",
+          "query": {
+            "query_string": "container_name:komodo_mongo_1",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "loglevel"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "33333333-0000-4000-8000-000000000006",
+          "query": {
+            "query_string": "container_name:(loki OR promtail)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "33333333-0000-4000-8000-000000000002",
+          "query": {
+            "query_string": "container_name:observiumdb AND message:\"Starting MariaDB\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "container_name"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "33333333-0000-4000-8000-000000000003",
+          "query": {
+            "query_string": "message:(\"permission denied\" OR \"access denied\" OR \"Operation not permitted\" OR unauthorized OR forbidden)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "33333333-0000-4000-8000-000000000001",
+          "query": {
+            "query_string": "(loglevel:(error OR warn OR fatal) OR message:(error OR fatal OR panic OR exception OR traceback)) AND NOT container_name:(cadvisor OR fluent-bit)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "Ошибки, перезапуски, права доступа, уровни логов контейнеров",
+  "title": "🔧 Контейнеры: диагностика",
+  "type": "DASHBOARD"
+}

@@ -1,0 +1,88 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "process:pppd* AND message:(\"Connection terminated\" OR \"Modem hangup\")",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a36313088b8df857cfde88f"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Роутер потерял PPPoE-соединение с провайдером (pppd: Connection terminated или Modem hangup). Интернет пропал или роутер переподключился.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ae6b02bbb96dbe5087a8d41",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-11-30T19:25:04.000Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae75423bb96dbe5087d79a8",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 1,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "keenetic",
+    "low"
+  ],
+  "title": "KEENETIC - Обрыв PPPoE-соединения с провайдером",
+  "updated_at": "2026-11-11T13:28:02.166Z"
+}

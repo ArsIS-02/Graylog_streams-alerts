@@ -1,0 +1,16 @@
+{
+  "config": {
+    "api_key": "",
+    "api_key_as_header": false,
+    "api_secret": "***REDACTED***",
+    "basic_auth": {
+      "is_set": false
+    },
+    "skip_tls_verification": false,
+    "type": "http-notification-v1",
+    "url": "http://127.0.0.1:8099/hook?key=306837dcf535fde95389ab698782c03399302840"
+  },
+  "description": "Создание тикета в GLPI по алерту",
+  "id": "6af1cf9b61b983feab6b8a3a",
+  "title": "GLPI Ticket (TicketBridge)"
+}

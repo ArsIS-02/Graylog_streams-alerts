@@ -1,0 +1,606 @@
+{
+  "created_at": "2026-10-17T09:32:27.597Z",
+  "description": "Активность на Linux-хостах по данным auditd.",
+  "favorite": false,
+  "id": "6ad340abcc18050c4f1dd7b2",
+  "last_updated_at": "2026-10-17T09:32:27.597Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad340abcc18050c4f1dd7aa",
+  "state": {
+    "fb0aebf1-7c44-4419-a017-577d59cf107b": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "033ed4d9-1411-43f0-b316-cc1828f07c70": {
+          "col": 1,
+          "height": 5,
+          "row": 8,
+          "width": 6
+        },
+        "0da68dcf-e14d-4425-926e-07f5f04afc31": {
+          "col": 7,
+          "height": 5,
+          "row": 8,
+          "width": 6
+        },
+        "282b3151-787c-4675-be22-3f4cb0856b88": {
+          "col": 10,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "2c19e52b-00d5-489e-8e08-b18b55bfbcb6": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "71e0f409-7339-4593-92f9-2320a4bcdfd9": {
+          "col": 7,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "e76b70a8-5463-4780-95e5-8755b35ef71f": {
+          "col": 1,
+          "height": 6,
+          "row": 18,
+          "width": 12
+        },
+        "eecdfd56-6235-47f3-a5fd-36106275400f": {
+          "col": 1,
+          "height": 5,
+          "row": 13,
+          "width": 6
+        },
+        "f21330f3-bebc-4709-8ba5-7b17f24553a9": {
+          "col": 4,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "fcb00703-0c16-439f-8c46-a2bbf982fa2d": {
+          "col": 1,
+          "height": 5,
+          "row": 3,
+          "width": 12
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "033ed4d9-1411-43f0-b316-cc1828f07c70": "⌨️ Топ команд (a0)",
+          "0da68dcf-e14d-4425-926e-07f5f04afc31": "🎯 Типы аудита",
+          "282b3151-787c-4675-be22-3f4cb0856b88": "🛡️ Отказов SELinux",
+          "2c19e52b-00d5-489e-8e08-b18b55bfbcb6": "🐧 Событий auditd 24ч",
+          "71e0f409-7339-4593-92f9-2320a4bcdfd9": "🔐 sudo",
+          "e76b70a8-5463-4780-95e5-8755b35ef71f": "🔐 Запуски sudo",
+          "eecdfd56-6235-47f3-a5fd-36106275400f": "🏷️ Категории правил (key)",
+          "f21330f3-bebc-4709-8ba5-7b17f24553a9": "⚡ EXECVE (запуски)",
+          "fcb00703-0c16-439f-8c46-a2bbf982fa2d": "📈 Активность по хостам"
+        }
+      },
+      "widget_mapping": {
+        "033ed4d9-1411-43f0-b316-cc1828f07c70": [
+          "a5e3ac95-6724-4183-a01a-d48818134769"
+        ],
+        "0da68dcf-e14d-4425-926e-07f5f04afc31": [
+          "60c40827-cb69-4da9-9d86-1d4393e1864b"
+        ],
+        "282b3151-787c-4675-be22-3f4cb0856b88": [
+          "886ff74c-373b-499c-877f-e65b6b2aa002"
+        ],
+        "2c19e52b-00d5-489e-8e08-b18b55bfbcb6": [
+          "b88075c3-817a-44d4-b704-ec43a49302e7"
+        ],
+        "71e0f409-7339-4593-92f9-2320a4bcdfd9": [
+          "f784a9f1-a348-4f14-9e73-1e0da30db0ee"
+        ],
+        "e76b70a8-5463-4780-95e5-8755b35ef71f": [
+          "1567e29b-852c-41c7-864f-cc7573e836a6"
+        ],
+        "eecdfd56-6235-47f3-a5fd-36106275400f": [
+          "fc995be2-40da-467b-be29-8a4005cc4191"
+        ],
+        "f21330f3-bebc-4709-8ba5-7b17f24553a9": [
+          "9bbf7fba-6499-4e97-b35d-9698621f2ea4"
+        ],
+        "fcb00703-0c16-439f-8c46-a2bbf982fa2d": [
+          "6af39135-c6f2-4291-8ba4-f1ec41e0772b"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 12,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 12,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "audit_type"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "0da68dcf-e14d-4425-926e-07f5f04afc31",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "2c19e52b-00d5-489e-8e08-b18b55bfbcb6",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "a0"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "033ed4d9-1411-43f0-b316-cc1828f07c70",
+          "query": {
+            "query_string": "audit_type:EXECVE",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "f21330f3-bebc-4709-8ba5-7b17f24553a9",
+          "query": {
+            "query_string": "audit_type:EXECVE",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 8,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "source"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "fcb00703-0c16-439f-8c46-a2bbf982fa2d",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "71e0f409-7339-4593-92f9-2320a4bcdfd9",
+          "query": {
+            "query_string": "audit_type:EXECVE AND a0:\"sudo\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "auid_decoded",
+              "a1",
+              "a2",
+              "a3"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e76b70a8-5463-4780-95e5-8755b35ef71f",
+          "query": {
+            "query_string": "audit_type:EXECVE AND a0:\"sudo\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "key"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "eecdfd56-6235-47f3-a5fd-36106275400f",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "282b3151-787c-4675-be22-3f4cb0856b88",
+          "query": {
+            "query_string": "audit_type:AVC",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "auditd РЕД ОС: команды, sudo, категории правил, SELinux",
+  "title": "🐧 Linux: кто что запускает",
+  "type": "DASHBOARD"
+}

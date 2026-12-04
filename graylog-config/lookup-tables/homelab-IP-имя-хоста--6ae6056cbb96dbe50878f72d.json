@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6ae6056cbb96dbe50878f724",
+  "content_pack": null,
+  "data_adapter_id": "6ae6056cbb96dbe50878f727",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "IP-адреса устройств лаборатории → имя",
+  "id": "6ae6056cbb96dbe50878f72d",
+  "name": "homelab-ip-names",
+  "title": "homelab: IP → имя хоста"
+}

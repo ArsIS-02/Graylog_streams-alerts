@@ -1,0 +1,11 @@
+{
+  "_scope": "DEFAULT",
+  "config": {
+    "type": "none"
+  },
+  "content_pack": null,
+  "description": "Certain downloaded lists do not require caching because they are in memory already and use this no-op cache.",
+  "id": "6a42b6a280d169e2205ac020",
+  "name": "threat-intel-uncached-adapters",
+  "title": "Threat Intel Uncached Adapters"
+}

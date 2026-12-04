@@ -1,0 +1,128 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">=",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-"
+        },
+        "right": {
+          "expr": "number",
+          "value": 5.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [
+      "source"
+    ],
+    "query": "win_event_id:1 AND message:(\"whoami.exe\" OR \"nltest.exe\" OR \"net.exe\" OR \"net1.exe\" OR \"systeminfo.exe\" OR \"quser.exe\" OR \"arp.exe\") AND NOT message:ossec-agent",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6a3630b288b8df857cfde575"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "5 и более запусков net, whoami, nltest, systeminfo, quser, arp на одном хосте за 5 минут — типичная разведка после проникновения.\nMITRE ATT&CK. Тактики: Discovery. Техники: T1082 System Information Discovery.",
+  "field_spec": {
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Discovery",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1082 System Information Discovery",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1082",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30abbcc18050c4f1d7e5f",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-11-17T03:02:19.219Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4b6da68bf21dfabba5ed",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 1,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "windows",
+    "low"
+  ],
+  "title": "Windows - Серия разведки (5+ команд за 5 мин)",
+  "updated_at": "2026-11-17T06:24:26.069Z"
+}

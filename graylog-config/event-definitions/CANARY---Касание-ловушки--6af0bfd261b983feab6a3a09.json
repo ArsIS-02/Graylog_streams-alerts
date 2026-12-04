@@ -1,0 +1,104 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "tool:canary AND event:connect",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6af0bfb161b983feab6a395c"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "TCP-подключение к порту-ловушке canary (SMB 445, MSSQL 1433, MySQL 3306, VNC 5900, Redis 6379, Memcached 11211, Docker API 2375 и др.). Легитимных обращений к ловушке нет: это сканирование сети или lateral movement. Адрес источника, порт и первые байты — в полях события.\nMITRE ATT&CK. Тактика: Discovery / Reconnaissance. Техники: T1046 Network Service Discovery, T1595.001 Active Scanning: Scanning IP Blocks.",
+  "field_spec": {
+    "dst_port": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.dst_port}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "proto": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.proto}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "src_ip": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.src_ip}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af0bfd261b983feab6a3a09",
+  "key_spec": [],
+  "matched_at": "2026-11-20T14:07:22.442Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6aefecd4bb96dbe508883d5e",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "CANARY - Касание ловушки",
+  "updated_at": "2026-11-11T13:27:49.230Z"
+}

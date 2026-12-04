@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-11-01T12:19:10.834Z",
+  "creator_user_id": "admin",
+  "description": "Тестовые сообщения rule-tester (не боевой поток)",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6ae72e3ebb96dbe5087cefec",
+  "index_set_id": "6a36294c88b8df857cfdb619",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "есть поле rt_run",
+      "field": "rt_run",
+      "id": "6ae72e3ebb96dbe5087cefef",
+      "inverted": false,
+      "stream_id": "6ae72e3ebb96dbe5087cefec",
+      "type": 5,
+      "value": ""
+    }
+  ],
+  "title": "Rule Tester"
+}

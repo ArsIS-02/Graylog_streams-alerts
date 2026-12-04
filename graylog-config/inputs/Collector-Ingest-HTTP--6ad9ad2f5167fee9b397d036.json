@@ -1,0 +1,20 @@
+{
+  "attributes": {
+    "bind_address": "0.0.0.0",
+    "max_chunk_size": 4194304,
+    "number_worker_threads": 4,
+    "port": 14401,
+    "recv_buffer_size": 1048576,
+    "tcp_keepalive": true
+  },
+  "content_pack": null,
+  "created_at": "2026-10-22T06:29:03.939Z",
+  "creator_user_id": "admin",
+  "global": true,
+  "id": "6ad9ad2f5167fee9b397d036",
+  "name": "Collector Ingest (HTTP)",
+  "node": null,
+  "static_fields": {},
+  "title": "Collector Ingest (HTTP)",
+  "type": "org.graylog.collectors.input.CollectorIngestHttpInput"
+}

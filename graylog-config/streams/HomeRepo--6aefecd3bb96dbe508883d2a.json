@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-11-08T03:30:27.451Z",
+  "creator_user_id": "admin",
+  "description": "События HomeRepo по GELF (вход Homelab tools, UDP 12206), глава 21",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6aefecd3bb96dbe508883d2a",
+  "index_set_id": "6a36294c88b8df857cfdb619",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "homelab_app = homerepo",
+      "field": "homelab_app",
+      "id": "6aefecd3bb96dbe508883d2d",
+      "inverted": false,
+      "stream_id": "6aefecd3bb96dbe508883d2a",
+      "type": 1,
+      "value": "homerepo"
+    }
+  ],
+  "title": "HomeRepo"
+}

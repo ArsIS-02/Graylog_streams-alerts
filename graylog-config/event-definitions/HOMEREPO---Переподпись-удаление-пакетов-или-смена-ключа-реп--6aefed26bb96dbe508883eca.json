@@ -1,0 +1,143 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "hr_event:audit AND hr_action:(package_resign OR resign_foreign OR package_delete OR repo_key)",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aefecd3bb96dbe508883d2a"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "В HomeRepo переподписаны пакеты (в том числе чужие), удалены пакеты или изменён ключ подписи. Всё, что подписано ключом репозитория, устройства установят без вопросов: такие действия должны быть ожидаемыми.\nMITRE ATT&CK. Тактики: Initial Access. Техники: T1195.002 Compromise Software Supply Chain.",
+  "field_spec": {
+    "action": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hr_action_name}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "detail": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hr_detail}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hr_user}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Initial Access",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1195.002 Compromise Software Supply Chain",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1195.002",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6aefed26bb96dbe508883eca",
+  "key_spec": [
+    "action"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6aefecd4bb96dbe508883d5e",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "homerepo",
+    "high"
+  ],
+  "title": "HOMEREPO - Переподпись, удаление пакетов или смена ключа репозитория",
+  "updated_at": "2026-11-11T13:27:59.396Z"
+}

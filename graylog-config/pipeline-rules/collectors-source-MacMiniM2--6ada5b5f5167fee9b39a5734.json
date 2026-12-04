@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-22T18:52:15.903Z",
+  "description": "Имя хоста для агента macOS MacMiniM2 (unified log не передаёт host_hostname)",
+  "errors": null,
+  "id": "6ada5b5f5167fee9b39a5734",
+  "modified_at": "2026-10-22T18:52:15.903Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"collectors: source MacMiniM2\"\nwhen\n  to_string($message.agent_id) == \"ce9a6a8a-ba5c-47ed-944d-8d6df54721aa\"\nthen\n  set_field(\"source\", \"MacMiniM2\");\nend",
+  "title": "collectors: source MacMiniM2"
+}

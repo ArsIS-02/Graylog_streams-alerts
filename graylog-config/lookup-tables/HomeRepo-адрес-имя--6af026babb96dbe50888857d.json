@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6af026babb96dbe508888572",
+  "content_pack": null,
+  "data_adapter_id": "6af026babb96dbe508888577",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "Адреса устройств с агентом и найденных сканером → имя (DSV по HTTP)",
+  "id": "6af026babb96dbe50888857d",
+  "name": "homerepo-ip-names",
+  "title": "HomeRepo: адрес → имя"
+}

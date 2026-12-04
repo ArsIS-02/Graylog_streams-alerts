@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-22T18:52:15.886Z",
+  "description": "Подставляет короткое имя хоста из host_hostname в поле source (Linux, Windows)",
+  "errors": null,
+  "id": "6ada5b5f5167fee9b39a5730",
+  "modified_at": "2026-10-22T18:52:15.886Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"collectors: hostname as source\"\nwhen\n  has_field(\"host_hostname\")\nthen\n  set_field(\"source\", regex_replace(\"^([^.]+).*$\", to_string($message.host_hostname), \"$1\", true));\nend",
+  "title": "collectors: hostname as source"
+}

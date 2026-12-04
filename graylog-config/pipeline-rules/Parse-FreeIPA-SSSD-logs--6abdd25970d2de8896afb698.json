@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-01T03:24:09.065Z",
+  "description": "Parse FreeIPA SSSD logs",
+  "errors": null,
+  "id": "6abdd25970d2de8896afb698",
+  "modified_at": "2026-10-01T03:24:09.065Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "rule \"Parse FreeIPA SSSD logs\"\nwhen\n    has_field(\"application_name\") AND to_string($message.application_name) == \"freeipa_sssd\"\nthen\n    let m = grok(pattern: \"%{FREEIPA_SSSD}\", value: to_string($message.message), only_named_captures: true);\n    set_fields(m);\nend",
+  "title": "Parse FreeIPA SSSD logs"
+}

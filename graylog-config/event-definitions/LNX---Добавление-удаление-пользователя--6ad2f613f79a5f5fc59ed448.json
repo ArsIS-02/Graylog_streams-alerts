@@ -1,0 +1,124 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-"
+        },
+        "right": {
+          "expr": "number",
+          "value": 0.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [
+      "source"
+    ],
+    "query": "(audit_type:ADD_USER OR audit_type:DEL_USER) AND res:success*",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "На хосте успешно добавлен или удалён локальный пользователь. В исходных сообщениях: учётка и инициатор (auid).\nMITRE ATT&CK. Тактики: Persistence. Техники: T1136.001 Local Account.",
+  "field_spec": {
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Persistence",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1136.001 Local Account",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1136.001",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad2f613f79a5f5fc59ed448",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-11-27T05:59:11.997Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "LNX - Добавление/удаление пользователя",
+  "updated_at": "2026-11-11T13:28:05.188Z"
+}

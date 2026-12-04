@@ -1,0 +1,122 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "kn_event_type:(SSH_Connection OR SSH_Success) AND NOT kn_src_ip:(\"192.168.1.137\")",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a36313088b8df857cfde88f"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "SSH-подключение к роутеру Keenetic с IP, не входящего в белый список (сервер Graylog).\nMITRE ATT&CK. Тактики: Lateral Movement. Техники: T1021.004 SSH.",
+  "field_spec": {
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Lateral Movement",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1021.004 SSH",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1021.004",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "src_ip": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.kn_src_ip}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad383f1cc18050c4f1ed7e3",
+  "key_spec": [
+    "host",
+    "src_ip"
+  ],
+  "matched_at": "2026-12-03T03:25:52.000Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae75423bb96dbe5087d79a8",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "high",
+    "keenetic"
+  ],
+  "title": "KEENETIC - Вход в админку роутера (SSH)",
+  "updated_at": "2026-11-15T16:48:41.312Z"
+}

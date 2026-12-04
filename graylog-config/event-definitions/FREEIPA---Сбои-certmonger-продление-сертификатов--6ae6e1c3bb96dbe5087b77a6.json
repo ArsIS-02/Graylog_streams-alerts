@@ -1,0 +1,99 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "message:certmonger AND NOT message:ansible* AND message:(\"Cannot contact\" OR CA_UNREACHABLE OR NEED_GUIDANCE OR CA_REJECTED OR \"ca-error\")",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a37eff6e24d85dd10885bca"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Certmonger не смог продлить или получить сертификат. Сертификаты сервера могут истечь, после чего FreeIPA перестанет работать.",
+  "field_spec": {
+    "component": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.application_name}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ae6e1c3bb96dbe5087b77a6",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 86400000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae6e19fbb96dbe5087b75e7",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "freeipa",
+    "medium"
+  ],
+  "title": "FREEIPA - Сбои certmonger (продление сертификатов)",
+  "updated_at": "2026-11-11T13:27:55.665Z"
+}

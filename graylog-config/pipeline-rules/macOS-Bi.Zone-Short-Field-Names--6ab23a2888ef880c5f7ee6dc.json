@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-22T08:19:52.177Z",
+  "description": "Creates short mac_bz_* field names for Bi.Zone macOS logs",
+  "errors": null,
+  "id": "6ab23a2888ef880c5f7ee6dc",
+  "modified_at": "2026-09-22T08:19:52.177Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"macOS Bi.Zone: Short Field Names\"\nwhen\n  has_field(\"event_type\")\nthen\n  set_field(\"mac_bz_event_type\", to_string($message.event_type));\n  set_field(\"mac_bz_event_id\", to_string($message.event_id));\n  set_field(\"mac_bz_host\", to_string($message.dev_fqdn));\n  set_field(\"mac_bz_user\", to_string($message.usr_tgt_name));\n  set_field(\"mac_bz_rule\", to_string($message.rule_name));\n  set_field(\"mac_bz_action\", to_string($message.Action));\n  set_field(\"mac_bz_os\", to_string($message.SystemOSName));\n  set_field(\"mac_bz_ip\", to_string($message.source));\n  set_field(\"mac_bz_serial\", to_string($message.dev_serial));\n  set_field(\"mac_bz_sensor_version\", to_string($message.sensor_version));\n  set_field(\"mac_bz_user_id\", to_string($message.usr_tgt_id));\n  set_field(\"mac_bz_user_groups\", to_string($message.usr_tgt_group_name));\n  set_field(\"mac_bz_user_home\", to_string($message.usr_tgt_home_dir));\n  set_field(\"mac_bz_logon_time\", to_string($message.usr_tgt_logon_time));\nend",
+  "title": "macOS Bi.Zone: Short Field Names"
+}

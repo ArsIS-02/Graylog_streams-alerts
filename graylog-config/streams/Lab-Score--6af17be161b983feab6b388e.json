@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-11-09T07:53:05.809Z",
+  "creator_user_id": "admin",
+  "description": "Еженедельные отчёты зрелости лаборатории",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6af17be161b983feab6b388e",
+  "index_set_id": "6a36294c88b8df857cfdb619",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "",
+      "field": "homelab_app",
+      "id": "6af17be161b983feab6b3891",
+      "inverted": false,
+      "stream_id": "6af17be161b983feab6b388e",
+      "type": 1,
+      "value": "labscore"
+    }
+  ],
+  "title": "Lab Score"
+}

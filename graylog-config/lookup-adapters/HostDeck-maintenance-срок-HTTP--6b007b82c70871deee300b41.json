@@ -1,0 +1,24 @@
+{
+  "_scope": "DEFAULT",
+  "config": {
+    "case_insensitive_lookup": true,
+    "check_presence_only": false,
+    "ignorechar": "#",
+    "key_column": 0,
+    "line_separator": "\n",
+    "quotechar": "\"",
+    "refresh_interval": 60,
+    "separator": ",",
+    "type": "dsvhttp",
+    "url": "http://127.0.0.1:8080/api/export/hosts.csv?token=jqEhyOs2mtAxE446P3XkpJKMHhnjhMBV&key=name&header=0",
+    "value_column": 9
+  },
+  "content_pack": null,
+  "custom_error_ttl": null,
+  "custom_error_ttl_enabled": false,
+  "custom_error_ttl_unit": null,
+  "description": "Активное обслуживание из HostDeck CSV; секретный URL не выводится",
+  "id": "6b007b82c70871deee300b41",
+  "name": "hostdeck-maintenance-until-http",
+  "title": "HostDeck maintenance: срок (HTTP)"
+}

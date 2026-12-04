@@ -1,0 +1,156 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "mac_bz_event_type:SSHKeyInfo AND NOT auth_key_fingerprint:(\"SHA256:8dubGwbg2XxIh2eaC8N3qEtfrFpYC9kcDjAICme6Sxo\" OR \"SHA256:G4qQi+ybGhJXKanFm1ayrgx1WXILdwExtcJKLjDCLjw\" OR \"SHA256:H0079HocHA6d7LWXBr1PdO+QbY3dVT6JEwEK9PLLWV0\" OR \"SHA256:HXZkCt0v6zWy3odYVoL0Y3PuFVenxrL8DCS7AYgMyHM\" OR \"SHA256:OL2R5gYDpaMvY5KZf4HiPpzvz/IxJqr2ZKgBDXPXw78\" OR \"SHA256:akRodw0f+LWX91jmHyAbcZ/hjlAkNjfS7EYNYDnbEeQ\" OR \"SHA256:lOTgBZ8m/hicwrqej4xY+ZAFRler4Q5A0X372UayW6M\" OR \"SHA256:nTzaPTeFkcbdfHl2n7aaEa+M5ETCzN3VA9q5mylm5v4\" OR \"SHA256:nlwK5MCHgBro/B3o/PcroSYIaa803TBQaIiLgRzwL/g\" OR \"SHA256:uX/+Fp6Lb1349sN88Uhho/u/Ad/ETLCFw6GdtBKgJvY\" OR \"SHA256:wi+GgrkLHv9gPZYvmrSAuTj/coIyN8ECjBj61x3I3A8\" OR \"SHA256:lbW2Do5u0QMoBzRofZoIpCm7varb1TszPvoXgV3EPxQ\" OR \"SHA256:XG0Lc0LXq7qLmVnTKo1C/48IGxMA+RNeCer0XQYjHU8\" OR \"SHA256:aYGMsQBFOqoVjeZ/9WXS8+pTLOz9pqEVUCcUHwPFWEQ\" OR \"SHA256:UYS6QzKTKgFwGBfGsk3fmvfnZ8yVhxE3Pb/CgUteskc\")",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6ace5fc8f4876d4ecb1a556b"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "В authorized_keys появился ключ, отпечатка которого нет в белом списке (15 ключей на 19.11.2026). Возможен бэкдор-доступ по SSH.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техники: T1098.004 SSH Authorized Keys.",
+  "field_spec": {
+    "file": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.file_path}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "fingerprint": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.auth_key_fingerprint}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "key_comment": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.auth_key_description}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Persistence",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1098.004 SSH Authorized Keys",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1098.004",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.mac_bz_user}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30e17cc18050c4f1d904c",
+  "key_spec": [
+    "host",
+    "fingerprint"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 604800000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4bf7a68bf21dfabbaa3b",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "macos",
+    "bizone",
+    "high"
+  ],
+  "title": "macOS - Bi.Zone: неизвестный SSH-ключ в authorized_keys",
+  "updated_at": "2026-11-19T02:19:49.867Z"
+}

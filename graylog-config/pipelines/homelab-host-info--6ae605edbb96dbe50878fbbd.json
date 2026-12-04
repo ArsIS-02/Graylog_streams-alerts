@@ -1,0 +1,21 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T15:14:53.484Z",
+  "description": "host_role и host_os по source (стадия 2: source у Collectors ставится в стадии 1).",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6ae605edbb96dbe50878fbbd",
+  "modified_at": "2026-10-31T15:14:53.484Z",
+  "source": "pipeline \"homelab: host info\"\nstage 2 match either\n  rule \"homelab: host_role\";\n  rule \"homelab: host_os\";\nend",
+  "stages": [
+    {
+      "match": "EITHER",
+      "rules": [
+        "homelab: host_role",
+        "homelab: host_os"
+      ],
+      "stage": 2
+    }
+  ],
+  "title": "homelab: host info"
+}

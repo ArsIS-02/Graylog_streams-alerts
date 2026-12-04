@@ -1,0 +1,154 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "key:(identity_modification OR etcpasswd OR etcgroup OR opasswd) AND audit_type:SYSCALL AND NOT exe:(\"/usr/sbin/unix_chkpwd\" OR \"/usr/lib/systemd/systemd-userwork\" OR \"/var/ossec/bin/wazuh-modulesd\" OR \"/var/ossec/bin/wazuh-syscheckd\" OR \"/usr/libexec/accounts-daemon\") AND NOT auid:4294967295",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Запись или смена атрибутов файлов учётных записей (/etc/passwd, /etc/shadow, /etc/group, /etc/security/opasswd) вне штатных служб. Возможно создание скрытой учётки или смена пароля.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техники: T1098 Account Manipulation.\nУточнено 21.11.2026: добавлен актуальный ключ auditd identity_modification; старые ключи etcpasswd/etcgroup/opasswd сохранены для совместимости. На истории 30 дней новый ключ дал 14 событий, которые прежний запрос не видел. Отключённый широкий PATH-детект не включался.\nСквозной тест 21.11.2026: useradd/usermod/userdel временной учётной записи дали 6 SYSCALL с ключом identity_modification и 6 событий правила. Пользователь без домашнего каталога и с nologin удалён; широкое PATH-правило остаётся DISABLED.",
+  "field_spec": {
+    "audit_key": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.key}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "audit_user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.auid_decoded}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "exe": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.exe}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Persistence",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1098 Account Manipulation",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1098",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.uid_decoded}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30ab9cc18050c4f1d7d96",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-11-27T06:08:13.747Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "linux",
+    "high"
+  ],
+  "title": "LNX - Изменение /etc/passwd, shadow, group",
+  "updated_at": "2026-11-21T11:27:21.205Z"
+}

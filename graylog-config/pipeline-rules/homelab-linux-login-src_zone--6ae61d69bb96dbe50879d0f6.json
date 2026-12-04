@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T16:55:05.852Z",
+  "description": "Добавляет src_zone (сеть адреса src_ip) по CIDR-таблице homelab-subnets.",
+  "errors": null,
+  "id": "6ae61d69bb96dbe50879d0f6",
+  "modified_at": "2026-10-31T16:55:05.852Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"homelab: linux login src_zone\"\nwhen\n  has_field(\"src_ip\")\n  AND lookup_has_value(\"homelab-subnets\", to_string($message.src_ip))\nthen\n  set_field(\"src_zone\", lookup_value(\"homelab-subnets\", to_string($message.src_ip)));\nend",
+  "title": "homelab: linux login src_zone"
+}

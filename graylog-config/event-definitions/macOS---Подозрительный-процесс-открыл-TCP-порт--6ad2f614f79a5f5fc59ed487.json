@@ -1,0 +1,161 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "name:listening_ports AND (columns_name:/(nc|ncat|netcat|python([0-9]+(\\.[0-9]+)?)?|bash|sh)/ AND NOT columns_port:(22 OR 80 OR 443 OR 4000)) AND action:added",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a362fa188b8df857cfdd94e"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "nc/ncat/python, включая версионные python3.x, bash/sh начал слушать нестандартный порт. Возможен бэкдор или reverse shell.\nMITRE ATT&CK. Тактики: Command and Control. Техники: T1571 Non-Standard Port.",
+  "field_spec": {
+    "address": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.columns_address}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Command and Control",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1571 Non-Standard Port",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1571",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "pid": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.columns_pid}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "port": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.columns_port}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "process": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.columns_name}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "protocol": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.columns_protocol}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad2f614f79a5f5fc59ed487",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-11-26T04:12:20.179Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4bf7a68bf21dfabbaa3b",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "macOS - Подозрительный процесс открыл TCP-порт",
+  "updated_at": "2026-11-21T15:35:25.400Z"
+}

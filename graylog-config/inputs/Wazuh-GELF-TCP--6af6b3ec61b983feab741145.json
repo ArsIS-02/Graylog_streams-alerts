@@ -1,0 +1,18 @@
+{
+  "attributes": {
+    "bind_address": "0.0.0.0",
+    "number_worker_threads": 4,
+    "port": 12208,
+    "recv_buffer_size": 1048576
+  },
+  "content_pack": null,
+  "created_at": "2026-11-13T06:53:32.494Z",
+  "creator_user_id": "admin",
+  "global": true,
+  "id": "6af6b3ec61b983feab741145",
+  "name": "GELF TCP",
+  "node": null,
+  "static_fields": {},
+  "title": "Wazuh (GELF TCP)",
+  "type": "org.graylog2.inputs.gelf.tcp.GELFTCPInput"
+}

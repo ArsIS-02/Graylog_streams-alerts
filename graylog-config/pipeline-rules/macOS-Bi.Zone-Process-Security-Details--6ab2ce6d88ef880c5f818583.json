@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-22T18:52:29.342Z",
+  "description": "Extract critical process, parent process, and file integrity fields",
+  "errors": null,
+  "id": "6ab2ce6d88ef880c5f818583",
+  "modified_at": "2026-09-22T18:52:29.342Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"macOS Bi.Zone: Process & Security Details\"\nwhen\n  has_field(\"proc_file_path\") OR has_field(\"cmdline\")\nthen\n  set_field(\"mac_bz_cmdline\", to_string($message.cmdline));\n  set_field(\"mac_bz_proc_path\", to_string($message.proc_file_path));\n  set_field(\"mac_bz_proc_name\", to_string($message.proc_file_name));\n  set_field(\"mac_bz_proc_sha256\", to_string($message.proc_file_sha256));\n  set_field(\"mac_bz_proc_signed\", to_string($message.proc_file_signed));\n  set_field(\"mac_bz_proc_id\", to_string($message.proc_id));\n  set_field(\"mac_bz_parent_cmdline\", to_string($message.proc_p_cmdline));\n  set_field(\"mac_bz_parent_path\", to_string($message.proc_p_file_path));\n  set_field(\"mac_bz_parent_name\", to_string($message.proc_p_file_name));\n  set_field(\"mac_bz_sensor_ver\", to_string($message.sensor_version));\n  set_field(\"mac_bz_dev_serial\", to_string($message.dev_serial));\nend",
+  "title": "macOS Bi.Zone: Process & Security Details"
+}

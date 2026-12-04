@@ -1,0 +1,24 @@
+{
+  "attributes": {
+    "allow_override_date": true,
+    "bind_address": "0.0.0.0",
+    "charset_name": "UTF-8",
+    "expand_structured_data": false,
+    "force_rdns": false,
+    "number_worker_threads": 4,
+    "port": 1515,
+    "recv_buffer_size": 262144,
+    "store_full_message": false,
+    "timezone": "NotSet"
+  },
+  "content_pack": null,
+  "created_at": "2026-06-20T05:56:37.042Z",
+  "creator_user_id": "admin",
+  "global": true,
+  "id": "6a3629b688b8df857cfdb8f8",
+  "name": "Syslog UDP",
+  "node": "d4314794-e8c7-4c60-8be6-1a6feb63076e",
+  "static_fields": {},
+  "title": "Syslog UDP",
+  "type": "org.graylog2.inputs.syslog.udp.SyslogUDPInput"
+}

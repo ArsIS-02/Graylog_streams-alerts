@@ -1,0 +1,77 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-000"
+        },
+        "right": {
+          "expr": "number",
+          "value": 0.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 0,
+    "execute_every_ms": 900000,
+    "filters": [],
+    "group_by": [
+      "container_name"
+    ],
+    "query": "container_name:loki AND loglevel:error",
+    "query_parameters": [],
+    "search_within_ms": 900000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-000",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6ad43d3fcc18050c4f1fa113"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Loki пишет level=error (например, write operation failed).",
+  "field_spec": {},
+  "id": "6ad8a524ee89e53dab55fecf",
+  "key_spec": [],
+  "matched_at": "2026-11-30T09:30:35.372Z",
+  "notification_settings": {
+    "backlog_size": 0,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae6b2e9bb96dbe5087a9712",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "Контейнеры: Loki — ошибки приёма",
+  "updated_at": "2026-11-11T13:28:48.797Z"
+}

@@ -1,0 +1,176 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "win_event_id:4104 AND message:(\"DownloadString\" OR \"DownloadFile\" OR \"Invoke-Expression\" OR \"IEX\" OR \"Net.WebClient\" OR \"Invoke-WebRequest\")",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a3630b288b8df857cfde575"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Script Block Logging (4104): DownloadString, Net.WebClient, Invoke-WebRequest или IEX. Типичный загрузчик.\nMITRE ATT&CK. Тактики: Execution, Command and Control. Техники: T1059.001 PowerShell; T1105 Ingress Tool Transfer.",
+  "field_spec": {
+    "command_line": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_command_line}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event_id": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_event_id}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "image": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_image}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Execution",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1059.001 PowerShell",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1059.001, T1105",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "parent_image": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.winlogbeat_winlog_event_data_ParentImage}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "script": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.winlogbeat_winlog_event_data_ScriptBlockText}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_user}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30abacc18050c4f1d7e1f",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-12-03T02:33:43.928Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4b6da68bf21dfabba5ed",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "windows",
+    "high"
+  ],
+  "title": "Windows - PowerShell скачивает и исполняет код",
+  "updated_at": "2026-11-11T13:28:34.974Z"
+}

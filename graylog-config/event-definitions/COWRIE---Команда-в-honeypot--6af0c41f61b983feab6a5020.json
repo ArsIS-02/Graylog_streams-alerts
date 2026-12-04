@@ -1,0 +1,93 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "tool:cowrie AND event:\"cowrie.command.input\"",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6af0c40e61b983feab6a4fc4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Внутри honeypot выполнена команда: разведка (uname, ip a), закачка (wget/curl), запуск вредоноса. Текст команды — в поле input, адрес — src_ip.\nMITRE ATT&CK. Тактика: Execution / Discovery. Техники: T1059.004 Command and Scripting Interpreter: Unix Shell, T1033 System Owner/User Discovery.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "input": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.input}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "src_ip": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.src_ip}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af0c41f61b983feab6a5020",
+  "key_spec": [],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6aefecd4bb96dbe508883d5e",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "COWRIE - Команда в honeypot",
+  "updated_at": "2026-11-11T13:27:49.805Z"
+}

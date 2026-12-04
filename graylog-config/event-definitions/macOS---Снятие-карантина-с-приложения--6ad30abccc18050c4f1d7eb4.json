@@ -1,0 +1,143 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "name:es_process_events AND columns_path:\"/usr/bin/xattr\" AND message:\"com.apple.quarantine\" AND NOT columns_cmdline:/.*KimiCU[.]app.*/",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a362fa188b8df857cfdd94e"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "С файла снят атрибут com.apple.quarantine — Gatekeeper не проверит приложение при запуске.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1553.001 Gatekeeper Bypass. [04.12: исключены обновления KimiCU.app — легитимное снятие карантина при апдейте клиента Kimi]",
+  "field_spec": {
+    "cmdline": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.columns_cmdline}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Defense Impairment",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1553.001 Gatekeeper Bypass",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1553.001",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "path": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.columns_path}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.columns_username}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30abccc18050c4f1d7eb4",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-12-04T18:39:03.936Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4bf7a68bf21dfabbaa3b",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 1,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "macos",
+    "low"
+  ],
+  "title": "macOS - Снятие карантина с приложения",
+  "updated_at": "2026-12-04T18:47:03.664Z"
+}

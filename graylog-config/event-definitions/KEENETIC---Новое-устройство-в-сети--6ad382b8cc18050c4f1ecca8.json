@@ -1,0 +1,144 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "kn_event_type:DHCP_Request AND NOT message:STATE_RENEWING AND NOT kn_mac:(\"3a:c4:59:0e:0e:c9\" OR \"18:4a:53:06:4a:c4\" OR \"d8:cb:8a:57:05:09\" OR \"de:63:74:9d:1a:55\" OR \"84:2f:57:4b:55:60\" OR \"88:a2:9e:4c:2e:e5\" OR \"e8:ff:1e:da:8e:c2\" OR \"be:32:2c:15:47:12\" OR \"f4:4d:30:1a:2d:d8\" OR \"60:c5:47:23:2f:d3\" OR \"da:43:c8:56:a1:9b\" OR \"3c:07:54:4b:c8:f3\" OR \"62:40:3a:f1:00:03\" OR \"c0:bf:be:c7:05:fb\" OR \"b8:76:3f:a3:bd:05\" OR \"f8:f0:82:4c:f8:55\") AND NOT message:\"f8:f0:82:4c:f8:55\"",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a36313088b8df857cfde88f"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "DHCP выдал адрес устройству, MAC которого отсутствует в белом списке (15 MAC на 17.10.2026). Возможно подключение нового клиента.\nMITRE ATT&CK. Тактики: Initial Access. Техники: T1200 Hardware Additions.",
+  "field_spec": {
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "hostname": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.kn_hostname}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ip": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.kn_assigned_ip}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mac": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.kn_mac}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Initial Access",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1200 Hardware Additions",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1200",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad382b8cc18050c4f1ecca8",
+  "key_spec": [
+    "host",
+    "mac"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 604800000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae75423bb96dbe5087d79a8",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "medium",
+    "keenetic"
+  ],
+  "title": "KEENETIC - Новое устройство в сети",
+  "updated_at": "2026-11-29T15:50:18.963Z"
+}

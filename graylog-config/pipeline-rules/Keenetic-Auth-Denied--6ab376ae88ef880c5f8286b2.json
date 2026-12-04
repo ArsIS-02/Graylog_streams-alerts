@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-23T06:50:22.559Z",
+  "description": "Parse denied access attempts",
+  "errors": null,
+  "id": "6ab376ae88ef880c5f8286b2",
+  "modified_at": "2026-09-23T06:50:22.559Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"Keenetic: Auth Denied\"\nwhen\n  contains(to_string($message.message), \"denied for user\")\nthen\n  let m = grok(pattern: \"Core::Authenticator: access to %{QS:kn_service} denied for user %{QS:kn_user}\", value: to_string($message.message), only_named_captures: true);\n  set_field(\"kn_event_type\", \"Auth_Denied\");\n  set_field(\"kn_user\", m[\"kn_user\"]);\n  set_field(\"kn_service\", m[\"kn_service\"]);\nend",
+  "title": "Keenetic: Auth Denied"
+}

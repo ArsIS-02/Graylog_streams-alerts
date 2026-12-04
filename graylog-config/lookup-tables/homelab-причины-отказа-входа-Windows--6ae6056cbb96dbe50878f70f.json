@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6ae6056cbb96dbe50878f709",
+  "content_pack": null,
+  "data_adapter_id": "6ae6056cbb96dbe50878f70c",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "Status / SubStatus из 4625 (0xc000006d …) → причина",
+  "id": "6ae6056cbb96dbe50878f70f",
+  "name": "homelab-windows-status",
+  "title": "homelab: причины отказа входа Windows"
+}

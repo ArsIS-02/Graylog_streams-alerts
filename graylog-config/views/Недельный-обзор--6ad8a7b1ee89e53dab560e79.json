@@ -1,0 +1,639 @@
+{
+  "created_at": "2026-11-29T18:43:39.727Z",
+  "description": "",
+  "favorite": false,
+  "id": "6ad8a7b1ee89e53dab560e79",
+  "last_updated_at": "2026-11-30T08:38:30.023Z",
+  "owner": null,
+  "properties": [],
+  "requires": {},
+  "search_id": "6b0c725bc70871deee46038c",
+  "state": {
+    "b4995727-ce92-4dd6-871a-2b195f60b513": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "092d09f7-78d5-4915-866d-86645e50d20b": {
+          "col": 7,
+          "height": 6,
+          "row": 9,
+          "width": 6
+        },
+        "2e0cd4b6-74d1-4863-8412-9ac820fbfc49": {
+          "col": 1,
+          "height": 16,
+          "row": 15,
+          "width": "Infinity"
+        },
+        "44e53f72-2e4a-4fe6-89ce-b05a06872a58": {
+          "col": 4,
+          "height": 3,
+          "row": 1,
+          "width": 3
+        },
+        "52083c4f-3a91-484e-8a63-832025ce9ddc": {
+          "col": 1,
+          "height": 6,
+          "row": 9,
+          "width": 6
+        },
+        "7326ec0d-4f96-4054-8aff-99fcdd2edd59": {
+          "col": 1,
+          "height": 3,
+          "row": 1,
+          "width": 3
+        },
+        "a65486d5-a686-4256-86b5-553c9658cd1c": {
+          "col": 7,
+          "height": 3,
+          "row": 1,
+          "width": 3
+        },
+        "b4cb59c6-7e48-474f-80fd-27fc9ab7cb10": {
+          "col": 10,
+          "height": 3,
+          "row": 1,
+          "width": 3
+        },
+        "f49bfe1e-2519-4ae8-82c4-8545dc4e6b25": {
+          "col": 1,
+          "height": 5,
+          "row": 4,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "tab": {
+          "title": "Безопасность · 30 дней"
+        },
+        "widget": {
+          "092d09f7-78d5-4915-866d-86645e50d20b": "Топ объектов срабатываний за 30 дней",
+          "2e0cd4b6-74d1-4863-8412-9ac820fbfc49": "Справочник",
+          "44e53f72-2e4a-4fe6-89ce-b05a06872a58": "HIGH за 30 дней",
+          "52083c4f-3a91-484e-8a63-832025ce9ddc": "Топ-15 правил за 30 дней (по id)",
+          "7326ec0d-4f96-4054-8aff-99fcdd2edd59": "События за 30 дней",
+          "a65486d5-a686-4256-86b5-553c9658cd1c": "MEDIUM за 30 дней",
+          "b4cb59c6-7e48-474f-80fd-27fc9ab7cb10": "LOW за 30 дней",
+          "f49bfe1e-2519-4ae8-82c4-8545dc4e6b25": "События по дням и приоритету"
+        }
+      },
+      "widget_mapping": {
+        "092d09f7-78d5-4915-866d-86645e50d20b": [
+          "02f03901-abed-42a0-854b-d0823c2f0ecc"
+        ],
+        "44e53f72-2e4a-4fe6-89ce-b05a06872a58": [
+          "08df5b59-7edd-41e4-8892-84b4e453c121"
+        ],
+        "52083c4f-3a91-484e-8a63-832025ce9ddc": [
+          "0264e2f8-3832-4e19-8896-e180a5acecae"
+        ],
+        "7326ec0d-4f96-4054-8aff-99fcdd2edd59": [
+          "2f716a48-4b49-44a7-8988-543c6bcc73ba"
+        ],
+        "a65486d5-a686-4256-86b5-553c9658cd1c": [
+          "b7c090bb-1623-49e0-8431-fe1369c675d6"
+        ],
+        "b4cb59c6-7e48-474f-80fd-27fc9ab7cb10": [
+          "e9502435-1dff-40b9-8a18-4dab572199c2"
+        ],
+        "f49bfe1e-2519-4ae8-82c4-8545dc4e6b25": [
+          "d74f2725-dc7d-469d-8b55-bd2b7dcac467"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "key"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "092d09f7-78d5-4915-866d-86645e50d20b",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 2592000,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "7326ec0d-4f96-4054-8aff-99fcdd2edd59",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 2592000,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "event_definition_id"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "52083c4f-3a91-484e-8a63-832025ce9ddc",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 2592000,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 3,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 3,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "priority"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "type": "timeunit",
+                    "unit": "days",
+                    "value": 1
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "f49bfe1e-2519-4ae8-82c4-8545dc4e6b25",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 2592000,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "text": "**Справочник: id правила → название** (последние 6 символов `event_definition_id`)\n\n- `1ed7eb` … FREEIPA - Выпуск сертификата в CA (Dogtag)\n- `1ecca0` … FREEIPA - Подбор пароля (10+ PREAUTH_FAILED за 5 мин)\n- `1ecc98` … HEALTH - Клиенты не могут связаться с KDC\n- `1ed7e3` … KEENETIC - Вход в админку роутера (SSH)\n- `1ecca8` … KEENETIC - Новое устройство в сети\n- `1edb48` … KEENETIC - Отказы WireGuard (ежедневная сводка)\n- `9ed45a` … LNX - Брутфорс SSH (5+ неудачных входов за 5 мин)\n- `9edafa` … LNX - Добавление SSH-ключа в authorized_keys\n- `9ed448` … LNX - Добавление/удаление пользователя\n- `1d7dcf` … LNX - Закрепление через systemctl enable\n- `1d7daf` … LNX - Затирание следов (shred, history, truncate логов)\n- `1d7d96` … LNX - Изменение /etc/passwd, shadow, group\n- `1d7d9e` … LNX - Изменение sshd_config\n- `9ed450` … LNX - Изменение прав доступа (chmod)\n- `1d7dd7` … LNX - Изменение правил firewall (iptables, nft)\n- `1d7dc7` … LNX - Исполнение из памяти (memfd_create)\n- `9ed46e` … LNX - Использование sudo\n- `9ed462` … LNX - Неудачная попытка sudo\n- `1d7da6` … LNX - Обратная оболочка (/dev/tcp)\n- `9ed477` … LNX - Остановка службы (systemctl stop)\n- `1d7ddf` … LNX - Отказ SELinux (AVC)\n- `1d7db7` … LNX - Отключение аудита или удаление правил auditd\n- `1d7dbf` … LNX - Подозрительные утилиты (base64, nc, socat, scp)\n- `1d7de7` … LNX - Разведка (id, whoami)\n- `19e330` … System notification events\n- `1d7dff` … Windows - Defender обнаружил угрозу или отключён\n- `1d7e44` … Windows - LOLBins (certutil, mshta, bitsadmin, regsvr32)\n- `1d7e17` … Windows - PowerShell с закодированной командой\n- `1d7e1f` … Windows - PowerShell скачивает и исполняет код\n- `1d7e3c` … Windows - Автозагрузка через ключ реестра Run\n- `1d7e57` … Windows - Вход по RDP\n- `1d7df7` … Windows - Доступ к памяти LSASS\n- `9ed4c9` … Windows - Изменение группы «Администраторы домена»\n- `1d7e27` … Windows - Изменение привилегированных групп и учёток\n- `1d7e31` … Windows - Новая служба\n- `1ed7f3` … Windows - Отключение Firewall (netsh или PS)\n- `1d7e0f` … Windows - Офисное приложение запустило оболочку\n- `1d7def` … Windows - Очистка журнала событий\n- `9ed4d1` … Windows - Подбор пароля (5+ ошибок входа 4625 за 5 мин)\n- `1d7e5f` … Windows - Серия разведки (5+ команд за 5 мин)\n- `1d7e4c` … Windows - Создание задачи через schtasks\n- `9ed4d9` … Windows - Создание/удаление локального пользователя (net user)\n- `1d7e07` … Windows - Удаление теневых копий\n- `1d904c` … macOS - Bi.Zone: неизвестный SSH-ключ в authorized_keys\n- `1d909c` … macOS - Bi.Zone: неудачные входы по SSH\n- `1d9059` … macOS - Bi.Zone: новое правило в sudoers\n- `1d9066` … macOS - Bi.Zone: новый пользователь\n- `1d903d` … macOS - Bi.Zone: новый элемент автозагрузки\n- `1d90a9` … macOS - Bi.Zone: опасная команда в истории оболочки\n- `1d9080` … macOS - Bi.Zone: подозрительная запись в hosts\n- `1d908f` … macOS - Bi.Zone: процесс из /tmp или /Users/Shared\n- `1d9073` … macOS - Bi.Zone: смена DNS-серверов\n- `9ed4a7` … macOS - Активность AirDrop\n- `1d7eac` … macOS - Включение удалённого входа или Screen Sharing\n- `1d7e8c` … macOS - Вмешательство в TCC\n- `1d7e70` … macOS - Выгрузка паролей из Keychain\n- `9ed48f` … macOS - Выполнение команды через sudo\n- `1d7ea4` … macOS - Загрузка расширения ядра\n- `1d7e9c` … macOS - Запуск программы из /tmp или /Users/Shared\n- `9ed47f` … macOS - Изменение /etc/sudoers\n- `9ed497` … macOS - Неудачная попытка sudo (неверный пароль)\n- `9ed49f` … macOS - Новый/изменённый plist в автозагрузке\n- `1d7e84` … macOS - Обратная оболочка (/dev/tcp, pty.spawn)\n- `1d7e67` … macOS - Отключение SIP или Gatekeeper\n- `9ed4b1` … macOS - Подключено Apple-устройство (iPhone/iPad/iPod)\n- `9ed4c1` … macOS - Подключено мобильное устройство (не Apple)\n- `9ed4b9` … macOS - Подключён USB-накопитель\n- `9ed487` … macOS - Подозрительный процесс открыл TCP-порт\n- `1d7eb4` … macOS - Снятие карантина с приложения\n- `1d7e94` … macOS - Создание пользователя или изменение групп\n- `1d7e78` … macOS - Фишинговый запрос пароля через osascript\n- `55fed7` … Контейнеры: Grafana — неудачный вход (подбор пароля)\n- `55fecf` … Контейнеры: Loki — ошибки приёма\n- `55fec7` … Контейнеры: MongoDB — ошибки\n- `55fee9` … Контейнеры: netalertx — всплеск объёма логов\n- `55fedf` … Контейнеры: netalertx — новое устройство в сети\n- `55febf` … Контейнеры: promtail не доставляет логи в Loki\n- `225c18` … Контейнеры: всплеск ошибок\n- `55feb3` … Контейнеры: нехватка памяти или падение процесса\n- `225c30` … Контейнеры: ошибки прав доступа\n- `225c28` … Контейнеры: перезапуски MariaDB\n- `55fd98` … Контейнеры: тишина — atrium\n- `55fd80` … Контейнеры: тишина — grafana\n- `55fda0` … Контейнеры: тишина — komodo_mongo_1\n- `55fd88` … Контейнеры: тишина — loki\n- `55fdb6` … Контейнеры: тишина — netalertx\n- `55fdaa` … Контейнеры: тишина — wazuh.dashboard\n- `55fd90` … Контейнеры: тишина — zaslon\n- `5601a1` … Контейнеры: тишина — нет логов ни от одного контейнера\n\nПравила с ids `1d8195`, `1d814b`, `1d817c`, `1d816f`, `1d81c2` удалены из Graylog, но их события ещё лежат в индексе."
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "2e0cd4b6-74d1-4863-8412-9ac820fbfc49",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "text"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "a65486d5-a686-4256-86b5-553c9658cd1c",
+          "query": {
+            "query_string": "priority:2",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 2592000,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "b4cb59c6-7e48-474f-80fd-27fc9ab7cb10",
+          "query": {
+            "query_string": "priority:1",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 2592000,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "44e53f72-2e4a-4fe6-89ce-b05a06872a58",
+          "query": {
+            "query_string": "priority:3",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 2592000,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    },
+    "fdb53174-fab9-4a67-883b-c9f18c4e6f55": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "d39c46f4-4569-483a-82ed-efba803137b7": {
+          "col": 7,
+          "height": 6,
+          "row": 1,
+          "width": 6
+        },
+        "eb86b870-1c86-4a77-8f4b-be67f76c9320": {
+          "col": 1,
+          "height": 5,
+          "row": 1,
+          "width": 6
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "tab": {
+          "title": "Объём логов · 7 дней"
+        },
+        "widget": {
+          "d39c46f4-4569-483a-82ed-efba803137b7": "Объём логов по дням и потокам (7 дней)",
+          "eb86b870-1c86-4a77-8f4b-be67f76c9320": "Доли потоков за 7 дней"
+        }
+      },
+      "widget_mapping": {
+        "d39c46f4-4569-483a-82ed-efba803137b7": [
+          "84db81e5-384e-4ca1-8f75-c1287f985281"
+        ],
+        "eb86b870-1c86-4a77-8f4b-be67f76c9320": [
+          "0a85570c-baf8-4602-8b76-7cdce496a9ec"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "eb86b870-1c86-4a77-8f4b-be67f76c9320",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 10,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "type": "timeunit",
+                    "unit": "days",
+                    "value": 1
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d39c46f4-4569-483a-82ed-efba803137b7",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "Тренды: события ИБ за 30 дней и объём логов за 7 дней",
+  "title": "📅 Недельный обзор",
+  "type": "DASHBOARD"
+}

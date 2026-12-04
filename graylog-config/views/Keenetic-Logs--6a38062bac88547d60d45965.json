@@ -1,0 +1,153 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6a3805cdac88547d60d45963",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-06-21T15:39:57.930Z",
+  "description": "",
+  "favorite": false,
+  "id": "6a38062bac88547d60d45965",
+  "last_updated_at": "2026-07-05T16:28:32.108Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6a4a86259b9377646339ab08",
+  "state": {
+    "efcf0fab-cd45-4918-bcbc-e05a36579e8d": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "5f94aed9-0911-45a0-aa15-6322c859c916": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        },
+        "66cd0c5b-4802-41de-bc40-9d88c9f3fc73": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "5f94aed9-0911-45a0-aa15-6322c859c916": "All Messages",
+          "66cd0c5b-4802-41de-bc40-9d88c9f3fc73": "Message Count"
+        }
+      },
+      "widget_mapping": {
+        "5f94aed9-0911-45a0-aa15-6322c859c916": [
+          "dedd1283-7041-4e13-83ec-bbdcacf80cd6"
+        ],
+        "66cd0c5b-4802-41de-bc40-9d88c9f3fc73": [
+          "e3634f93-e0c3-4ffc-9cc5-f9809030c5da"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "66cd0c5b-4802-41de-bc40-9d88c9f3fc73",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "facility",
+              "level",
+              "facility_num"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "5f94aed9-0911-45a0-aa15-6322c859c916",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "Keenetic Logs",
+  "type": "SEARCH"
+}

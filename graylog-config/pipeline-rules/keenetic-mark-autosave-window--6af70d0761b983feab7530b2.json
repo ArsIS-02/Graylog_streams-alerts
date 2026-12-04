@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-13T13:13:43.721Z",
+  "description": "Помечает kn_autosave=true штатные сохранения BlockBoard: ежечасное окно FeedPipe :16-:25 и дневное 04:15-04:28 Asia/Yekaterinburg. Окно вычисляется по timestamp события, а не по времени обработки Graylog, поэтому задержка очереди не создаёт ложные алерты. Сохранения вне этих окон остаются видимы правилу KEENETIC.",
+  "errors": null,
+  "id": "6af70d0761b983feab7530b2",
+  "modified_at": "2026-12-04T11:40:14.167Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"keenetic: mark autosave window\"\nwhen\n  contains(to_string($message.message), \"StartupConfig\") AND\n  contains(to_string($message.message), \"configuration saved\") AND\n  (\n    (\n      to_long(format_date(to_date($message.timestamp), \"HHmm\", \"Asia/Yekaterinburg\")) >= 415 AND\n      to_long(format_date(to_date($message.timestamp), \"HHmm\", \"Asia/Yekaterinburg\")) <= 428\n    ) OR\n    (\n      to_long(format_date(to_date($message.timestamp), \"mm\", \"Asia/Yekaterinburg\")) >= 16 AND\n      to_long(format_date(to_date($message.timestamp), \"mm\", \"Asia/Yekaterinburg\")) <= 25\n    )\n  )\nthen\n  set_field(\"kn_autosave\", true);\nend",
+  "title": "keenetic: mark autosave window"
+}

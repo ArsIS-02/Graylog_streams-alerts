@@ -1,0 +1,132 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "application_name:freeipa_krb5kdc AND message:\"TGS_REQ\" AND message:ISSUE AND message:\"rep=arcfour\"",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a37eff6e24d85dd10885bca"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "KDC выдал билет службы с шифрованием RC4. Современные клиенты просят AES, RC4 указывает на Kerberoasting или устаревший клиент.\nMITRE ATT&CK. Тактики: Credential Access. Техники: T1558.003 Kerberoasting.",
+  "field_spec": {
+    "component": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.application_name}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Credential Access",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1558.003 Kerberoasting",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1558.003",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ae6e1c2bb96dbe5087b774e",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae6e19fbb96dbe5087b75e7",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "freeipa",
+    "high"
+  ],
+  "title": "FREEIPA - Kerberos: билет службы с шифрованием RC4 (Kerberoasting)",
+  "updated_at": "2026-11-11T13:27:51.082Z"
+}

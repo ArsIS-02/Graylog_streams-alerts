@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-23T06:50:32.102Z",
+  "description": "Parse WiFi client deauthentications",
+  "errors": null,
+  "id": "6ab376b888ef880c5f8286eb",
+  "modified_at": "2026-09-23T06:50:32.102Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"Keenetic: WiFi Disconnect\"\nwhen\n  contains(to_string($message.message), \"had deauthenticated\")\nthen\n  let m = grok(pattern: \"STA\\\\(%{MAC:kn_mac}\\\\) had deauthenticated\", value: to_string($message.message), only_named_captures: true);\n  set_field(\"kn_event_type\", \"WiFi_Disconnect\");\n  set_field(\"kn_mac\", m[\"kn_mac\"]);\nend",
+  "title": "Keenetic: WiFi Disconnect"
+}

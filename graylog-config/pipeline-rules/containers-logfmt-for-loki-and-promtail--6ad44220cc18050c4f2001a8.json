@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-18T03:50:56.853Z",
+  "description": "key=value из сообщений loki/promtail в поля kv_*",
+  "errors": null,
+  "id": "6ad44220cc18050c4f2001a8",
+  "modified_at": "2026-10-18T03:50:56.853Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"containers: logfmt for loki and promtail\"\nwhen\n  has_field(\"container_name\") && (contains(to_string($message.container_name), \"loki\") || contains(to_string($message.container_name), \"promtail\"))\nthen\n  let kv = key_value(value: to_string($message.message), delimiters: \" \", kv_delimiters: \"=\");\n  set_fields(fields: kv, prefix: \"kv_\");\nend",
+  "title": "containers: logfmt for loki and promtail"
+}

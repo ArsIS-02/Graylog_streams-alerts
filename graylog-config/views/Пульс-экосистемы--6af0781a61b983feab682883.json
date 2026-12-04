@@ -1,0 +1,939 @@
+{
+  "created_at": "2026-11-29T18:45:27.692Z",
+  "description": "Если инструмент молчит — видно за секунду: нули в счётчиках и пустой график. Нормы — в текстовом блоке внизу.",
+  "favorite": false,
+  "id": "6af0781a61b983feab682883",
+  "last_updated_at": "2026-11-29T18:45:27.801Z",
+  "owner": null,
+  "properties": [],
+  "requires": {},
+  "search_id": "6b0c72c7c70871deee4608b1",
+  "state": {
+    "d467920e-8756-4561-a299-09fb7bb15142": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "218797bb-0da4-4271-8d2f-d7f7f9eb3800": {
+          "col": 4,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "2cc23f1c-4c59-4532-806e-a8dd20594ce1": {
+          "col": 9,
+          "height": 2,
+          "row": 3,
+          "width": 2
+        },
+        "3d5807a4-206a-4046-99df-4c255ce62bae": {
+          "col": 1,
+          "height": 5,
+          "row": 5,
+          "width": 12
+        },
+        "4745a008-378c-42b9-ac93-f8c333907c5f": {
+          "col": 3,
+          "height": 2,
+          "row": 3,
+          "width": 2
+        },
+        "48ae5a08-2a52-4442-89d7-0a10e01eb722": {
+          "col": 7,
+          "height": 5,
+          "row": 15,
+          "width": 6
+        },
+        "4b9e8306-1d8f-4a79-91d1-c61ab28637b8": {
+          "col": 7,
+          "height": 5,
+          "row": 10,
+          "width": 6
+        },
+        "4ce3c085-7ff0-44bb-b78b-07617b6ff937": {
+          "col": 7,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "68a31960-930c-47f8-b73b-e747cfe28eb7": {
+          "col": 1,
+          "height": 2,
+          "row": 3,
+          "width": 2
+        },
+        "7ba85ca1-22d9-4e1a-b0e1-1ae0f89598da": {
+          "col": 10,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "90430c92-e58a-432c-8823-490ab23ecc6e": {
+          "col": 1,
+          "height": 2,
+          "row": 20,
+          "width": 12
+        },
+        "99abc300-77d8-485e-a6ca-8ded70247ce1": {
+          "col": 5,
+          "height": 2,
+          "row": 3,
+          "width": 2
+        },
+        "afc74536-5631-46ed-8d2b-b46f11155d2f": {
+          "col": 1,
+          "height": 2,
+          "row": 23,
+          "width": 3
+        },
+        "c370d2a6-8f7f-473a-97b4-7dca09213a21": {
+          "col": 1,
+          "height": 5,
+          "row": 10,
+          "width": 6
+        },
+        "d9745b8e-2d05-483c-8024-55bdf8f6bbd9": {
+          "col": 7,
+          "height": 2,
+          "row": 3,
+          "width": 2
+        },
+        "ec7f13d0-c395-4cbb-9262-8993a898c88c": {
+          "col": 1,
+          "height": 6,
+          "row": 25,
+          "width": 12
+        },
+        "f13d0210-6260-4c21-b941-1beae172aa44": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "fb6b0a93-4257-4f65-a603-d9fee14901fa": {
+          "col": 1,
+          "height": 5,
+          "row": 15,
+          "width": 6
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "tab": {
+          "title": "Пульс"
+        },
+        "widget": {
+          "218797bb-0da4-4271-8d2f-d7f7f9eb3800": "💓 HostDeck · пульс 24 ч",
+          "2cc23f1c-4c59-4532-806e-a8dd20594ce1": "📊 LogAtlas · 24 ч",
+          "3d5807a4-206a-4046-99df-4c255ce62bae": "📈 Активность инструментов по часам",
+          "4745a008-378c-42b9-ac93-f8c333907c5f": "🖥️ HostDeck · 24 ч",
+          "48ae5a08-2a52-4442-89d7-0a10e01eb722": "🚨 Последние алерты инструментов · 7 дней",
+          "4b9e8306-1d8f-4a79-91d1-c61ab28637b8": "🕒 Последние сообщения инструментов",
+          "4ce3c085-7ff0-44bb-b78b-07617b6ff937": "💓 ZaSlon · пульс 24 ч",
+          "68a31960-930c-47f8-b73b-e747cfe28eb7": "🏠 HomeRepo · 24 ч",
+          "7ba85ca1-22d9-4e1a-b0e1-1ae0f89598da": "💓 TrafficLens · пульс 24 ч",
+          "90430c92-e58a-432c-8823-490ab23ecc6e": "ℹ️ Нормы",
+          "99abc300-77d8-485e-a6ca-8ded70247ce1": "🛡️ ZaSlon · 24 ч",
+          "afc74536-5631-46ed-8d2b-b46f11155d2f": "🛡️ BlockBoard · 24 ч",
+          "c370d2a6-8f7f-473a-97b4-7dca09213a21": "⏱️ Сообщения за последний час",
+          "d9745b8e-2d05-483c-8024-55bdf8f6bbd9": "🌐 TrafficLens · 24 ч",
+          "ec7f13d0-c395-4cbb-9262-8993a898c88c": "🛡️ BlockBoard · последние события · 24 ч",
+          "f13d0210-6260-4c21-b941-1beae172aa44": "💓 HomeRepo · пульс 24 ч",
+          "fb6b0a93-4257-4f65-a603-d9fee14901fa": "🚨 Алерты инструментов по дням · 7 дней"
+        }
+      },
+      "widget_mapping": {
+        "218797bb-0da4-4271-8d2f-d7f7f9eb3800": [
+          "92d58854-6fdf-431c-8107-d2576874d78a"
+        ],
+        "2cc23f1c-4c59-4532-806e-a8dd20594ce1": [
+          "35363ba0-ab23-4264-ba0e-934b8bf7af28"
+        ],
+        "3d5807a4-206a-4046-99df-4c255ce62bae": [
+          "c8e96768-f525-4350-bd12-9b77da03a251"
+        ],
+        "4745a008-378c-42b9-ac93-f8c333907c5f": [
+          "be8d737a-36fa-4bbb-b34b-c996300c1626"
+        ],
+        "48ae5a08-2a52-4442-89d7-0a10e01eb722": [
+          "8a258c14-3e8b-46a0-8c71-575d05fa4b2f"
+        ],
+        "4b9e8306-1d8f-4a79-91d1-c61ab28637b8": [
+          "5f9c2181-117f-48fe-ba9c-a4eca0bb22d3"
+        ],
+        "4ce3c085-7ff0-44bb-b78b-07617b6ff937": [
+          "153d8d2e-80e9-4b8a-b7eb-500ca1edad0a"
+        ],
+        "68a31960-930c-47f8-b73b-e747cfe28eb7": [
+          "79902244-72c5-4d63-ba88-10b135fbb64c"
+        ],
+        "7ba85ca1-22d9-4e1a-b0e1-1ae0f89598da": [
+          "84ed726c-0e1d-4edc-a2dc-7d9a1570d48b"
+        ],
+        "99abc300-77d8-485e-a6ca-8ded70247ce1": [
+          "68faf738-c975-4915-8b88-08bc1772e356"
+        ],
+        "afc74536-5631-46ed-8d2b-b46f11155d2f": [
+          "41e7be2c-d748-4f7e-b01b-09f0ea7a70b0"
+        ],
+        "c370d2a6-8f7f-473a-97b4-7dca09213a21": [
+          "0157462f-ffe5-4326-8c50-c6a0acd887b6"
+        ],
+        "d9745b8e-2d05-483c-8024-55bdf8f6bbd9": [
+          "91bf6c19-3e31-4831-8b32-b0657f4b47bd"
+        ],
+        "ec7f13d0-c395-4cbb-9262-8993a898c88c": [
+          "63c04b12-02ad-467f-9f58-f66cdea5a4b4"
+        ],
+        "f13d0210-6260-4c21-b941-1beae172aa44": [
+          "06f136f6-cba3-447b-b3a7-f34e0c0d6337"
+        ],
+        "fb6b0a93-4257-4f65-a603-d9fee14901fa": [
+          "9db2940d-38e4-4c4e-9039-bff8cbe5bb7e"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "7ba85ca1-22d9-4e1a-b0e1-1ae0f89598da",
+          "query": {
+            "query_string": "tl_event:heartbeat",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aef4d8bbb96dbe5088788a6"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "4ce3c085-7ff0-44bb-b78b-07617b6ff937",
+          "query": {
+            "query_string": "zs_event:heartbeat",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d1b"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "f13d0210-6260-4c21-b941-1beae172aa44",
+          "query": {
+            "query_string": "hr_event:heartbeat",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d2a"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 8,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 8
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "interpolation": "linear"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "3d5807a4-206a-4046-99df-4c255ce62bae",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d39",
+            "6aef4d8bbb96dbe5088788a6",
+            "6aefecd3bb96dbe508883d1b",
+            "6aefecd3bb96dbe508883d2a",
+            "6aefecd3bb96dbe508883d4b"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "68a31960-930c-47f8-b73b-e747cfe28eb7",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d2a"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "text": "Норма: пульс каждого сервиса — раз в час (~24 в сутки). Тишина дольше 3 ч ловится алертами «Тишина: HomeRepo / HostDeck / ZaSlon / TrafficLens (3 часа)». Деградация без тишины: «молчат 3+ агентов HomeRepo» (hr_hosts_silent) и «провалов проверок 3+» (hd_checks_failing) — пороги по известной базовой линии, при изменении парка обновить. LogAtlas — находки разборов архивов: событийно, пульса нет, ноль за сутки — не авария. Молчание агентов HomeRepo дольше суток ловит алерт «Агент молчит больше суток». Разборы правил — в HomeWiki: https://homewiki.apps.monitoring.test/"
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "90430c92-e58a-432c-8823-490ab23ecc6e",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "text"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": false,
+            "sort": [],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "4b9e8306-1d8f-4a79-91d1-c61ab28637b8",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d39",
+            "6aef4d8bbb96dbe5088788a6",
+            "6aefecd3bb96dbe508883d1b",
+            "6aefecd3bb96dbe508883d2a",
+            "6aefecd3bb96dbe508883d4b"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d9745b8e-2d05-483c-8024-55bdf8f6bbd9",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aef4d8bbb96dbe5088788a6"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "2cc23f1c-4c59-4532-806e-a8dd20594ce1",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d4b"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "action",
+              "indicator",
+              "level",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": false,
+            "sort": [],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ec7f13d0-c395-4cbb-9262-8993a898c88c",
+          "query": {
+            "query_string": "tool:blockboard",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000001"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "type": "timeunit",
+                    "unit": "days",
+                    "value": 1
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "fb6b0a93-4257-4f65-a603-d9fee14901fa",
+          "query": {
+            "query_string": "message:homerepo OR message:hostdeck OR message:zaslon OR message:trafficlens OR message:logatlas OR message:blockboard",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000001",
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "afc74536-5631-46ed-8d2b-b46f11155d2f",
+          "query": {
+            "query_string": "tool:blockboard",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000001"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 8,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 8
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "table",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "c370d2a6-8f7f-473a-97b4-7dca09213a21",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d39",
+            "6aef4d8bbb96dbe5088788a6",
+            "6aefecd3bb96dbe508883d1b",
+            "6aefecd3bb96dbe508883d2a",
+            "6aefecd3bb96dbe508883d4b"
+          ],
+          "timerange": {
+            "range": 3600,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "218797bb-0da4-4271-8d2f-d7f7f9eb3800",
+          "query": {
+            "query_string": "hd_event:heartbeat",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d39"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "4745a008-378c-42b9-ac93-f8c333907c5f",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d39"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "99abc300-77d8-485e-a6ca-8ded70247ce1",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d1b"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": false,
+            "sort": [],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "48ae5a08-2a52-4442-89d7-0a10e01eb722",
+          "query": {
+            "query_string": "message:homerepo OR message:hostdeck OR message:zaslon OR message:trafficlens OR message:logatlas OR message:blockboard",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000001",
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "Живость своих инструментов: пульсы HomeRepo, HostDeck, ZaSlon, TrafficLens, активность потоков и сработки алертов за 7 дней",
+  "title": "💓 Пульс экосистемы",
+  "type": "DASHBOARD"
+}

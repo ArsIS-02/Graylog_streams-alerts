@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-21T10:47:32.985Z",
+  "description": "macOS 03: extract process name",
+  "errors": null,
+  "id": "6ab10b4488ef880c5f7b8634",
+  "modified_at": "2026-09-21T10:47:32.985Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "rule \"macOS 03: extract process name\"\nwhen\n  has_field(\"macos_processImagePath\") AND to_string($message.macos_processImagePath) != \"\"\nthen\n  let m = regex(\"([^/]+)$\", to_string($message.macos_processImagePath));\n  set_field(\"macos_process\", m[\"1\"]);\nend",
+  "title": "macOS 03: extract process name"
+}

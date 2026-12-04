@@ -1,0 +1,118 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "message:\"Cannot contact any KDC\"",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "На хостах auditd/sssd сообщает \"Cannot contact any KDC for realm\". Признак того, что контроллер домена FreeIPA упал или недоступен по сети.",
+  "field_spec": {
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "maintenance_active": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.maintenance_active}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "maintenance_reason": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.maintenance_reason}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "maintenance_until": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.maintenance_until}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "service": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.application_name}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad382b8cc18050c4f1ecc98",
+  "key_spec": [
+    "host",
+    "service"
+  ],
+  "matched_at": "2026-11-26T20:48:04.833Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "high",
+    "health"
+  ],
+  "title": "HEALTH - Клиенты не могут связаться с KDC",
+  "updated_at": "2026-11-20T17:54:59.332Z"
+}

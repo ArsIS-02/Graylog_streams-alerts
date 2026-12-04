@@ -1,0 +1,29 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-22T08:22:23.883Z",
+  "description": "Normalizes Bi.Zone macOS logs",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6ab23abf88ef880c5f7eebb2",
+  "modified_at": "2026-10-17T05:24:46.716Z",
+  "source": "pipeline \"macOS Bi.Zone Processing\"\nstage 0 match either\nrule \"macOS Bi.Zone: Short Field Names\"\nrule \"macOS Bi.Zone: Fix User All Groups\"\nrule \"macOS Bi.Zone: Process & Security Details\"\nstage 10 match either\nrule \"macOS Bi.Zone: hostname as source\"\nend\n",
+  "stages": [
+    {
+      "match": "EITHER",
+      "rules": [
+        "macOS Bi.Zone: Short Field Names",
+        "macOS Bi.Zone: Fix User All Groups",
+        "macOS Bi.Zone: Process & Security Details"
+      ],
+      "stage": 0
+    },
+    {
+      "match": "EITHER",
+      "rules": [
+        "macOS Bi.Zone: hostname as source"
+      ],
+      "stage": 10
+    }
+  ],
+  "title": "macOS Bi.Zone Processing"
+}

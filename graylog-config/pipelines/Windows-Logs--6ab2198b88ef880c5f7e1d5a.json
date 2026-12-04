@@ -1,0 +1,38 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-22T06:00:43.136Z",
+  "description": "",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6ab2198b88ef880c5f7e1d5a",
+  "modified_at": "2026-11-26T07:49:50.671Z",
+  "source": "pipeline \"Windows Logs\"\nstage 0 match either\nrule \"Windows: Short Field Names\"\nrule \"Windows: Process fields\"\nrule \"Windows: Target process fields\"\nrule \"Windows: Source process fields\"\nrule \"Windows: Command line\"\nrule \"Windows: Network fields\"\nrule \"Windows: Registry fields\"\nrule \"Windows: File fields\"\nrule \"Windows: Target user name field\"\nrule \"Windows: Cleanup old fields\"\nrule \"Windows: Fix OLE Timestamp\"\nrule \"Windows: Preserve hex ProcessCreationTime\"\nstage 1 match either\nrule \"Windows: Convert hex FILETIME to ISO\"\nend",
+  "stages": [
+    {
+      "match": "EITHER",
+      "rules": [
+        "Windows: Short Field Names",
+        "Windows: Process fields",
+        "Windows: Target process fields",
+        "Windows: Source process fields",
+        "Windows: Command line",
+        "Windows: Network fields",
+        "Windows: Registry fields",
+        "Windows: File fields",
+        "Windows: Target user name field",
+        "Windows: Cleanup old fields",
+        "Windows: Fix OLE Timestamp",
+        "Windows: Preserve hex ProcessCreationTime"
+      ],
+      "stage": 0
+    },
+    {
+      "match": "EITHER",
+      "rules": [
+        "Windows: Convert hex FILETIME to ISO"
+      ],
+      "stage": 1
+    }
+  ],
+  "title": "Windows Logs"
+}

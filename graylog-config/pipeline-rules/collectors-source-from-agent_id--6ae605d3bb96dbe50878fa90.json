@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T15:14:27.299Z",
+  "description": "НЕ ПОДКЛЮЧЕНО. Ставит source по agent_id из Lookup Table homelab-collector-agents; заменяет отдельные правила «collectors: source <имя Мака>».",
+  "errors": null,
+  "id": "6ae605d3bb96dbe50878fa90",
+  "modified_at": "2026-10-31T15:14:27.299Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"collectors: source from agent_id\"\nwhen\n  has_field(\"agent_id\")\n  AND lookup_has_value(\"homelab-collector-agents\", to_string($message.agent_id))\nthen\n  set_field(\"source\", lookup_value(\"homelab-collector-agents\", to_string($message.agent_id)));\nend",
+  "title": "collectors: source from agent_id"
+}

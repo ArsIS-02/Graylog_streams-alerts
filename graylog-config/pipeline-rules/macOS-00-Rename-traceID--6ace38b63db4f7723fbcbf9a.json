@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-13T13:57:10.564Z",
+  "description": "Renames traceID to traceID_str to prevent OpenSearch long overflow",
+  "errors": null,
+  "id": "6ace38b63db4f7723fbcbf9a",
+  "modified_at": "2026-10-13T13:57:10.564Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"macOS 00: Rename traceID\"\nwhen\n    has_field(\"traceID\")\nthen\n    rename_field(\"traceID\", \"traceID_str\");\nend",
+  "title": "macOS 00: Rename traceID"
+}

@@ -1,0 +1,153 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6a36552c580a1c37f6620bcc",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-06-20T08:54:04.450Z",
+  "description": "",
+  "favorite": false,
+  "id": "6a3655e8580a1c37f6620bd2",
+  "last_updated_at": "2026-06-20T08:57:13.790Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6a36555f580a1c37f6620bd1",
+  "state": {
+    "67675b0b-5d8b-4232-97ff-4aa9bb63df13": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "547aebf2-3b90-4ca6-9231-4fa50264e561": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        },
+        "73bd5937-fd20-438f-a41a-5609ee6e9799": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "547aebf2-3b90-4ca6-9231-4fa50264e561": "All Messages",
+          "73bd5937-fd20-438f-a41a-5609ee6e9799": "Message Count"
+        }
+      },
+      "widget_mapping": {
+        "547aebf2-3b90-4ca6-9231-4fa50264e561": [
+          "b29d8570-5912-4263-ab82-563569f40488"
+        ],
+        "73bd5937-fd20-438f-a41a-5609ee6e9799": [
+          "1b06b89a-be24-46ef-9efe-92517d63150f"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "73bd5937-fd20-438f-a41a-5609ee6e9799",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "audit_type",
+              "comm",
+              "pid",
+              "ppid",
+              "exe"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "547aebf2-3b90-4ca6-9231-4fa50264e561",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "Docker",
+  "type": "SEARCH"
+}

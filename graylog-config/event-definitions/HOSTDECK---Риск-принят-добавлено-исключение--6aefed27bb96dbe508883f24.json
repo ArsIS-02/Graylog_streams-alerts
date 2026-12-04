@@ -1,0 +1,101 @@
+{
+  "_scope": "DEFAULT",
+  "alert": false,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "hd_event:audit AND hd_action:exception-set",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aefecd3bb96dbe508883d39"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "В HostDeck добавлено исключение для проверки: её отклонение больше не попадает в итог и в алерты. Событие для учёта принятых рисков.",
+  "field_spec": {
+    "actor": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hd_actor}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "detail": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hd_detail}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hd_host}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6aefed27bb96dbe508883f24",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [],
+  "priority": 1,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "hostdeck",
+    "low"
+  ],
+  "title": "HOSTDECK - Риск принят: добавлено исключение",
+  "updated_at": "2026-11-08T03:31:51.685Z"
+}

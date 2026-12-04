@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-18T03:33:28.373Z",
+  "description": "Имя контейнера, образ и ID в отдельные поля",
+  "errors": null,
+  "id": "6ad43e08cc18050c4f1fa6ab",
+  "modified_at": "2026-10-18T03:33:28.373Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"containers: normalize fields\"\nwhen\n  has_field(\"CONTAINER_NAME\")\nthen\n  set_field(\"container_name\", to_string($message.CONTAINER_NAME));\n  set_field(\"image_name\", to_string($message.IMAGE_NAME));\n  set_field(\"container_id\", to_string($message.CONTAINER_ID));\nend",
+  "title": "containers: normalize fields"
+}

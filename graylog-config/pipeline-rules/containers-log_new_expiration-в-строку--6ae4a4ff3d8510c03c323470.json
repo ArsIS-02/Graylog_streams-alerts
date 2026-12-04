@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-30T14:09:03.277Z",
+  "description": "Поле log_new_expiration в индексе имеет тип long, а Caddy шлёт дату строкой — документ отбрасывается. Строковое значение выносим в log_new_expiration_text.",
+  "errors": null,
+  "id": "6ae4a4ff3d8510c03c323470",
+  "modified_at": "2026-10-30T14:09:03.277Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"containers: log_new_expiration в строку\"\nwhen\n  has_field(\"log_new_expiration\")\n  AND NOT to_bool(regex(\"^[0-9]+$\", to_string($message.log_new_expiration)).matches)\nthen\n  set_field(\"log_new_expiration_text\", to_string($message.log_new_expiration));\n  remove_single_field(\"log_new_expiration\");\nend",
+  "title": "containers: log_new_expiration в строку"
+}

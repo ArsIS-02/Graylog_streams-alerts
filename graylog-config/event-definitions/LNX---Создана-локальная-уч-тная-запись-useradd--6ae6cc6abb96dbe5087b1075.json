@@ -1,0 +1,121 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "audit_type:ADD_USER AND NOT acct:(beszel OR node_exporter OR \"graylog-collector\" OR \"logatlas-collect\" OR nginx OR zaslon)",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Создана новая локальная учётная запись. Нужно для закрепления. Исключены служебные учётные записи, которые ты разворачиваешь сам: beszel, node_exporter, graylog-collector, logatlas-collect, nginx, zaslon. Новый сервис добавляй в список.\nMITRE ATT&CK. Тактики: Persistence. Техники: T1136.001 Local Account.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Persistence",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1136.001 Local Account",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1136.001",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ae6cc6abb96dbe5087b1075",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-11-21T11:19:10.535Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "linux",
+    "medium"
+  ],
+  "title": "LNX - Создана локальная учётная запись (useradd)",
+  "updated_at": "2026-11-11T13:28:14.044Z"
+}

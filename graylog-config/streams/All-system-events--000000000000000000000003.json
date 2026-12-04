@@ -1,0 +1,18 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-06-20T05:47:00.858Z",
+  "creator_user_id": "admin",
+  "description": "Stream containing all system events created",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "000000000000000000000003",
+  "index_set_id": "6a36295488b8df857cfdb72e",
+  "is_default": false,
+  "is_editable": false,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [],
+  "title": "All system events"
+}

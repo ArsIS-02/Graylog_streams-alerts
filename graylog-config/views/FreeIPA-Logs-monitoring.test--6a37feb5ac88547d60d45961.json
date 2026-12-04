@@ -1,0 +1,154 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6a37fe35ac88547d60d4595d",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-06-21T15:07:33.252Z",
+  "description": "",
+  "favorite": false,
+  "id": "6a37feb5ac88547d60d45961",
+  "last_updated_at": "2026-07-05T16:29:00.254Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6a4a86449b9377646339ab09",
+  "state": {
+    "4409a0bc-5d88-4db2-967e-d3b01e949612": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "906eb65e-a52b-4956-9077-7d190c565a19": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        },
+        "98442188-589b-4497-9836-711ce07fd0e7": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "906eb65e-a52b-4956-9077-7d190c565a19": "All Messages",
+          "98442188-589b-4497-9836-711ce07fd0e7": "Message Count"
+        }
+      },
+      "widget_mapping": {
+        "906eb65e-a52b-4956-9077-7d190c565a19": [
+          "fa49d56b-5ca1-4528-8ee9-ce77aaa7e6df"
+        ],
+        "98442188-589b-4497-9836-711ce07fd0e7": [
+          "cc8d14d4-75ce-4a83-9ffb-accabd65d020"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "98442188-589b-4497-9836-711ce07fd0e7",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "application_name",
+              "facility",
+              "facility_num",
+              "level"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "906eb65e-a52b-4956-9077-7d190c565a19",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "FreeIPA Logs monitoring.test",
+  "type": "SEARCH"
+}

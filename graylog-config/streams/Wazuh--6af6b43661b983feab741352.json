@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-11-13T06:54:46.043Z",
+  "creator_user_id": "admin",
+  "description": "Алерты Wazuh (alerts.json через fluent-bit)",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6af6b43661b983feab741352",
+  "index_set_id": "6a36294c88b8df857cfdb619",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "Инструмент: Wazuh",
+      "field": "tool",
+      "id": "6af6b43661b983feab741355",
+      "inverted": false,
+      "stream_id": "6af6b43661b983feab741352",
+      "type": 1,
+      "value": "wazuh"
+    }
+  ],
+  "title": "Wazuh"
+}

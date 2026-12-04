@@ -1,0 +1,149 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6ab233c9bad9981a33e19b8f",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-09-22T07:52:41.285Z",
+  "description": "",
+  "favorite": false,
+  "id": "6ab23441bad9981a33e19b93",
+  "last_updated_at": "2026-09-22T07:54:41.714Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ab233d3bad9981a33e19b92",
+  "state": {
+    "b6a89f38-2aa1-41da-8bc9-e194287f8cfc": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "18c843bc-611b-4a55-8b5b-5632f61134e8": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        },
+        "a3a6c387-e3e3-46e9-a312-bc5c850a77a8": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "18c843bc-611b-4a55-8b5b-5632f61134e8": "Message Count",
+          "a3a6c387-e3e3-46e9-a312-bc5c850a77a8": "All Messages"
+        }
+      },
+      "widget_mapping": {
+        "18c843bc-611b-4a55-8b5b-5632f61134e8": [
+          "2d40cf8d-a280-403e-85ed-a221f68f59ff"
+        ],
+        "a3a6c387-e3e3-46e9-a312-bc5c850a77a8": [
+          "2fc2e777-55a2-4405-bea7-7a96c06b19f3"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "win_event_id"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "a3a6c387-e3e3-46e9-a312-bc5c850a77a8",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "18c843bc-611b-4a55-8b5b-5632f61134e8",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "DC NOT win_user: \"AUTHORITY\\СИСТЕМА\"",
+  "type": "SEARCH"
+}

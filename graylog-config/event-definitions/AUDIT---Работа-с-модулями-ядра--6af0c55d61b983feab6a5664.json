@@ -1,0 +1,71 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "audit AND (insmod OR modprobe OR rmmod) AND NOT key:(kernel_modules OR kernel_modules_config) AND NOT (source:wazuh-homelab AND message:modprobe AND (auid:4294967295 OR message:\"auid=4294967295\"))",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Запущены insmod/modprobe/rmmod или изменён /etc/modprobe.d — загрузка или выгрузка модулей ядра (rootkit-активность). Команда — в тексте события.\nMITRE ATT&CK. Тактика: Persistence / Defense Evasion. Техника: T1547.006 Boot or Logon Autostart Execution: Kernel Modules and Extensions.\nУточнено 20.11.2026: события с key=kernel_modules/kernel_modules_config обрабатываются правилом LNX - Загрузка модуля ядра; здесь исключены дубли.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af0c55d61b983feab6a5664",
+  "key_spec": [],
+  "matched_at": "2026-12-03T03:08:51.198Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "AUDIT - Работа с модулями ядра",
+  "updated_at": "2026-11-20T02:07:55.391Z"
+}

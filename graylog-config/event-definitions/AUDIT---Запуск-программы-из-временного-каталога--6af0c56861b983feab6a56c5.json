@@ -1,0 +1,71 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "audit AND EXECVE AND (\"/tmp/\" OR \"/var/tmp/\" OR \"/dev/shm/\")",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Выполнен бинарник или скрипт из /tmp, /var/tmp или /dev/shm — классическое место распаковки дропперов и малвари. Команда и аргументы — в тексте события (EXECVE).\nMITRE ATT&CK. Тактика: Execution / Defense Evasion. Техники: T1059 Command and Scripting Interpreter, T1036 Masquerading.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af0c56861b983feab6a56c5",
+  "key_spec": [],
+  "matched_at": "2026-11-10T12:44:15.055Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "DISABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "AUDIT - Запуск программы из временного каталога",
+  "updated_at": "2026-11-11T09:53:51.217Z"
+}

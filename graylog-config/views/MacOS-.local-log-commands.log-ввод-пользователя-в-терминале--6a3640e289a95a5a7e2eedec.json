@@ -1,0 +1,153 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6a363f7189a95a5a7e2eede6",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-06-20T07:21:21.738Z",
+  "description": "",
+  "favorite": false,
+  "id": "6a3640e289a95a5a7e2eedec",
+  "last_updated_at": "2026-07-06T11:35:23.677Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6a4b92bb1bba38551a8842de",
+  "state": {
+    "d852582e-dc0d-4343-9d89-289244139109": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "1ec8ec56-eac4-485b-b8ff-c34bb0cadb1a": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        },
+        "a510ba28-937e-4085-acc8-2917420c461d": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "1ec8ec56-eac4-485b-b8ff-c34bb0cadb1a": "Message Count",
+          "a510ba28-937e-4085-acc8-2917420c461d": "All Messages"
+        }
+      },
+      "widget_mapping": {
+        "1ec8ec56-eac4-485b-b8ff-c34bb0cadb1a": [
+          "bd23bd8c-ae37-4af5-b8c1-41150a09d8fd"
+        ],
+        "a510ba28-937e-4085-acc8-2917420c461d": [
+          "c02cc7aa-d673-4ed0-a1d0-a974624743ea"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "directory",
+              "user",
+              "command"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "a510ba28-937e-4085-acc8-2917420c461d",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "1ec8ec56-eac4-485b-b8ff-c34bb0cadb1a",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "MacOS .local/log/commands.log ввод пользователя в терминале",
+  "type": "SEARCH"
+}

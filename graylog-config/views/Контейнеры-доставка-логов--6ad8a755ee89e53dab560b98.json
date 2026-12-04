@@ -1,0 +1,551 @@
+{
+  "created_at": "2026-10-21T11:51:49.916Z",
+  "description": "",
+  "favorite": false,
+  "id": "6ad8a755ee89e53dab560b98",
+  "last_updated_at": "2026-10-21T11:51:49.916Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad8a755ee89e53dab560b8f",
+  "state": {
+    "6764667e-c7af-42f7-8eae-b83e4306268e": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "09aeb4e2-a266-4a12-8af5-3c1222b3be47": {
+          "col": 1,
+          "height": 3,
+          "row": 1,
+          "width": 4
+        },
+        "1537012f-90de-4a26-8a0d-f89116c4c0c7": {
+          "col": 1,
+          "height": 6,
+          "row": 14,
+          "width": 12
+        },
+        "179dd3a8-77c5-4caf-8e4e-977ed4cd4c5a": {
+          "col": 1,
+          "height": 5,
+          "row": 4,
+          "width": 8
+        },
+        "5ffa0530-d31c-45bb-872a-a040252b8873": {
+          "col": 7,
+          "height": 5,
+          "row": 9,
+          "width": 6
+        },
+        "94c6f5d5-35ad-49e7-8bc1-5153a1e39ee6": {
+          "col": 9,
+          "height": 5,
+          "row": 4,
+          "width": 4
+        },
+        "c9645463-df62-4298-861c-60bf1ce57070": {
+          "col": 5,
+          "height": 3,
+          "row": 1,
+          "width": 4
+        },
+        "d1818f35-521f-4ab1-8c11-b4a9440cc703": {
+          "col": 1,
+          "height": 5,
+          "row": 9,
+          "width": 6
+        },
+        "d4278c12-02e5-4b71-89d4-46c05a040456": {
+          "col": 1,
+          "height": 6,
+          "row": 20,
+          "width": 12
+        },
+        "f58c321e-5de4-43c4-842e-6134a918d917": {
+          "col": 9,
+          "height": 3,
+          "row": 1,
+          "width": 4
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "09aeb4e2-a266-4a12-8af5-3c1222b3be47": "promtail → Loki: ошибки доставки",
+          "1537012f-90de-4a26-8a0d-f89116c4c0c7": "Последние ошибки Loki",
+          "179dd3a8-77c5-4caf-8e4e-977ed4cd4c5a": "Ошибки доставки по времени и хостам",
+          "5ffa0530-d31c-45bb-872a-a040252b8873": "Ошибки Loki по компонентам",
+          "94c6f5d5-35ad-49e7-8bc1-5153a1e39ee6": "Ошибки доставки по хостам",
+          "c9645463-df62-4298-861c-60bf1ce57070": "Loki: ошибки приёма",
+          "d1818f35-521f-4ab1-8c11-b4a9440cc703": "Объём логов по хостам",
+          "d4278c12-02e5-4b71-89d4-46c05a040456": "Последние ошибки доставки promtail",
+          "f58c321e-5de4-43c4-842e-6134a918d917": "Хостов с контейнерами"
+        }
+      },
+      "widget_mapping": {
+        "09aeb4e2-a266-4a12-8af5-3c1222b3be47": [
+          "f3cedacc-1d8a-45fb-8f7a-43d1354be58f"
+        ],
+        "1537012f-90de-4a26-8a0d-f89116c4c0c7": [
+          "095bb06a-fc3b-45ae-83c6-24ca53e6b3b7"
+        ],
+        "179dd3a8-77c5-4caf-8e4e-977ed4cd4c5a": [
+          "ab445025-1a61-4c3e-896c-a733be35fc55"
+        ],
+        "5ffa0530-d31c-45bb-872a-a040252b8873": [
+          "8d88f0a5-0570-4a0f-8779-912d4749b7a0"
+        ],
+        "94c6f5d5-35ad-49e7-8bc1-5153a1e39ee6": [
+          "ce3b5e19-f3eb-4a74-8027-33b3b247965c"
+        ],
+        "c9645463-df62-4298-861c-60bf1ce57070": [
+          "60cdd4a4-52b9-4600-8aee-5868b65b0e2a"
+        ],
+        "d1818f35-521f-4ab1-8c11-b4a9440cc703": [
+          "82f71f8a-9ed8-40b8-8f82-a10b9e3ec28b"
+        ],
+        "d4278c12-02e5-4b71-89d4-46c05a040456": [
+          "2fad817b-4d72-4c08-8169-05d31053cbc1"
+        ],
+        "f58c321e-5de4-43c4-842e-6134a918d917": [
+          "fbb994cc-fb32-4788-8fa1-f8f50618ce88"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "card(source)"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "f58c321e-5de4-43c4-842e-6134a918d917",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d4278c12-02e5-4b71-89d4-46c05a040456",
+          "query": {
+            "query_string": "message:\"context deadline exceeded\" AND container_name:promtail",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 8,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "source"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d1818f35-521f-4ab1-8c11-b4a9440cc703",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 8,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "logcaller"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "5ffa0530-d31c-45bb-872a-a040252b8873",
+          "query": {
+            "query_string": "container_name:loki AND loglevel:error",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "1537012f-90de-4a26-8a0d-f89116c4c0c7",
+          "query": {
+            "query_string": "container_name:loki AND loglevel:error",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "09aeb4e2-a266-4a12-8af5-3c1222b3be47",
+          "query": {
+            "query_string": "message:\"context deadline exceeded\" AND container_name:promtail",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "c9645463-df62-4298-861c-60bf1ce57070",
+          "query": {
+            "query_string": "container_name:loki AND loglevel:error",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 6,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 6,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "source"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "179dd3a8-77c5-4caf-8e4e-977ed4cd4c5a",
+          "query": {
+            "query_string": "message:\"context deadline exceeded\" AND container_name:promtail",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 6,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 6,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "source"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "94c6f5d5-35ad-49e7-8bc1-5153a1e39ee6",
+          "query": {
+            "query_string": "message:\"context deadline exceeded\" AND container_name:promtail",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "promtail → Loki, ошибки Loki и объём логов по хостам",
+  "title": "📦 Контейнеры: доставка логов",
+  "type": "DASHBOARD"
+}

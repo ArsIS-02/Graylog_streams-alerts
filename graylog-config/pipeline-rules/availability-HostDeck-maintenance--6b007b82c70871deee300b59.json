@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-20T16:55:30.891Z",
+  "description": "Только availability-сообщения Zabbix, HostDeck, HomeRepo и KDC получают активные maintenance_until/maintenance_reason из HostDeck; security-события не изменяются.",
+  "errors": null,
+  "id": "6b007b82c70871deee300b59",
+  "modified_at": "2026-11-20T17:01:54.840Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"availability: HostDeck maintenance\"\nwhen\n  has_field(\"source\")\n  AND (\n    (has_field(\"zabbix_event_id\") AND to_string($message.zabbix_event_status) == \"PROBLEM\")\n    OR to_string($message.hd_event) == \"heartbeat\"\n    OR to_string($message.hr_event) == \"heartbeat\"\n    OR to_string($message.hr_event) == \"agent_silent\"\n    OR contains(to_string($message.message), \"Cannot contact any KDC\")\n  )\n  AND (\n    to_long(lookup_value(\"hostdeck-maintenance-until\", to_string($message.source), \"0\")) > 0\n    OR to_long(lookup_value(\"hostdeck-maintenance-until\", to_string($message.hr_agent_name), \"0\")) > 0\n  )\nthen\n  set_field(\"maintenance_active\", true);\n  set_field(\"maintenance_until\", to_long(lookup_value(\"hostdeck-maintenance-until\", to_string($message.source), lookup_value(\"hostdeck-maintenance-until\", to_string($message.hr_agent_name), \"0\"))));\n  set_field(\"maintenance_reason\", lookup_value(\"hostdeck-maintenance-reason\", to_string($message.source), lookup_value(\"hostdeck-maintenance-reason\", to_string($message.hr_agent_name), \"\")));\nend",
+  "title": "availability: HostDeck maintenance"
+}

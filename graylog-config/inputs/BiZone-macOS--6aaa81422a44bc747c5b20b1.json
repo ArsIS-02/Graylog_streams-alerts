@@ -1,0 +1,28 @@
+{
+  "attributes": {
+    "bind_address": "0.0.0.0",
+    "charset_name": "UTF-8",
+    "max_message_size": 2097152,
+    "number_worker_threads": 4,
+    "port": 9095,
+    "recv_buffer_size": 1048576,
+    "tcp_keepalive": false,
+    "tls_cert_file": "",
+    "tls_client_auth": "disabled",
+    "tls_client_auth_cert_file": "",
+    "tls_enable": false,
+    "tls_key_file": "",
+    "tls_key_password": "***REDACTED***",
+    "use_null_delimiter": false
+  },
+  "content_pack": null,
+  "created_at": "2026-09-16T11:45:06.729Z",
+  "creator_user_id": "admin",
+  "global": true,
+  "id": "6aaa81422a44bc747c5b20b1",
+  "name": "Raw/Plaintext TCP",
+  "node": "d4314794-e8c7-4c60-8be6-1a6feb63076e",
+  "static_fields": {},
+  "title": "BiZone macOS",
+  "type": "org.graylog2.inputs.raw.tcp.RawTCPInput"
+}

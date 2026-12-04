@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-23T06:49:52.915Z",
+  "description": "Parse successful web/cli logins",
+  "errors": null,
+  "id": "6ab3769088ef880c5f8285ed",
+  "modified_at": "2026-09-23T06:49:52.915Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"Keenetic: Auth Success\"\nwhen\n  contains(to_string($message.message), \"Core::Authenticator: user\") AND contains(to_string($message.message), \"authenticated\")\nthen\n  let m = grok(pattern: \"Core::Authenticator: user %{QS:kn_user} authenticated, realm %{QS:kn_realm}, tag %{QS:kn_tag}\", value: to_string($message.message), only_named_captures: true);\n  set_field(\"kn_event_type\", \"Auth_Success\");\n  set_field(\"kn_user\", m[\"kn_user\"]);\n  set_field(\"kn_realm\", m[\"kn_realm\"]);\nend",
+  "title": "Keenetic: Auth Success"
+}

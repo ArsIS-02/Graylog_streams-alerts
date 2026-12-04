@@ -1,0 +1,77 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-000"
+        },
+        "right": {
+          "expr": "number",
+          "value": 10.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 0,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [
+      "container_name"
+    ],
+    "query": "container_name:caddy AND message:\"http.log.error\"",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-000",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6ad43d3fcc18050c4f1fa113"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Больше 10 ошибок http.log.error за 5 минут от caddy (недоступность upstream: connection refused, i/o timeout). Следствие падения бэкендов — дополняет детектор blackbox. 18.11.",
+  "field_spec": {},
+  "id": "6afdbbe961b983feab7f3a17",
+  "key_spec": [],
+  "matched_at": "2026-12-04T08:48:29.461Z",
+  "notification_settings": {
+    "backlog_size": 0,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae6b2e9bb96dbe5087a9712",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "Доступность: всплеск ошибок прокси caddy",
+  "updated_at": "2026-11-18T14:53:29.457Z"
+}

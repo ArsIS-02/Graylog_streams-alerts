@@ -1,0 +1,19 @@
+{
+  "_scope": "DEFAULT",
+  "config": {
+    "expire_after_access": 60,
+    "expire_after_access_unit": "SECONDS",
+    "expire_after_write": 0,
+    "expire_after_write_unit": null,
+    "ignore_null": null,
+    "max_size": 1000,
+    "ttl_empty": null,
+    "ttl_empty_unit": null,
+    "type": "guava_cache"
+  },
+  "content_pack": null,
+  "description": "Кэш таблицы homerepo-host-os",
+  "id": "6af026babb96dbe508888562",
+  "name": "homerepo-host-os-cache",
+  "title": "HomeRepo: ОС устройства (кэш)"
+}

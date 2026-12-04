@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-22T18:37:26.434Z",
+  "description": "Отбрасывает шум сетевого расширения Касперского с macOS (NetworkExtension flow write errors)",
+  "errors": null,
+  "id": "6ada57e65167fee9b39a3364",
+  "modified_at": "2026-10-22T18:37:26.434Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"collectors: drop kaspersky flow noise\"\nwhen\n  to_string($message.process_name) == \"com.kaspersky.kav.sysext\"\n  AND (\n    contains(to_string($message.message), \"Failed to write flow Data\")\n    OR contains(to_string($message.message), \"flow is closed for writes\")\n  )\nthen\n  drop_message();\nend",
+  "title": "collectors: drop kaspersky flow noise"
+}

@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "config": {
+    "type": "torexitnode"
+  },
+  "content_pack": null,
+  "custom_error_ttl": null,
+  "custom_error_ttl_enabled": false,
+  "custom_error_ttl_unit": null,
+  "description": "This is the data adapter for the TOR (The Onion Router) Exit Node List, listing Exit Nodes of the TOR Network . This adapter is used internally by Graylog's Threat Intel Plugin. Do not delete it manually.",
+  "id": "6a42b6a280d169e2205ac024",
+  "name": "tor-exit-node",
+  "title": "Tor Exit Node"
+}

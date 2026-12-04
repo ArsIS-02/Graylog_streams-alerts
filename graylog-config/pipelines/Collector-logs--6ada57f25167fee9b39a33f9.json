@@ -1,0 +1,29 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-22T18:37:38.006Z",
+  "description": "Обработка сообщений от агентов Graylog Collector (поток Default Stream)",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6ada57f25167fee9b39a33f9",
+  "modified_at": "2026-10-22T19:02:05.731Z",
+  "source": "pipeline \"Collector logs\"\nstage 0 match pass\n  rule \"collectors: drop kaspersky flow noise\"\nstage 1 match pass\n  rule \"collectors: hostname as source\"\n  rule \"collectors: source MacMiniM2\"\n  rule \"collectors: source MacBookPro-M4Pro\"\nend",
+  "stages": [
+    {
+      "match": "PASS",
+      "rules": [
+        "collectors: drop kaspersky flow noise"
+      ],
+      "stage": 0
+    },
+    {
+      "match": "PASS",
+      "rules": [
+        "collectors: hostname as source",
+        "collectors: source MacMiniM2",
+        "collectors: source MacBookPro-M4Pro"
+      ],
+      "stage": 1
+    }
+  ],
+  "title": "Collector logs"
+}

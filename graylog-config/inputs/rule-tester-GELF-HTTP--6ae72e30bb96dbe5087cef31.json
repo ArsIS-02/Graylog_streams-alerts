@@ -1,0 +1,23 @@
+{
+  "attributes": {
+    "bind_address": "0.0.0.0",
+    "decompress_size_limit": 8388608,
+    "enable_cors": false,
+    "idle_writer_timeout": 60,
+    "max_chunk_size": 65536,
+    "number_worker_threads": 2,
+    "port": 12203,
+    "recv_buffer_size": 1048576,
+    "tls_enable": false
+  },
+  "content_pack": null,
+  "created_at": "2026-11-01T12:18:56.509Z",
+  "creator_user_id": "admin",
+  "global": true,
+  "id": "6ae72e30bb96dbe5087cef31",
+  "name": "GELF HTTP",
+  "node": null,
+  "static_fields": {},
+  "title": "rule-tester (GELF HTTP)",
+  "type": "org.graylog2.inputs.gelf.http.GELFHttpInput"
+}

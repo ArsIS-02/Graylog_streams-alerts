@@ -1,0 +1,153 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6a4a3f182d10d23e172102c4",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-07-05T11:25:12.148Z",
+  "description": "",
+  "favorite": false,
+  "id": "6a4a46282d10d23e172102cd",
+  "last_updated_at": "2026-07-05T20:10:32.367Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6a4a45862d10d23e172102cc",
+  "state": {
+    "f9ac3cbb-db58-488b-9def-33c061fd2e8b": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "1393c462-06b3-444f-8dae-f4fe4b0416d2": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        },
+        "59c92227-11e5-4b2d-94b9-117ef8f7c991": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "1393c462-06b3-444f-8dae-f4fe4b0416d2": "Message Count",
+          "59c92227-11e5-4b2d-94b9-117ef8f7c991": "All Messages"
+        }
+      },
+      "widget_mapping": {
+        "1393c462-06b3-444f-8dae-f4fe4b0416d2": [
+          "070ecaf0-f41c-4f56-8c59-c434d795ecb5"
+        ],
+        "59c92227-11e5-4b2d-94b9-117ef8f7c991": [
+          "d2bc9e0d-dbb9-41bf-aa52-af9eea76c78f"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "log_file_path",
+              "log_type",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "59c92227-11e5-4b2d-94b9-117ef8f7c991",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "1393c462-06b3-444f-8dae-f4fe4b0416d2",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "MacOS Logs macos_wifi_usb",
+  "type": "SEARCH"
+}

@@ -1,0 +1,121 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "(win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND winlogbeat_winlog_event_data_Image:/.*([pP][sS][eE][xX][eE][cC]|[pP][sS][eE][xX][eE][sS][vV][cC]|[pP][aA][eE][xX][eE][cC]|[wW][iI][nN][eE][xX][eE][sS][vV][cC]|[rR][eE][mM][cC][oO][mM]|[wW][sS][mM][pP][rR][oO][vV][hH][oO][sS][tT]).*/) OR (win_channel:System AND win_event_id:7045 AND message:(PSEXESVC OR PAExec OR RemCom OR winexesvc)) OR (win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:(17 OR 18) AND winlogbeat_winlog_event_data_PipeName:/.*([pP][sS][eE][xX][eE][sS][vV][cC]|[pP][aA][eE][xX][eE][cC]|[rR][eE][mM][cC][oO][mM]).*/)",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a3630b288b8df857cfde575"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Признаки удалённого выполнения: запуск PsExec, PAExec, RemCom, winexesvc или wsmprovhost, установка службы PSEXESVC и именованные каналы этих утилит.\nMITRE ATT&CK. Тактики: Lateral Movement. Техники: T1021.002 SMB/Windows Admin Shares.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Lateral Movement",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1021.002 SMB/Windows Admin Shares",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1021.002, T1569.002",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ae6c4a0bb96dbe5087ac4e0",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4b6da68bf21dfabba5ed",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "windows",
+    "high"
+  ],
+  "title": "Windows - PsExec и аналоги (процесс, служба, канал)",
+  "updated_at": "2026-11-11T13:28:35.173Z"
+}

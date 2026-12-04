@@ -1,0 +1,198 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "tl_event:ioc_hit AND tl_ioc_conf:>=70",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aef4d8bbb96dbe5088788a6"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "В трафике найдено обращение к индикатору из базы TrafficLens с уверенностью не ниже 70: адрес, домен, URL, хэш файла или отпечаток JA3/JA4. Где найдено — поле tl_contexts, какие хосты — tl_hosts.\nMITRE ATT&CK. Тактики: Command and Control. Техники: T1071 Application Layer Protocol.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_hosts}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host_name": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_host_names}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ioc": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": true,
+          "template": "${source.tl_ioc_value}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ioc_info": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_ioc_info}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ioc_source": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_ioc_source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ioc_type": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_ioc_type}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Command and Control",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1071 Application Layer Protocol",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1071",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "tl_file": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_file}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "tl_report": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_report}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6aef5034bb96dbe5088792d9",
+  "key_spec": [
+    "ioc"
+  ],
+  "matched_at": "2026-11-30T05:16:21.468Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6aef5031bb96dbe508879294",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "trafficlens",
+    "high"
+  ],
+  "title": "TRAFFICLENS - Обращение к индикатору компрометации",
+  "updated_at": "2026-11-11T13:28:31.992Z"
+}

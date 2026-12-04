@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-01T03:38:48.577Z",
+  "description": "Parse FreeIPA 389-ds BIND",
+  "errors": null,
+  "id": "6abdd5c870d2de8896afc513",
+  "modified_at": "2026-10-01T03:38:48.577Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "   rule \"Parse FreeIPA 389-ds BIND\"\n   when\n       has_field(\"application_name\") AND \n       to_string($message.application_name) == \"freeipa_389_access\" AND\n       contains(to_string($message.message), \" BIND \")\n   then\n       let m = grok(pattern: \"%{FREEIPA_389_BIND}\", value: to_string($message.message), only_named_captures: true);\n       set_fields(m);\n       set_field(\"ldap_action\", \"BIND\");\n   end",
+  "title": "Parse FreeIPA 389-ds BIND"
+}

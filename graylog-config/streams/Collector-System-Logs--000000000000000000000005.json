@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-10-22T06:29:03.301Z",
+  "creator_user_id": "local:admin",
+  "description": "Stream containing system logs from managed collectors",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "000000000000000000000005",
+  "index_set_id": "6ad9ad2f5167fee9b397d024",
+  "is_default": false,
+  "is_editable": false,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "Route collector system logs to dedicated stream",
+      "field": "agent_receiver_type",
+      "id": "6ad9ad2f5167fee9b397d026",
+      "inverted": false,
+      "stream_id": "000000000000000000000005",
+      "type": 1,
+      "value": "collector_log"
+    }
+  ],
+  "title": "Collector System Logs"
+}

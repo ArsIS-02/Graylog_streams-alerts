@@ -1,0 +1,35 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-06-20T06:13:53.873Z",
+  "creator_user_id": "admin",
+  "description": null,
+  "disabled": false,
+  "favorite_fields": [
+    "source",
+    "filebeat_agent_name",
+    "beats_type",
+    "filebeat_log_file_path",
+    "filebeat_log_type",
+    "name"
+  ],
+  "id": "6a362fa188b8df857cfdd94e",
+  "index_set_id": "6ad2ff4ccc18050c4f1d3341",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "OR",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "macOS hosts (Filebeat field)",
+      "field": "host_os_name",
+      "id": "6aafeac988ef880c5f79e9fc",
+      "inverted": false,
+      "stream_id": "6a362fa188b8df857cfdd94e",
+      "type": 1,
+      "value": "macOS"
+    }
+  ],
+  "title": "MacOS Logs"
+}

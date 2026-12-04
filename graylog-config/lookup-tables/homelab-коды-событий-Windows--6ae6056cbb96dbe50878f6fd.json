@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6ae6056cbb96dbe50878f6f3",
+  "content_pack": null,
+  "data_adapter_id": "6ae6056cbb96dbe50878f6f8",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "EventID → название события (Security, Sysmon, PowerShell, службы)",
+  "id": "6ae6056cbb96dbe50878f6fd",
+  "name": "homelab-windows-events",
+  "title": "homelab: коды событий Windows"
+}

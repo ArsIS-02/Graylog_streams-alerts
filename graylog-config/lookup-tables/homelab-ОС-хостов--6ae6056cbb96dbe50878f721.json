@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6ae6056cbb96dbe50878f71b",
+  "content_pack": null,
+  "data_adapter_id": "6ae6056cbb96dbe50878f71e",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "source (короткое и полное имя) → ОС",
+  "id": "6ae6056cbb96dbe50878f721",
+  "name": "homelab-host-os",
+  "title": "homelab: ОС хостов"
+}

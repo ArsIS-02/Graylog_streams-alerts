@@ -1,0 +1,163 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": "&&",
+        "left": {
+          "expr": ">=",
+          "left": {
+            "expr": "number-ref",
+            "ref": "failed-"
+          },
+          "right": {
+            "expr": "number",
+            "value": 5.0
+          }
+        },
+        "right": {
+          "expr": "==",
+          "left": {
+            "expr": "number-ref",
+            "ref": "success-"
+          },
+          "right": {
+            "expr": "number",
+            "value": 0.0
+          }
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [
+      "source",
+      "kn_peer_id"
+    ],
+    "query": "((kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])) AND NOT kn_peer_id:\"PUJiDmpV298W27F3ZQOE2rFjsHiq4DgqOrOW0fPSfmo=\"",
+    "query_parameters": [],
+    "search_within_ms": 2100000,
+    "series": [
+      {
+        "field": "kn_wg_failed",
+        "id": "failed-",
+        "type": "sum"
+      },
+      {
+        "field": "kn_wg_success",
+        "id": "success-",
+        "type": "sum"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6a36313088b8df857cfde88f"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Неудачные WireGuard-handshake без восстановления. Оценивается пятиминутный интервал, завершившийся 30 минут назад: для срабатывания нужно не менее 5 отказов и отсутствие успешного handshake того же peer за последние 35 минут. Успех подавляет срабатывание, поэтому краткие сбои сети и ручные перезапуски с восстановлением до 30 минут не создают алерт. Длительный отказ без восстановления обнаруживается с задержкой 30–35 минут. Группировка по source и kn_peer_id; проверка каждые 5 минут. Почтовые уведомления и IRIS сохранены.\nMITRE ATT&CK. Тактики: Persistence, Initial Access. Техники: T1133 External Remote Services.\nОбновлено 29.11.2026 после эпизода MacBookPro-M4Pro: network is unreachable и ручной перезапуск завершились успешным handshake; для MacBookPro-M4Pro исключение не применяется.\n30.11.2026 временно исключён офисный MacBookPro (172.16.6.2), peer PUJiDmpV298W27F3ZQOE2rFjsHiq4DgqOrOW0fPSfmo=: по наблюдению владельца возможно отключение Wi-Fi. Исключение относится только к этому peer; после восстановления связи его нужно удалить.",
+  "field_spec": {
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Persistence",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1133 External Remote Services",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1133",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "peer": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.kn_peer_id}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad38453cc18050c4f1edb48",
+  "key_spec": [
+    "host",
+    "peer"
+  ],
+  "matched_at": "2026-12-03T04:24:16.732Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6ad383f0cc18050c4f1ed7d0",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 1,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "low",
+    "keenetic",
+    "recovery-aware",
+    "delayed-recovery",
+    "temporary-peer-exclusion"
+  ],
+  "title": "KEENETIC - Отказы WireGuard без восстановления (30 мин)",
+  "updated_at": "2026-11-29T19:30:07.752Z"
+}

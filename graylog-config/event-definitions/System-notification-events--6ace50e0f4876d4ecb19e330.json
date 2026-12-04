@@ -1,0 +1,32 @@
+{
+  "_scope": "GRAYLOG_NONDELETEABLE_SCOPE",
+  "alert": false,
+  "config": {
+    "type": "system-notifications-v1"
+  },
+  "description": "Reserved event definition for system notification events",
+  "field_spec": {},
+  "id": "6ace50e0f4876d4ecb19e330",
+  "key_spec": [],
+  "matched_at": "2026-12-03T03:04:25.769Z",
+  "notification_settings": {
+    "backlog_size": 0,
+    "grace_period_ms": 0
+  },
+  "notifications": [],
+  "priority": 1,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000003"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "System notification events",
+  "updated_at": "2026-10-13T15:40:16.208Z"
+}

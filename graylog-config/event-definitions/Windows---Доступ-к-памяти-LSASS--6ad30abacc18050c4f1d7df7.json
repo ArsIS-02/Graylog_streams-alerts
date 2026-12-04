@@ -1,0 +1,187 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "win_event_id:10 AND winlogbeat_winlog_event_data_TargetImage:/.*lsass\\.exe/ AND NOT winlogbeat_winlog_event_data_SourceImage:(\"C:\\\\WINDOWS\\\\system32\\\\svchost.exe\" OR \"C:\\\\Windows\\\\InfraxAgent.exe\" OR \"C:\\\\WINDOWS\\\\system32\\\\wbem\\\\wmiprvse.exe\" OR \"C:\\\\WINDOWS\\\\system32\\\\tasklist.exe\" OR \"C:\\\\Program Files\\\\Zabbix Agent\\\\zabbix_agentd.exe\" OR \"C:\\\\Program Files (x86)\\\\ossec-agent\\\\wazuh-agent.exe\" OR \"C:\\\\Program Files\\\\CCleaner\\\\CCleaner64.exe\" OR \"C:\\\\Program Files (x86)\\\\Microsoft\\\\EdgeUpdate\\\\MicrosoftEdgeUpdate.exe\") AND NOT message:\"Kaspersky Lab\" AND NOT message:(\"MRT.exe\" OR \"wininit.exe\" OR \"csrss.exe\" OR \"services.exe\" OR \"tasklist.exe\" OR \"CompatTelRunner.exe\" OR \"MsMpEng.exe\" OR \"MsiExec.exe\" OR \"GoogleUpdater\") AND NOT winlogbeat_winlog_event_data_GrantedAccess:(0x1000 OR 0x1400 OR 0x100000 OR 0x101000)",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a3630b288b8df857cfde575"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Процесс открыл память lsass.exe (Sysmon 10). Типичный признак кражи учётных данных (mimikatz, procdump).\nMITRE ATT&CK. Тактики: Credential Access. Техники: T1003.001 LSASS Memory.",
+  "field_spec": {
+    "command_line": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_command_line}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event_id": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_event_id}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "granted_access": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.winlogbeat_winlog_event_data_GrantedAccess}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "image": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_image}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Credential Access",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1003.001 LSASS Memory",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1003.001",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "parent_image": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.winlogbeat_winlog_event_data_ParentImage}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "source_image": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.winlogbeat_winlog_event_data_SourceImage}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_user}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30abacc18050c4f1d7df7",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-11-14T17:31:53.545Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4b6da68bf21dfabba5ed",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "windows",
+    "high"
+  ],
+  "title": "Windows - Доступ к памяти LSASS",
+  "updated_at": "2026-11-14T18:15:15.200Z"
+}

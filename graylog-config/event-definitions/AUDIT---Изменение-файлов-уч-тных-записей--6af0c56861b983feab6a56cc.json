@@ -1,0 +1,71 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "audit AND PATH AND (\"/etc/passwd\" OR \"/etc/shadow\" OR \"/etc/group\" OR \"/etc/gshadow\")",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Изменены /etc/passwd, /etc/shadow, /etc/group или /etc/gshadow — создание или правка учётной записи (persistence). Файл и операция — в тексте события.\nMITRE ATT&CK. Тактика: Persistence. Техника: T1136.001 Create Account: Local Account.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af0c56861b983feab6a56cc",
+  "key_spec": [],
+  "matched_at": "2026-11-10T20:51:33.031Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "DISABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "AUDIT - Изменение файлов учётных записей",
+  "updated_at": "2026-11-11T09:53:51.365Z"
+}

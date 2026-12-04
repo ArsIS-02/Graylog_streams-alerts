@@ -1,0 +1,134 @@
+{
+  "_scope": "DEFAULT",
+  "alert": false,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "tl_event:verdict AND tl_level:suspicious",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aef4d8bbb96dbe5088788a6"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Итог анализа «Подозрительно»: эвристики (маячки, крупные выгрузки, невалидный TLS, нестандартные порты) без сильных признаков. Событие без уведомления, для разбора на странице Alerts & Events.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_hosts}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host_name": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_host_names}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "job": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": true,
+          "template": "${source.tl_job}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "reasons": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_reasons}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "tl_file": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_file}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "tl_report": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_report}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6aef5034bb96dbe5088792f1",
+  "key_spec": [
+    "job"
+  ],
+  "matched_at": "2026-11-09T09:48:45.705Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [],
+  "priority": 1,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "trafficlens",
+    "low"
+  ],
+  "title": "TRAFFICLENS - Подозрительный трафик",
+  "updated_at": "2026-11-07T16:22:12.689Z"
+}

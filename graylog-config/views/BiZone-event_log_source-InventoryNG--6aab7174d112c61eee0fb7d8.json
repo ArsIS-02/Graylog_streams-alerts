@@ -1,0 +1,154 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6aab6fded112c61eee0fb7d2",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-09-17T04:43:10.563Z",
+  "description": "",
+  "favorite": false,
+  "id": "6aab7174d112c61eee0fb7d8",
+  "last_updated_at": "2026-09-17T04:49:56.909Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6aab714bd112c61eee0fb7d7",
+  "state": {
+    "413345f7-8079-4211-ae96-8b3a76bf4f03": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "2afabf82-33d5-4735-aa04-715378037ccd": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        },
+        "47d91d99-fd1b-4f09-a2ca-f4295c26794f": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "2afabf82-33d5-4735-aa04-715378037ccd": "All Messages",
+          "47d91d99-fd1b-4f09-a2ca-f4295c26794f": "Message Count"
+        }
+      },
+      "widget_mapping": {
+        "2afabf82-33d5-4735-aa04-715378037ccd": [
+          "8631f7b0-66e2-41f0-898b-e53a9d6c338e"
+        ],
+        "47d91d99-fd1b-4f09-a2ca-f4295c26794f": [
+          "c3864d46-2c1d-4eee-b374-18191d05c216"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "47d91d99-fd1b-4f09-a2ca-f4295c26794f",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "Action",
+              "SystemHostname",
+              "source",
+              "rule_name",
+              "inventory_task_name",
+              "EventID",
+              "event_log_source"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "2afabf82-33d5-4735-aa04-715378037ccd",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "BiZone event_log_source:InventoryNG",
+  "type": "SEARCH"
+}

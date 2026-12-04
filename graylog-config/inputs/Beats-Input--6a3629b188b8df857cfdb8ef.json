@@ -1,0 +1,27 @@
+{
+  "attributes": {
+    "bind_address": "0.0.0.0",
+    "charset_name": "UTF-8",
+    "no_beats_prefix": false,
+    "number_worker_threads": 6,
+    "port": 5044,
+    "recv_buffer_size": 1048576,
+    "tcp_keepalive": false,
+    "tls_cert_file": "",
+    "tls_client_auth": "disabled",
+    "tls_client_auth_cert_file": "",
+    "tls_enable": false,
+    "tls_key_file": "",
+    "tls_key_password": "***REDACTED***"
+  },
+  "content_pack": null,
+  "created_at": "2026-07-08T18:45:51.322Z",
+  "creator_user_id": "admin",
+  "global": true,
+  "id": "6a3629b188b8df857cfdb8ef",
+  "name": "Beats",
+  "node": "d4314794-e8c7-4c60-8be6-1a6feb63076e",
+  "static_fields": {},
+  "title": "Beats Input",
+  "type": "org.graylog.plugins.beats.Beats2Input"
+}

@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-03T17:33:09.358Z",
+  "description": "Keenetic банит внешние адреса, подбирающие пароль к веб-интерфейсу (Netfilter::Lockout::Manager). Достаёт из текста сервис, действие (ban/unban) и IP в kn_lockout_service, kn_lockout_action, kn_ban_ip. По kn_ban_ip Geo-Location Processor добавляет координаты, страну и город (глава 19).",
+  "errors": null,
+  "id": "6aea1ad5bb96dbe508805ad8",
+  "modified_at": "2026-11-03T17:33:09.358Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"keenetic: lockout ban IP\"\nwhen\n  contains(to_string($message.message), \"Netfilter::Lockout::Manager\")\n  AND regex(\"Lockout::Manager: .([A-Za-z]+).: (ban|unban) remote host ([0-9a-fA-F:.]*[0-9a-fA-F])\", to_string($message.message)).matches == true\nthen\n  let m = regex(\"Lockout::Manager: .([A-Za-z]+).: (ban|unban) remote host ([0-9a-fA-F:.]*[0-9a-fA-F])\", to_string($message.message));\n  set_field(\"kn_lockout_service\", to_string(m[\"0\"]));\n  set_field(\"kn_lockout_action\", to_string(m[\"1\"]));\n  set_field(\"kn_ban_ip\", to_string(m[\"2\"]));\nend",
+  "title": "keenetic: lockout ban IP"
+}

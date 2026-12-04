@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6ae6056cbb96dbe50878f744",
+  "content_pack": null,
+  "data_adapter_id": "6ae6056cbb96dbe50878f747",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "type → описание записи",
+  "id": "6ae6056cbb96dbe50878f74c",
+  "name": "homelab-auditd-types",
+  "title": "homelab: типы записей auditd"
+}

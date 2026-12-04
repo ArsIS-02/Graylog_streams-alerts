@@ -1,0 +1,187 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "win_event_id:13 AND message:\"CurrentVersion\\\\Run\" AND NOT win_image:(\"C:\\\\Program Files\\\\Yandex\\\\YandexBrowser\\\\Application\\\\browser.exe\" OR \"C:\\\\Program Files\\\\CCleaner\\\\CCleaner64.exe\" OR \"C:\\\\ProgramData\\\\Wargaming.net\\\\GameCenter\\\\wgc.exe\" OR \"C:\\\\Program Files (x86)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\" OR \"C:\\\\Program Files (x86)\\\\VanyaVPN\\\\VanyaVPN.exe\")",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a3630b288b8df857cfde575"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Запись в ключ CurrentVersion\\Run (Sysmon 13) не известным приложением. Классический способ закрепления.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техники: T1547.001 Registry Run Keys / Startup Folder.",
+  "field_spec": {
+    "command_line": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_command_line}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event_id": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_event_id}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "image": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_image}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Persistence",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1547.001 Registry Run Keys / Startup Folder",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1547.001",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "parent_image": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.winlogbeat_winlog_event_data_ParentImage}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "registry_key": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.winlogbeat_winlog_event_data_TargetObject}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_user}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "value": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.winlogbeat_winlog_event_data_Details}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30abacc18050c4f1d7e3c",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-12-03T02:35:14.647Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4b6da68bf21dfabba5ed",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "windows",
+    "medium"
+  ],
+  "title": "Windows - Автозагрузка через ключ реестра Run",
+  "updated_at": "2026-11-16T18:26:04.025Z"
+}

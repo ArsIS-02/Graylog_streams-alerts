@@ -1,0 +1,36 @@
+{
+  "can_be_default": true,
+  "creation_date": "2026-10-17T04:53:30.605Z",
+  "data_tiering": {
+    "index_lifetime_max": "P30D",
+    "index_lifetime_min": "P25D",
+    "type": "hot_only"
+  },
+  "default": false,
+  "description": "Логи Windows: winlogbeat/Sysmon",
+  "field_restrictions": null,
+  "field_type_profile": null,
+  "field_type_refresh_interval": 5000,
+  "id": "6ad2ff4ccc18050c4f1d3344",
+  "index_analyzer": "standard",
+  "index_optimization_disabled": false,
+  "index_optimization_max_num_segments": 1,
+  "index_prefix": "windows",
+  "index_template_type": null,
+  "replicas": 0,
+  "retention_strategy": {
+    "max_number_of_indices": 20,
+    "type": "org.graylog2.indexer.retention.strategies.DeletionRetentionStrategyConfig"
+  },
+  "retention_strategy_class": "org.graylog2.indexer.retention.strategies.DeletionRetentionStrategy",
+  "rotation_strategy": {
+    "index_lifetime_max": "P40D",
+    "index_lifetime_min": "P30D",
+    "type": "org.graylog2.indexer.rotation.strategies.TimeBasedSizeOptimizingStrategyConfig"
+  },
+  "rotation_strategy_class": "org.graylog2.indexer.rotation.strategies.TimeBasedSizeOptimizingStrategy",
+  "shards": 1,
+  "title": "Windows",
+  "use_legacy_rotation": false,
+  "writable": true
+}

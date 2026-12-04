@@ -1,0 +1,530 @@
+{
+  "created_at": "2026-10-17T09:32:27.954Z",
+  "description": "Аутентификация в домене monitoring.test и доля служебного шума.",
+  "favorite": false,
+  "id": "6ad340abcc18050c4f1dd7d0",
+  "last_updated_at": "2026-10-17T09:32:27.954Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad340abcc18050c4f1dd7c8",
+  "state": {
+    "83af9c29-00d4-4977-ad5c-a7e365e75e4f": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "0465a59f-75ca-4515-bef7-cb5830697237": {
+          "col": 4,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "097d43b0-5e84-4802-b522-2ccf7b143124": {
+          "col": 10,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "414a14f2-3e84-4be0-b62a-b632675e2da0": {
+          "col": 1,
+          "height": 5,
+          "row": 8,
+          "width": 12
+        },
+        "4822c817-c763-40b8-ac46-b454a35d5f70": {
+          "col": 1,
+          "height": 6,
+          "row": 18,
+          "width": 12
+        },
+        "92be7384-a24a-46e9-b9a0-cb554a238280": {
+          "col": 7,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "a75ae9aa-c4b8-43aa-819a-fe58f1ef34dc": {
+          "col": 1,
+          "height": 5,
+          "row": 13,
+          "width": 6
+        },
+        "ca6c0312-8624-47ff-b89f-987310e4fd75": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "e3b893ed-c35c-4d09-a4cf-6f2a78e67771": {
+          "col": 1,
+          "height": 5,
+          "row": 3,
+          "width": 6
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "0465a59f-75ca-4515-bef7-cb5830697237": "🎫 Kerberos (krb5kdc)",
+          "097d43b0-5e84-4802-b522-2ccf7b143124": "🔁 SSSD",
+          "414a14f2-3e84-4be0-b62a-b632675e2da0": "📈 Активность по подсистемам",
+          "4822c817-c763-40b8-ac46-b454a35d5f70": "🔒 Журнал безопасности",
+          "92be7384-a24a-46e9-b9a0-cb554a238280": "📇 LDAP-доступ (389)",
+          "a75ae9aa-c4b8-43aa-819a-fe58f1ef34dc": "📊 Объём по подсистемам",
+          "ca6c0312-8624-47ff-b89f-987310e4fd75": "🔐 Сообщений FreeIPA 24ч",
+          "e3b893ed-c35c-4d09-a4cf-6f2a78e67771": "🥧 Доли подсистем"
+        }
+      },
+      "widget_mapping": {
+        "0465a59f-75ca-4515-bef7-cb5830697237": [
+          "f5266479-c725-4ab2-97f9-25380e6c2ceb"
+        ],
+        "097d43b0-5e84-4802-b522-2ccf7b143124": [
+          "0543e30f-e13d-4fc7-a28e-20b59aae392d"
+        ],
+        "414a14f2-3e84-4be0-b62a-b632675e2da0": [
+          "b88050cc-d072-45bb-99d8-32adfa3c176f"
+        ],
+        "4822c817-c763-40b8-ac46-b454a35d5f70": [
+          "2cb565c3-dbac-4b7d-8973-fd0a382c262b"
+        ],
+        "92be7384-a24a-46e9-b9a0-cb554a238280": [
+          "1e5ebb63-4168-44ba-97dd-d5ffe4e75ef9"
+        ],
+        "a75ae9aa-c4b8-43aa-819a-fe58f1ef34dc": [
+          "0d6c7227-9233-4e9b-beb7-28ecb004223b"
+        ],
+        "ca6c0312-8624-47ff-b89f-987310e4fd75": [
+          "1437f650-0353-41bf-9772-de705a5a0553"
+        ],
+        "e3b893ed-c35c-4d09-a4cf-6f2a78e67771": [
+          "77c48cce-fae1-4201-82cc-c699f7ace7e6"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ca6c0312-8624-47ff-b89f-987310e4fd75",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a37eff6e24d85dd10885bca"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 8,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "application_name"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "414a14f2-3e84-4be0-b62a-b632675e2da0",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a37eff6e24d85dd10885bca"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "097d43b0-5e84-4802-b522-2ccf7b143124",
+          "query": {
+            "query_string": "application_name:freeipa_sssd",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a37eff6e24d85dd10885bca"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "92be7384-a24a-46e9-b9a0-cb554a238280",
+          "query": {
+            "query_string": "application_name:freeipa_389_access",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a37eff6e24d85dd10885bca"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "application_name"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e3b893ed-c35c-4d09-a4cf-6f2a78e67771",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a37eff6e24d85dd10885bca"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "application_name"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "a75ae9aa-c4b8-43aa-819a-fe58f1ef34dc",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a37eff6e24d85dd10885bca"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "0465a59f-75ca-4515-bef7-cb5830697237",
+          "query": {
+            "query_string": "application_name:freeipa_krb5kdc",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a37eff6e24d85dd10885bca"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "4822c817-c763-40b8-ac46-b454a35d5f70",
+          "query": {
+            "query_string": "application_name:freeipa_secure",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a37eff6e24d85dd10885bca"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "Kerberos, LDAP, SSSD и объём логов FreeIPA",
+  "title": "🔐 FreeIPA: аутентификация в домене",
+  "type": "DASHBOARD"
+}

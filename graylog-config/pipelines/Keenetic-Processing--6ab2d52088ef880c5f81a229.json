@@ -1,0 +1,32 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-22T19:21:04.997Z",
+  "description": "Parses Keenetic router syslog",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6ab2d52088ef880c5f81a229",
+  "modified_at": "2026-11-13T14:05:38.472Z",
+  "source": "pipeline \"Keenetic Processing\"\nstage 0 match either\nrule \"Keenetic: ARP Conflict\"\nrule \"Keenetic: DHCP Request\"\nrule \"Keenetic: SSH Connection\"\nrule \"Keenetic: Auth Denied\"\nrule \"Keenetic: Auth Success\"\nrule \"Keenetic: SSH Disconnect\"\nrule \"Keenetic: SSH Success\"\nrule \"Keenetic: WiFi Disconnect\"\nrule \"Keenetic: Wireguard Failed\"\nrule \"Keenetic: Wireguard Success\"\nrule \"Keenetic: Extract Conflict IP\"\nrule \"keenetic: lockout ban IP\"\nrule \"keenetic: mark autosave window\"\nend",
+  "stages": [
+    {
+      "match": "EITHER",
+      "rules": [
+        "Keenetic: ARP Conflict",
+        "Keenetic: DHCP Request",
+        "Keenetic: SSH Connection",
+        "Keenetic: Auth Denied",
+        "Keenetic: Auth Success",
+        "Keenetic: SSH Disconnect",
+        "Keenetic: SSH Success",
+        "Keenetic: WiFi Disconnect",
+        "Keenetic: Wireguard Failed",
+        "Keenetic: Wireguard Success",
+        "Keenetic: Extract Conflict IP",
+        "keenetic: lockout ban IP",
+        "keenetic: mark autosave window"
+      ],
+      "stage": 0
+    }
+  ],
+  "title": "Keenetic Processing"
+}

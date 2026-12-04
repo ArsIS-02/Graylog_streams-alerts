@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-01T03:25:58.741Z",
+  "description": "Parse FreeIPA 389-ds RESULT",
+  "errors": null,
+  "id": "6abdd2c670d2de8896afb869",
+  "modified_at": "2026-10-01T03:25:58.741Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "rule \"Parse FreeIPA 389-ds RESULT\"\nwhen\n    has_field(\"application_name\") AND \n    to_string($message.application_name) == \"freeipa_389_access\" AND\n    contains(to_string($message.message), \"RESULT\")\nthen\n    let m = grok(pattern: \"%{FREEIPA_389_RESULT}\", value: to_string($message.message), only_named_captures: true);\n    set_fields(m);\n    set_field(\"ldap_action\", \"RESULT\");\nend",
+  "title": "Parse FreeIPA 389-ds RESULT"
+}

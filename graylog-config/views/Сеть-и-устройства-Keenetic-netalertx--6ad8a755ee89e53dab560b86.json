@@ -1,0 +1,529 @@
+{
+  "created_at": "2026-10-21T11:51:49.703Z",
+  "description": "",
+  "favorite": false,
+  "id": "6ad8a755ee89e53dab560b86",
+  "last_updated_at": "2026-10-21T11:51:49.703Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad8a755ee89e53dab560b80",
+  "state": {
+    "1ace0395-36fe-49f5-837b-a34fe0074e07": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "683e0e17-eb9f-4293-8b86-4db199b971d7": {
+          "col": 1,
+          "height": 6,
+          "row": 15,
+          "width": 12
+        },
+        "876a5a09-488c-44fd-8184-c712310264fc": {
+          "col": 5,
+          "height": 5,
+          "row": 4,
+          "width": 4
+        },
+        "94ea0136-afe6-4ed0-82c0-e4c994455a06": {
+          "col": 4,
+          "height": 3,
+          "row": 1,
+          "width": 3
+        },
+        "963b2ad8-06fc-432f-8cff-ef8060ae6f42": {
+          "col": 7,
+          "height": 3,
+          "row": 1,
+          "width": 3
+        },
+        "9f331f9b-4d9a-4bdb-81c2-fef40ca139b4": {
+          "col": 10,
+          "height": 3,
+          "row": 1,
+          "width": 3
+        },
+        "a4a4554e-8f86-4b02-89e5-7769f645d314": {
+          "col": 1,
+          "height": 5,
+          "row": 4,
+          "width": 4
+        },
+        "c27a7f58-20c5-4a7b-881f-cab7fdc9404e": {
+          "col": 1,
+          "height": 6,
+          "row": 9,
+          "width": 12
+        },
+        "c83bdeab-9518-471a-8f56-3724f3728aff": {
+          "col": 9,
+          "height": 5,
+          "row": 4,
+          "width": 4
+        },
+        "f2b9fd97-af98-4985-8698-00a9e7e42eac": {
+          "col": 1,
+          "height": 3,
+          "row": 1,
+          "width": 3
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "683e0e17-eb9f-4293-8b86-4db199b971d7": "Wi-Fi: подключения и отключения клиентов",
+          "876a5a09-488c-44fd-8184-c712310264fc": "Конфликты ARP по IP",
+          "94ea0136-afe6-4ed0-82c0-e4c994455a06": "ARP-конфликтов за 7 дней",
+          "963b2ad8-06fc-432f-8cff-ef8060ae6f42": "WireGuard: отказов за 7 дней",
+          "9f331f9b-4d9a-4bdb-81c2-fef40ca139b4": "Сканов netalertx за 24 ч",
+          "a4a4554e-8f86-4b02-89e5-7769f645d314": "Типы событий роутера",
+          "c27a7f58-20c5-4a7b-881f-cab7fdc9404e": "Результаты сканов netalertx (New Devices)",
+          "c83bdeab-9518-471a-8f56-3724f3728aff": "Активность netalertx по времени",
+          "f2b9fd97-af98-4985-8698-00a9e7e42eac": "Событий роутера за 7 дней"
+        }
+      },
+      "widget_mapping": {
+        "683e0e17-eb9f-4293-8b86-4db199b971d7": [
+          "fc1ab013-6a4d-4d76-80e3-89205caabe7c"
+        ],
+        "876a5a09-488c-44fd-8184-c712310264fc": [
+          "64ecd281-31b3-4a7c-84c8-2e63fbb1ca47"
+        ],
+        "94ea0136-afe6-4ed0-82c0-e4c994455a06": [
+          "e7bb5d28-25e1-4593-83f7-f3f89feef4a1"
+        ],
+        "963b2ad8-06fc-432f-8cff-ef8060ae6f42": [
+          "e48fcadd-1efb-4ee7-85a3-48091f91d54b"
+        ],
+        "9f331f9b-4d9a-4bdb-81c2-fef40ca139b4": [
+          "056a9e79-3d9f-4cb5-85ef-0d325514f93c"
+        ],
+        "a4a4554e-8f86-4b02-89e5-7769f645d314": [
+          "7a85451e-543e-4d4f-8873-535c5e43ec39"
+        ],
+        "c27a7f58-20c5-4a7b-881f-cab7fdc9404e": [
+          "f7c4cd1d-3d4f-42e8-8181-3f463239f128"
+        ],
+        "c83bdeab-9518-471a-8f56-3724f3728aff": [
+          "dadac37e-359b-4e39-852b-2357b63461fc"
+        ],
+        "f2b9fd97-af98-4985-8698-00a9e7e42eac": [
+          "758cb0c2-b599-4f75-8c8b-6e3b835c8aa0"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "683e0e17-eb9f-4293-8b86-4db199b971d7",
+          "query": {
+            "query_string": "message:\"WifiMonitor\" AND message:(\"deauthenticated\" OR \"authenticated\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "9f331f9b-4d9a-4bdb-81c2-fef40ca139b4",
+          "query": {
+            "query_string": "container_name:netalertx AND message:\"Scan Stats\" AND message:\"New Devices\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "f2b9fd97-af98-4985-8698-00a9e7e42eac",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 8,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "kn_event_type"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "a4a4554e-8f86-4b02-89e5-7769f645d314",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "c27a7f58-20c5-4a7b-881f-cab7fdc9404e",
+          "query": {
+            "query_string": "container_name:netalertx AND message:\"Scan Stats\" AND message:\"New Devices\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "963b2ad8-06fc-432f-8cff-ef8060ae6f42",
+          "query": {
+            "query_string": "kn_event_type:Wireguard_Failed",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "c83bdeab-9518-471a-8f56-3724f3728aff",
+          "query": {
+            "query_string": "container_name:netalertx",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "94ea0136-afe6-4ed0-82c0-e4c994455a06",
+          "query": {
+            "query_string": "kn_event_type:ARP_Conflict",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 8,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "kn_conflict_ip"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "876a5a09-488c-44fd-8184-c712310264fc",
+          "query": {
+            "query_string": "kn_event_type:ARP_Conflict",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "Роутер и сканер сети в одной картине",
+  "title": "🌐 Сеть и устройства (Keenetic + netalertx)",
+  "type": "DASHBOARD"
+}

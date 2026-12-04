@@ -1,0 +1,134 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "mac_bz_event_type:NetworkHostsFileInfo AND inventory_task_name:\"LineInFileFound - Hosts Inventory\" AND NOT file_match:(\"192.168.1.1 keenetic-7625 keenetic\" OR \"192.168.1.137 redos-server.monitoring.test redos-server\" OR \"192.168.1.148 redos-raspi.monitoring.test redos-raspi\" OR \"192.168.1.210 homelab.monitoring.test homelab\" OR \"192.168.1.254 DC.arsentyev.local\" OR \"192.168.1.3 MacMiniM2\" OR \"192.168.1.37 wazuh-homelab.monitoring.test wazuh-homelab\" OR \"192.168.1.50 server.monitoring.test server\" OR \"192.168.1.56 homeserver.monitoring.test homeserver\" OR \"::1             localhost\" OR \"192.168.1.117 wazuh.monitoring.test wazuh\" OR \"192.168.1.55 redosrp16 redosrp16.monitoring.test\" OR \"127.0.0.1\tlocalhost\" OR \"192.168.1.5 MacBookPro-M4Pro\" OR \"255.255.255.255\tbroadcasthost\" OR \"127.0.0.1       localhost\" OR \"127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4\" OR \"172.16.6.2 MacBookPro\" OR \"192.168.1.145 RedOS-Workstation\" OR \"192.168.1.146 RedOS-Workstation\" OR \"192.168.1.149 redos-raspi.monitoring.test\" OR \"255.255.255.255 broadcasthost\" OR \"::1         localhost localhost.localdomain localhost6 localhost6.localdomain6\" OR \"192.168.1.117 wazuh wazuh.monitoring.test\" OR \"192.168.1.55 RedOSRP16 RedOSRP16.monitoring.test\" OR 192.168.1.137\\ *.apps.monitoring.test OR \"192.168.1.3 macminim2\" OR \"172.16.6.2    MacBookPro\" OR \"192.168.1.149 redos-raspi.monitoring.test redos-raspi\" OR \"127.0.0.1   localhost\" OR \"::1         localhost\" OR \"192.168.1.147 W11-Desktop\" OR \"192.168.1.55    redosrp16.monitoring.test redosrp16\" OR \"192.168.1.5 macbookpro-m4pro\" OR \"192.168.1.145 RedOS-Workstation redos-workstation\" OR \"192.168.1.55 redosrp16.monitoring.test redosrp16\" OR \"192.168.1.254 DC.arsentyev.local dc\" OR \"172.16.6.2    MacBookPro macbookpro\" OR \"192.168.1.147 W11-Desktop w11-desktop\")",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6ace5fc8f4876d4ecb1a556b"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "В /etc/hosts появилась запись не из белого списка. Так перенаправляют обновления, антивирус или банк на чужой адрес.\nMITRE ATT&CK. Тактики: Impact. Техники: T1565.001 Stored Data Manipulation.",
+  "field_spec": {
+    "entry": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.file_match}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "file": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.file_path}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Impact",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1565.001 Stored Data Manipulation",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1565.001",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ad30e18cc18050c4f1d9080",
+  "key_spec": [
+    "host",
+    "entry"
+  ],
+  "matched_at": "2026-12-02T22:03:00.032Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 604800000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4bf7a68bf21dfabbaa3b",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "macos",
+    "bizone",
+    "high"
+  ],
+  "title": "macOS - Bi.Zone: подозрительная запись в hosts",
+  "updated_at": "2026-11-18T05:08:53.974Z"
+}

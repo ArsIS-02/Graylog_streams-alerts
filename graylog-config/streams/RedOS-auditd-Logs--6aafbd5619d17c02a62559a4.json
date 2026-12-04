@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-09-20T11:02:46.768Z",
+  "creator_user_id": "admin",
+  "description": "auditd-логи с RedOS после декодирования",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6aafbd5619d17c02a62559a4",
+  "index_set_id": "6ad2ff4ccc18050c4f1d333e",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "",
+      "field": "gl2_source_input",
+      "id": "6aafbd7119d17c02a6255a83",
+      "inverted": false,
+      "stream_id": "6aafbd5619d17c02a62559a4",
+      "type": 1,
+      "value": "6a3629aa88b8df857cfdb8e5"
+    }
+  ],
+  "title": "RedOS auditd Logs"
+}

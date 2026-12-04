@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-11-11T16:37:16.371Z",
+  "creator_user_id": "admin",
+  "description": "События доступности и ресурсов из Zabbix",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6af499bc61b983feab706c5c",
+  "index_set_id": "6a36294c88b8df857cfdb619",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "Событие содержит идентификатор Zabbix",
+      "field": "zabbix_event_id",
+      "id": "6af499bc61b983feab706c5f",
+      "inverted": false,
+      "stream_id": "6af499bc61b983feab706c5c",
+      "type": 5,
+      "value": ""
+    }
+  ],
+  "title": "Zabbix"
+}

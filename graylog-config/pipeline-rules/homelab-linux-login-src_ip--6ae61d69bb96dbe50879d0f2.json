@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T16:55:05.836Z",
+  "description": "Достаёт IP источника из addr= в записях USER_LOGIN и USER_AUTH auditd (штатное поле addr обрезается до первого октета) и кладёт его в src_ip.",
+  "errors": null,
+  "id": "6ae61d69bb96dbe50879d0f2",
+  "modified_at": "2026-10-31T16:55:05.836Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"homelab: linux login src_ip\"\nwhen\n  has_field(\"audit_type\")\n  AND (to_string($message.audit_type) == \"USER_LOGIN\" OR to_string($message.audit_type) == \"USER_AUTH\")\n  AND has_field(\"message\")\n  AND regex(\"addr=([0-9a-fA-F:.]+)\", to_string($message.message)).matches == true\nthen\n  let m = regex(\"addr=([0-9a-fA-F:.]+)\", to_string($message.message));\n  set_field(\"src_ip\", to_string(m[\"0\"]));\nend",
+  "title": "homelab: linux login src_ip"
+}

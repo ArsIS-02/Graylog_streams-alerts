@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T15:14:27.236Z",
+  "description": "Добавляет type_name по типу записи auditd (поле type) из Lookup Table homelab-auditd-types.",
+  "errors": null,
+  "id": "6ae605d3bb96dbe50878fa8c",
+  "modified_at": "2026-10-31T15:14:27.236Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"homelab: auditd type_name\"\nwhen\n  has_field(\"type\")\n  AND lookup_has_value(\"homelab-auditd-types\", to_string($message.type))\nthen\n  set_field(\"type_name\", lookup_value(\"homelab-auditd-types\", to_string($message.type)));\nend",
+  "title": "homelab: auditd type_name"
+}

@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6a42b6a280d169e2205ac020",
+  "content_pack": null,
+  "data_adapter_id": "6a42b6a280d169e2205ac024",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "This is the lookup table for the TOR (The Onion Router) Exit Node List, listing Exit Nodes of the TOR Network . This lookup table is used internally by Graylog's Threat Intel Plugin. Do not delete it manually.",
+  "id": "6a42b6a280d169e2205ac029",
+  "name": "tor-exit-node-list",
+  "title": "Tor Exit Node List"
+}

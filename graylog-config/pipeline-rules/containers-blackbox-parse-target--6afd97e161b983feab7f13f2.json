@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-18T12:19:45.056Z",
+  "description": "blackbox: target= в поле bb_target для детектора доступности",
+  "errors": null,
+  "id": "6afd97e161b983feab7f13f2",
+  "modified_at": "2026-11-18T12:31:19.368Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"containers: blackbox parse target\"\nwhen\n  has_field(\"CONTAINER_NAME\") AND to_string($message.CONTAINER_NAME) == \"blackbox\" AND contains(to_string($message.message), \"target=\")\nthen\n  let m = regex(\"target=(\\\\S+)\", to_string($message.message));\n  set_field(\"bb_target\", to_string(m[\"0\"]));\nend",
+  "title": "containers: blackbox parse target"
+}

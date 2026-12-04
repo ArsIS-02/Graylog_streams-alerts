@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-22T18:26:12.428Z",
+  "description": "Extract the FULL list of user groups (including admin)",
+  "errors": null,
+  "id": "6ab2c84488ef880c5f816284",
+  "modified_at": "2026-09-22T18:26:12.428Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"macOS Bi.Zone: Fix User All Groups\"\nwhen\n  has_field(\"usr_tgt_groups\")\nthen\n  set_field(\"mac_bz_all_groups\", to_string($message.usr_tgt_groups));\nend",
+  "title": "macOS Bi.Zone: Fix User All Groups"
+}

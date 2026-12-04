@@ -1,0 +1,465 @@
+{
+  "created_at": "2026-10-18T06:28:58.825Z",
+  "description": "Контейнеры с хостов Podman через Fluent Bit, стрим Containers",
+  "favorite": false,
+  "id": "6ad4672acc18050c4f224c05",
+  "last_updated_at": "2026-10-21T12:01:35.897Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad8a99fee89e53dab56218c",
+  "state": {
+    "00c69f0f-d9a1-4a71-a9dd-e4c3a6ba6cfb": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "11111111-0000-4000-8000-000000000001": {
+          "col": 1,
+          "height": 3,
+          "row": 1,
+          "width": 4
+        },
+        "11111111-0000-4000-8000-000000000002": {
+          "col": 5,
+          "height": 3,
+          "row": 1,
+          "width": 4
+        },
+        "11111111-0000-4000-8000-000000000003": {
+          "col": 9,
+          "height": 3,
+          "row": 1,
+          "width": 4
+        },
+        "11111111-0000-4000-8000-000000000004": {
+          "col": 1,
+          "height": 4,
+          "row": 4,
+          "width": 12
+        },
+        "11111111-0000-4000-8000-000000000005": {
+          "col": 1,
+          "height": 5,
+          "row": 8,
+          "width": 6
+        },
+        "11111111-0000-4000-8000-000000000006": {
+          "col": 7,
+          "height": 5,
+          "row": 8,
+          "width": 6
+        },
+        "11111111-0000-4000-8000-000000000007": {
+          "col": 1,
+          "height": 5,
+          "row": 13,
+          "width": 12
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "11111111-0000-4000-8000-000000000001": "Всего сообщений",
+          "11111111-0000-4000-8000-000000000002": "Ошибки и предупреждения (24 ч)",
+          "11111111-0000-4000-8000-000000000003": "Приоритет journald (6 — stdout, 3 — stderr)",
+          "11111111-0000-4000-8000-000000000004": "Активность по времени",
+          "11111111-0000-4000-8000-000000000005": "Сообщения по контейнерам",
+          "11111111-0000-4000-8000-000000000006": "Ошибки и предупреждения по контейнерам",
+          "11111111-0000-4000-8000-000000000007": "Контейнер × уровень"
+        }
+      },
+      "widget_mapping": {
+        "11111111-0000-4000-8000-000000000001": [
+          "22222222-0000-4000-8000-000000000001"
+        ],
+        "11111111-0000-4000-8000-000000000002": [
+          "22222222-0000-4000-8000-000000000002"
+        ],
+        "11111111-0000-4000-8000-000000000003": [
+          "22222222-0000-4000-8000-000000000003"
+        ],
+        "11111111-0000-4000-8000-000000000004": [
+          "22222222-0000-4000-8000-000000000004"
+        ],
+        "11111111-0000-4000-8000-000000000005": [
+          "22222222-0000-4000-8000-000000000005"
+        ],
+        "11111111-0000-4000-8000-000000000006": [
+          "22222222-0000-4000-8000-000000000006"
+        ],
+        "11111111-0000-4000-8000-000000000007": [
+          "22222222-0000-4000-8000-000000000007"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "11111111-0000-4000-8000-000000000002",
+          "query": {
+            "query_string": "(loglevel:(error OR warn OR fatal) OR message:(error OR fatal OR panic OR exception OR traceback)) AND NOT container_name:(cadvisor OR fluent-bit)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "level"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "11111111-0000-4000-8000-000000000003",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 30,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 30,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "container_name"
+                ],
+                "type": "values"
+              },
+              {
+                "config": {
+                  "limit": 30,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "level"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "table",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "11111111-0000-4000-8000-000000000007",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "11111111-0000-4000-8000-000000000001",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "container_name"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "11111111-0000-4000-8000-000000000006",
+          "query": {
+            "query_string": "(loglevel:(error OR warn OR fatal) OR message:(error OR fatal OR panic OR exception OR traceback)) AND NOT container_name:(cadvisor OR fluent-bit)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "11111111-0000-4000-8000-000000000004",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "container_name"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "11111111-0000-4000-8000-000000000005",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "Логи Podman-контейнеров: объём, уровни, ошибки",
+  "title": "📦 Контейнеры",
+  "type": "DASHBOARD"
+}

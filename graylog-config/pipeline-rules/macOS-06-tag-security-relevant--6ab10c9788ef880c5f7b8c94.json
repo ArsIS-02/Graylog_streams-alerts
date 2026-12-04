@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-21T10:53:11.082Z",
+  "description": "macOS 06: tag security-relevant",
+  "errors": null,
+  "id": "6ab10c9788ef880c5f7b8c94",
+  "modified_at": "2026-09-21T10:53:11.082Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "rule \"macOS 06: tag security-relevant\"\nwhen\n  has_field(\"macos_subsystem\")\n  AND (\n    to_string($message.macos_subsystem) == \"com.apple.securityd\"\n    OR to_string($message.macos_subsystem) == \"com.apple.loginwindow\"\n    OR to_string($message.macos_subsystem) == \"com.apple.security.authserver\"\n    OR to_string($message.macos_subsystem) == \"com.apple.OpenDirectory\"\n    OR to_string($message.macos_subsystem) == \"com.apple.sudo\"\n    OR starts_with(to_string($message.macos_category), \"Sec\")\n  )\nthen\n  set_field(\"macos_security_relevant\", true);\nend",
+  "title": "macOS 06: tag security-relevant"
+}

@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-22T18:52:15.920Z",
+  "description": "Имя хоста для агента macOS MacBookPro-M4Pro (unified log не передаёт host_hostname)",
+  "errors": null,
+  "id": "6ada5b5f5167fee9b39a5738",
+  "modified_at": "2026-10-22T18:52:15.920Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"collectors: source MacBookPro-M4Pro\"\nwhen\n  to_string($message.agent_id) == \"c6915f5c-fb9e-407d-b75a-cc7d7f13e4d4\"\nthen\n  set_field(\"source\", \"MacBookPro-M4Pro\");\nend",
+  "title": "collectors: source MacBookPro-M4Pro"
+}

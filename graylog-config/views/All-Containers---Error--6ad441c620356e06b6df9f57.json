@@ -1,0 +1,150 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6ad4419d20356e06b6df9f55",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-10-18T03:47:17.280Z",
+  "description": "",
+  "favorite": false,
+  "id": "6ad441c620356e06b6df9f57",
+  "last_updated_at": "2026-10-18T03:49:30.076Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad441af20356e06b6df9f56",
+  "state": {
+    "50028afc-e3fc-47ad-8cd2-a231d6c2a297": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "b3606a93-47d3-4a7b-b587-f9adbf5f6d8d": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        },
+        "d6a49867-e533-47e1-acf6-ce1e1913cde1": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "b3606a93-47d3-4a7b-b587-f9adbf5f6d8d": "Message Count",
+          "d6a49867-e533-47e1-acf6-ce1e1913cde1": "All Messages"
+        }
+      },
+      "widget_mapping": {
+        "b3606a93-47d3-4a7b-b587-f9adbf5f6d8d": [
+          "62ba42d4-3a3d-4bc5-ae8d-d6c44fe33260"
+        ],
+        "d6a49867-e533-47e1-acf6-ce1e1913cde1": [
+          "a0f1776f-bfa3-4289-b9c0-68a28fd597bb"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d6a49867-e533-47e1-acf6-ce1e1913cde1",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "b3606a93-47d3-4a7b-b587-f9adbf5f6d8d",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "All Containers - Error",
+  "type": "SEARCH"
+}

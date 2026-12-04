@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T15:14:27.406Z",
+  "description": "Добавляет host_role (роль хоста) по source из Lookup Table homelab-host-roles.",
+  "errors": null,
+  "id": "6ae605d3bb96dbe50878fa98",
+  "modified_at": "2026-10-31T15:14:27.406Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"homelab: host_role\"\nwhen\n  has_field(\"source\")\n  AND lookup_has_value(\"homelab-host-roles\", to_string($message.source))\nthen\n  set_field(\"host_role\", lookup_value(\"homelab-host-roles\", to_string($message.source)));\nend",
+  "title": "homelab: host_role"
+}

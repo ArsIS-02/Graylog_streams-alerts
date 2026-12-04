@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6af024b4bb96dbe508887801",
+  "content_pack": null,
+  "data_adapter_id": "6af024b4bb96dbe508887806",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "Адреса хостов из снимка сети и подписи с карты HostDeck → имя (DSV по HTTP)",
+  "id": "6af024b4bb96dbe50888780b",
+  "name": "hostdeck-ip-names",
+  "title": "HostDeck: адрес → имя"
+}

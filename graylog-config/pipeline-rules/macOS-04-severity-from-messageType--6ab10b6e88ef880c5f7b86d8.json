@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-21T10:48:14.735Z",
+  "description": "macOS 04: severity from messageType",
+  "errors": null,
+  "id": "6ab10b6e88ef880c5f7b86d8",
+  "modified_at": "2026-09-21T10:48:14.735Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "rule \"macOS 04: severity from messageType\"\nwhen\n  has_field(\"macos_messageType\")\nthen\n  set_field(\"macos_level\", to_string($message.macos_messageType));\nend",
+  "title": "macOS 04: severity from messageType"
+}

@@ -1,0 +1,149 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6aacc0a1d112c61eee0fb7ee",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-09-18T04:40:01.919Z",
+  "description": "",
+  "favorite": false,
+  "id": "6aacc114d112c61eee0fb7f2",
+  "last_updated_at": "2026-09-18T04:41:56.835Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6aacc0ecd112c61eee0fb7f1",
+  "state": {
+    "60e2a05f-16f8-4304-9be2-21c7a6e1651b": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "64dd9d1b-3ef5-4eef-b9c5-8b1a12f6fa6d": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        },
+        "9346903d-8931-4f9c-b479-43cfa60b4074": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "64dd9d1b-3ef5-4eef-b9c5-8b1a12f6fa6d": "All Messages",
+          "9346903d-8931-4f9c-b479-43cfa60b4074": "Message Count"
+        }
+      },
+      "widget_mapping": {
+        "64dd9d1b-3ef5-4eef-b9c5-8b1a12f6fa6d": [
+          "00318f26-6894-416d-9067-6b9ab1320bcf"
+        ],
+        "9346903d-8931-4f9c-b479-43cfa60b4074": [
+          "a243d628-dad2-4d37-8145-f433167c83e5"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "SystemHostname",
+              "source"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "64dd9d1b-3ef5-4eef-b9c5-8b1a12f6fa6d",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "9346903d-8931-4f9c-b479-43cfa60b4074",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "BiZone base",
+  "type": "SEARCH"
+}

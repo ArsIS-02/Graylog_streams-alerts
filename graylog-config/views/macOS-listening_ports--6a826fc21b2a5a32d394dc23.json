@@ -1,0 +1,152 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6a826f861b2a5a32d394dc21",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-07-08T18:23:25.998Z",
+  "description": "",
+  "favorite": false,
+  "id": "6a826fc21b2a5a32d394dc23",
+  "last_updated_at": "2026-08-17T02:19:48.162Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6a826f941b2a5a32d394dc22",
+  "state": {
+    "891dda9e-3691-4de5-9fc7-3c1c402e7324": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "df20b947-a4f8-4c17-8f60-9264cddda82a": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        },
+        "e4ec2d9f-5a6a-4561-a56d-dfc26530916a": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "df20b947-a4f8-4c17-8f60-9264cddda82a": "Message Count",
+          "e4ec2d9f-5a6a-4561-a56d-dfc26530916a": "All Messages"
+        }
+      },
+      "widget_mapping": {
+        "df20b947-a4f8-4c17-8f60-9264cddda82a": [
+          "e5131f52-baff-48ff-bcf7-10ae1ebcf23a"
+        ],
+        "e4ec2d9f-5a6a-4561-a56d-dfc26530916a": [
+          "9b2256fa-bc4c-4df0-b5e4-f206c11ca9ac"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "df20b947-a4f8-4c17-8f60-9264cddda82a",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "calendarTime",
+              "source",
+              "log_file_path",
+              "columns_port"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e4ec2d9f-5a6a-4561-a56d-dfc26530916a",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "macOS listening_ports",
+  "type": "SEARCH"
+}

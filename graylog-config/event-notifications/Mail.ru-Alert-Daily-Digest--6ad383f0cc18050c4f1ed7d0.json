@@ -1,0 +1,39 @@
+{
+  "config": {
+    "bcc_emails": [],
+    "bcc_emails_lut_key": null,
+    "bcc_emails_lut_name": null,
+    "bcc_users": [],
+    "body_template": "Ежедневная сводка\n\n${event_definition_title}\nХост: ${event.fields.host}\nОкно: ${event.timerange_start} — ${event.timerange_end}\n\n${event_definition_description}\n\nhttps://redos-server.monitoring.test/graylog/alerts/${event.id}/replay-search\n📖 Разбор в HomeWiki: https://homewiki.apps.monitoring.test/rules/${event_definition_id}",
+    "cc_emails": [],
+    "cc_emails_lut_key": null,
+    "cc_emails_lut_name": null,
+    "cc_users": [],
+    "email_recipients": [
+      "arsentyev_is@mail.ru"
+    ],
+    "html_body_template": "<div style=\"font-family:Arial,Helvetica,sans-serif;background:#1e1e2e;color:#cdd6f4;max-width:760px;border-radius:8px;overflow:hidden;\"><div style=\"background:#89b4fa;color:#11111b;padding:10px 20px;font-weight:bold;font-size:13px;letter-spacing:1px;\">📊 DAILY DIGEST · GRAYLOG</div><div style=\"padding:20px;border-left:5px solid #89b4fa;\"><h2 style=\"margin:0 0 6px;color:#cdd6f4;font-size:20px;\">${event_definition_title}</h2><p style=\"margin:0 0 16px;color:#a6adc8;font-size:14px;line-height:1.4;\">${event_definition_description}</p><table cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:14px;width:100%;\"><tr><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#a6adc8;width:170px;\">🖥️ Хост</td><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#f9e2af;font-weight:bold;font-size:17px;\">${event.fields.host}</td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#a6adc8;\">🕒 Окно (24ч)</td><td style=\"padding:6px 10px;border-bottom:1px solid #313244;\">${event.timerange_start} — ${event.timerange_end}</td></tr></table><p style=\"margin-top:22px;line-height:2.8;\"><span style=\"display:inline-block;margin:0 10px 10px 0;\"><a href=\"https://redos-server.monitoring.test/graylog/alerts/${event.id}/replay-search\" style=\"background:#89b4fa;color:#11111b;padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:14px;display:inline-block;\">Открыть в Graylog</a></span>\n<span style=\"display:inline-block;margin:0 10px 10px 0;\"><a href=\"https://homewiki.apps.monitoring.test/rules/${event_definition_id}\" style=\"background:#a6e3a1;color:#11111b;padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:14px;display:inline-block;\">📖 Разбор в HomeWiki</a></span></p><hr style=\"border:0;border-top:1px solid #45475a;margin:20px 0 10px;\"><p style=\"color:#6c7086;font-size:11px;margin:0;\">Graylog · daily digest · event id ${event.id}</p></div></div>",
+    "include_event_procedure": false,
+    "lookup_bcc_emails": false,
+    "lookup_cc_emails": false,
+    "lookup_recipient_emails": false,
+    "lookup_reply_to_email": false,
+    "lookup_sender_email": false,
+    "recipients_lut_key": null,
+    "recipients_lut_name": null,
+    "reply_to": "",
+    "reply_to_lut_key": null,
+    "reply_to_lut_name": null,
+    "sender": "Graylog_Server<arsentyev_is@mail.ru>",
+    "sender_lut_key": null,
+    "sender_lut_name": null,
+    "single_email": false,
+    "subject": "📊 [DAILY] ${event_definition_title} — ${event.fields.host}",
+    "time_zone": "Asia/Yekaterinburg",
+    "type": "email-notification-v1",
+    "user_recipients": []
+  },
+  "description": "Ежедневная сводка (одно письмо в сутки)",
+  "id": "6ad383f0cc18050c4f1ed7d0",
+  "title": "Mail.ru Alert Daily Digest"
+}

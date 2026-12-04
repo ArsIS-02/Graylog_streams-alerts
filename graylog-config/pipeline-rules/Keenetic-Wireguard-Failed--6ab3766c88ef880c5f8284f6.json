@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-23T06:49:16.267Z",
+  "description": "Parse Wireguard failed handshakes; добавляет kn_wg_failed=1 для корреляции восстановления",
+  "errors": null,
+  "id": "6ab3766c88ef880c5f8284f6",
+  "modified_at": "2026-11-28T19:34:40.504Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"Keenetic: Wireguard Failed\"\nwhen\n  contains(to_string($message.message), \"did not complete\")\nthen\n  let m = grok(pattern: \"handshake for peer %{QS:kn_peer_id} \\\\(%{INT}\\\\) \\\\(%{IP:kn_src_ip}:%{INT:kn_src_port}\\\\) did not complete\", value: to_string($message.message), only_named_captures: true);\n  set_field(\"kn_event_type\", \"Wireguard_Failed\");\n  set_field(\"kn_src_ip\", m[\"kn_src_ip\"]);\n  set_field(\"kn_src_port\", m[\"kn_src_port\"]);\n  set_field(\"kn_peer_id\", m[\"kn_peer_id\"]);\n  set_field(\"kn_wg_failed\", 1);\nend",
+  "title": "Keenetic: Wireguard Failed"
+}

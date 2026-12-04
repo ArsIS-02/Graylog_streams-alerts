@@ -1,0 +1,155 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "la_event:finding AND la_severity:(critical OR high)",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aefecd3bb96dbe508883d4b"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "LogAtlas разобрал архив журналов хоста, и сработало правило критичной или высокой важности (встроенное или импортированное правило Sigma). Хост — la_host, правило — la_rule_title, когда это было в журналах — la_first и la_last. Сообщение отправлено из LogAtlas кнопкой, поэтому его время — момент отправки.",
+  "field_spec": {
+    "case": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.la_case}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "count": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.la_count}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "first": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.la_first}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.la_host}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "last": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.la_last}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.la_mitre}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "rule": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": true,
+          "template": "${source.la_rule_title}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6aefed27bb96dbe508883f32",
+  "key_spec": [
+    "host",
+    "rule"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6aefecd4bb96dbe508883d5e",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "logatlas",
+    "high"
+  ],
+  "title": "LOGATLAS - Находка высокой важности в разборе журналов",
+  "updated_at": "2026-11-11T13:28:15.335Z"
+}

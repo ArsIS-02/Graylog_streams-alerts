@@ -1,0 +1,20 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T10:32:55.310Z",
+  "description": "Помечает доверенные хосты (Lookup Table homelab-trusted-hosts). Проверка.",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6ae5c3d7bb96dbe508780aa1",
+  "modified_at": "2026-10-31T10:35:15.693Z",
+  "source": "pipeline \"homelab: trusted hosts\"\nstage 2 match pass\n  rule \"homelab: пометить доверенные хосты\"\nend",
+  "stages": [
+    {
+      "match": "PASS",
+      "rules": [
+        "homelab: пометить доверенные хосты"
+      ],
+      "stage": 2
+    }
+  ],
+  "title": "homelab: trusted hosts"
+}

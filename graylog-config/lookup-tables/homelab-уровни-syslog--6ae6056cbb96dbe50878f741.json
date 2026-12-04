@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6ae6056cbb96dbe50878f73b",
+  "content_pack": null,
+  "data_adapter_id": "6ae6056cbb96dbe50878f73e",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "level 0–7 → emergency … debug",
+  "id": "6ae6056cbb96dbe50878f741",
+  "name": "homelab-syslog-severity",
+  "title": "homelab: уровни syslog"
+}

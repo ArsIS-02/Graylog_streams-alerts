@@ -1,0 +1,32 @@
+{
+  "can_be_default": false,
+  "creation_date": "2026-10-22T06:29:03.28Z",
+  "data_tiering": null,
+  "default": false,
+  "description": "Index set for collector system log messages",
+  "field_restrictions": null,
+  "field_type_profile": null,
+  "field_type_refresh_interval": 5000,
+  "id": "6ad9ad2f5167fee9b397d024",
+  "index_analyzer": "standard",
+  "index_optimization_disabled": false,
+  "index_optimization_max_num_segments": 1,
+  "index_prefix": "gl-collector-system-logs",
+  "index_template_type": "collector_logs",
+  "replicas": 0,
+  "retention_strategy": {
+    "max_number_of_indices": 20,
+    "type": "org.graylog2.indexer.retention.strategies.DeletionRetentionStrategyConfig"
+  },
+  "retention_strategy_class": "org.graylog2.indexer.retention.strategies.DeletionRetentionStrategy",
+  "rotation_strategy": {
+    "index_lifetime_max": "P21D",
+    "index_lifetime_min": "P14D",
+    "type": "org.graylog2.indexer.rotation.strategies.TimeBasedSizeOptimizingStrategyConfig"
+  },
+  "rotation_strategy_class": "org.graylog2.indexer.rotation.strategies.TimeBasedSizeOptimizingStrategy",
+  "shards": 1,
+  "title": "Collector System Logs",
+  "use_legacy_rotation": true,
+  "writable": true
+}

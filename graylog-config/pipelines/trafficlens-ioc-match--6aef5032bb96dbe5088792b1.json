@@ -1,0 +1,22 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-07T16:22:10.133Z",
+  "description": "Сверка адресов из логов с базой IOC TrafficLens (lookup table trafficlens-iocs), глава 20",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6aef5032bb96dbe5088792b1",
+  "modified_at": "2026-11-07T16:22:10.133Z",
+  "source": "pipeline \"trafficlens: ioc match\"\nstage 1 match either\nrule \"trafficlens: ioc keenetic ban IP\"\nrule \"trafficlens: ioc linux login src_ip\"\nrule \"trafficlens: ioc windows src IP\"\nend",
+  "stages": [
+    {
+      "match": "EITHER",
+      "rules": [
+        "trafficlens: ioc keenetic ban IP",
+        "trafficlens: ioc linux login src_ip",
+        "trafficlens: ioc windows src IP"
+      ],
+      "stage": 1
+    }
+  ],
+  "title": "trafficlens: ioc match"
+}

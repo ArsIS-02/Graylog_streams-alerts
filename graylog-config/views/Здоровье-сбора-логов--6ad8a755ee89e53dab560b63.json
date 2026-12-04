@@ -1,0 +1,426 @@
+{
+  "created_at": "2026-10-21T11:51:49.108Z",
+  "description": "",
+  "favorite": false,
+  "id": "6ad8a755ee89e53dab560b63",
+  "last_updated_at": "2026-10-21T11:51:49.108Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad8a754ee89e53dab560b5e",
+  "state": {
+    "ccfcb383-b246-449a-8630-0f5765e10d82": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "20f69f7b-e1c8-4e1c-855d-115c443d3c4e": {
+          "col": 1,
+          "height": 8,
+          "row": 16,
+          "width": 12
+        },
+        "289ed796-22ca-49c6-8d8f-deeedb920e82": {
+          "col": 1,
+          "height": 6,
+          "row": 10,
+          "width": 6
+        },
+        "5fca34dc-2cd4-43a6-8c29-39f16d4be7a3": {
+          "col": 1,
+          "height": 3,
+          "row": 1,
+          "width": 6
+        },
+        "95d8663e-c4f7-429a-85c5-f6eaec486d73": {
+          "col": 1,
+          "height": 6,
+          "row": 24,
+          "width": 12
+        },
+        "a4663f29-ea5a-43bf-853b-36e7a5972021": {
+          "col": 7,
+          "height": 3,
+          "row": 1,
+          "width": 6
+        },
+        "e521dd60-7a9b-40b5-8223-3a0cab42fd27": {
+          "col": 1,
+          "height": 6,
+          "row": 4,
+          "width": 12
+        },
+        "f2d32a57-accb-4a8a-8e73-e25aabebb954": {
+          "col": 7,
+          "height": 6,
+          "row": 10,
+          "width": 6
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "20f69f7b-e1c8-4e1c-855d-115c443d3c4e": "Последнее сообщение по источникам (самые «тихие» сверху)",
+          "289ed796-22ca-49c6-8d8f-deeedb920e82": "Объём по потокам",
+          "5fca34dc-2cd4-43a6-8c29-39f16d4be7a3": "Сообщений за 24 ч",
+          "95d8663e-c4f7-429a-85c5-f6eaec486d73": "Справочник",
+          "a4663f29-ea5a-43bf-853b-36e7a5972021": "Источников (хостов)",
+          "e521dd60-7a9b-40b5-8223-3a0cab42fd27": "Объём по входам во времени",
+          "f2d32a57-accb-4a8a-8e73-e25aabebb954": "Доли входов"
+        }
+      },
+      "widget_mapping": {
+        "20f69f7b-e1c8-4e1c-855d-115c443d3c4e": [
+          "97c41ec9-75e2-4825-8364-dfe7a5f6a24a"
+        ],
+        "289ed796-22ca-49c6-8d8f-deeedb920e82": [
+          "aa8f795c-1c8e-4510-8f72-8900837fef59"
+        ],
+        "5fca34dc-2cd4-43a6-8c29-39f16d4be7a3": [
+          "75b83787-4744-4a7c-8ba6-25fce7c865c2"
+        ],
+        "a4663f29-ea5a-43bf-853b-36e7a5972021": [
+          "d26f8a3c-5ddc-4aeb-82c7-f146eea8873a"
+        ],
+        "e521dd60-7a9b-40b5-8223-3a0cab42fd27": [
+          "0ba62a8f-0fa5-44e2-8ad9-85ba3d6b244f"
+        ],
+        "f2d32a57-accb-4a8a-8e73-e25aabebb954": [
+          "3fd8d31f-c62f-4e8a-8aca-3997e7a0b308"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 8,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "gl2_source_input"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "f2d32a57-accb-4a8a-8e73-e25aabebb954",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "card(source)"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "a4663f29-ea5a-43bf-853b-36e7a5972021",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "5fca34dc-2cd4-43a6-8c29-39f16d4be7a3",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 40,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 40,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "source"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "latest(timestamp)"
+              },
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Ascending",
+                "field": "latest(timestamp)",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "table",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "20f69f7b-e1c8-4e1c-855d-115c443d3c4e",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 8,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "gl2_source_input"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e521dd60-7a9b-40b5-8223-3a0cab42fd27",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "289ed796-22ca-49c6-8d8f-deeedb920e82",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "text": "**Справочник: входы и потоки**\n\n- вход `2882bf` … MacOS Beats\n- вход `5b20b1` … BiZone macOS\n- вход `fdb8f8` … Syslog UDP\n- вход `fdb8ef` … Beats Input\n- вход `fdb8e5` … GELF UDP\n- вход `1f2e27` … Podman Logs\n- поток `2559a4` … RedOS auditd Logs\n- поток `fde88f` … Syslog Logs\n- поток `fdd94e` … MacOS Logs\n- поток `1a556b` … BiZone_macOS\n- поток `fde575` … WindowsLogs\n- поток `885bca` … FreeIPA Logs\n- поток `1fa113` … Containers"
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "95d8663e-c4f7-429a-85c5-f6eaec486d73",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "summary": "Доходят ли логи: объём по входам и потокам, последнее сообщение от каждого источника",
+  "title": "🩺 Здоровье сбора логов",
+  "type": "DASHBOARD"
+}

@@ -1,0 +1,424 @@
+{
+  "created_at": "2026-11-29T18:42:16.450Z",
+  "description": "Процессы внутри контейнеров по логам stdout/stderr",
+  "favorite": false,
+  "id": "6ad46b62cc18050c4f229c49",
+  "last_updated_at": "2026-11-29T18:42:16.489Z",
+  "owner": null,
+  "properties": [],
+  "requires": {},
+  "search_id": "6b0c7208c70871deee45ff69",
+  "state": {
+    "22667446-c2b1-4ef0-b672-d3fe5c65e28d": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {
+        "55555555-0000-4000-8000-000000000001": {
+          "col": 1,
+          "height": 4,
+          "row": 1,
+          "width": 6
+        },
+        "55555555-0000-4000-8000-000000000002": {
+          "col": 7,
+          "height": 4,
+          "row": 1,
+          "width": 6
+        },
+        "55555555-0000-4000-8000-000000000003": {
+          "col": 1,
+          "height": 4,
+          "row": 5,
+          "width": 6
+        },
+        "55555555-0000-4000-8000-000000000004": {
+          "col": 7,
+          "height": 4,
+          "row": 5,
+          "width": 6
+        },
+        "55555555-0000-4000-8000-000000000005": {
+          "col": 1,
+          "height": 4,
+          "row": 9,
+          "width": 6
+        },
+        "55555555-0000-4000-8000-000000000006": {
+          "col": 7,
+          "height": 4,
+          "row": 9,
+          "width": 6
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "55555555-0000-4000-8000-000000000001": "MariaDB: готовность к подключению",
+          "55555555-0000-4000-8000-000000000002": "MariaDB: остановки",
+          "55555555-0000-4000-8000-000000000003": "MongoDB: компоненты логов",
+          "55555555-0000-4000-8000-000000000004": "MongoDB: подключения без авторизации по времени",
+          "55555555-0000-4000-8000-000000000005": "Loki и Promtail: ошибки и предупреждения по компонентам",
+          "55555555-0000-4000-8000-000000000006": "Observium: активность по времени"
+        }
+      },
+      "widget_mapping": {
+        "55555555-0000-4000-8000-000000000001": [
+          "66666666-0000-4000-8000-000000000001"
+        ],
+        "55555555-0000-4000-8000-000000000002": [
+          "66666666-0000-4000-8000-000000000002"
+        ],
+        "55555555-0000-4000-8000-000000000003": [
+          "66666666-0000-4000-8000-000000000003"
+        ],
+        "55555555-0000-4000-8000-000000000004": [
+          "66666666-0000-4000-8000-000000000004"
+        ],
+        "55555555-0000-4000-8000-000000000005": [
+          "66666666-0000-4000-8000-000000000005"
+        ],
+        "55555555-0000-4000-8000-000000000006": [
+          "66666666-0000-4000-8000-000000000006"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "55555555-0000-4000-8000-000000000002",
+          "query": {
+            "query_string": "container_name:observiumdb AND message:\"Normal shutdown\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "55555555-0000-4000-8000-000000000006",
+          "query": {
+            "query_string": "container_name:observiumapp",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "log_c"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "55555555-0000-4000-8000-000000000003",
+          "query": {
+            "query_string": "container_name:komodo_mongo_1",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "55555555-0000-4000-8000-000000000001",
+          "query": {
+            "query_string": "container_name:observiumdb AND message:\"ready for connections\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "area",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "interpolation": "linear"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "55555555-0000-4000-8000-000000000004",
+          "query": {
+            "query_string": "container_name:komodo_mongo_1 AND log_msg:\"Connection not authenticating\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "logcaller"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "55555555-0000-4000-8000-000000000005",
+          "query": {
+            "query_string": "container_name:(loki OR promtail) AND loglevel:(error OR warn OR fatal)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "Жизненный цикл MariaDB, компоненты MongoDB и Loki, попытки без авторизации, активность Observium",
+  "title": "⚙️ Контейнеры: процессы",
+  "type": "DASHBOARD"
+}

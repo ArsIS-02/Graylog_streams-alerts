@@ -1,0 +1,19 @@
+{
+  "_scope": "DEFAULT",
+  "config": {
+    "expire_after_access": 600,
+    "expire_after_access_unit": "SECONDS",
+    "expire_after_write": 0,
+    "expire_after_write_unit": null,
+    "ignore_null": null,
+    "max_size": 10000,
+    "ttl_empty": null,
+    "ttl_empty_unit": null,
+    "type": "guava_cache"
+  },
+  "content_pack": null,
+  "description": "Кэш таблицы trafficlens-iocs",
+  "id": "6aef4d8bbb96dbe5088788b6",
+  "name": "trafficlens-iocs-cache",
+  "title": "TrafficLens: база IOC (кэш)"
+}

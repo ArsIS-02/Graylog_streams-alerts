@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6aef4d8bbb96dbe5088788b6",
+  "content_pack": null,
+  "data_adapter_id": "6aef4d8bbb96dbe5088788bc",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "Адрес или домен из базы IOC TrafficLens → описание индикатора",
+  "id": "6aef4d8bbb96dbe5088788c1",
+  "name": "trafficlens-iocs",
+  "title": "TrafficLens: база IOC"
+}

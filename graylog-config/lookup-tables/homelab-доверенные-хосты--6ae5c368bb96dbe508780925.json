@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6ae5c368bb96dbe50878091f",
+  "content_pack": null,
+  "data_adapter_id": "6ae5c368bb96dbe508780922",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "Хосты, для которых алерты можно подавлять (проверка)",
+  "id": "6ae5c368bb96dbe508780925",
+  "name": "homelab-trusted-hosts",
+  "title": "homelab: доверенные хосты"
+}

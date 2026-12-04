@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-10-18T06:40:24.456Z",
+  "description": "",
+  "favorite": false,
+  "id": "6ad469d8cc18050c4f227e95",
+  "last_updated_at": "2026-10-18T06:40:24.456Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad469d8cc18050c4f227e8d",
+  "state": {
+    "106a9dd1-7f54-49eb-a9a3-6a96514e49a5": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {},
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {}
+      },
+      "widget_mapping": {},
+      "widgets": []
+    }
+  },
+  "summary": "",
+  "title": "Контейнеры: MongoDB",
+  "type": "SEARCH"
+}

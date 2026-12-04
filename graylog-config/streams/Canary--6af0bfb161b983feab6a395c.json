@@ -1,0 +1,28 @@
+{
+  "categories": [],
+  "content_pack": null,
+  "created_at": "2026-11-08T18:30:09.217Z",
+  "creator_user_id": "admin",
+  "description": "Сетевые ловушки canary (вход Homelab tools, GELF UDP 12206): касания портов-ловушек и попытки логина",
+  "disabled": false,
+  "favorite_fields": null,
+  "id": "6af0bfb161b983feab6a395c",
+  "index_set_id": "6a36294c88b8df857cfdb619",
+  "is_default": false,
+  "is_editable": true,
+  "matching_type": "AND",
+  "outputs": [],
+  "remove_matches_from_default_stream": true,
+  "rules": [
+    {
+      "description": "homelab_app = canary",
+      "field": "homelab_app",
+      "id": "6af0bfb161b983feab6a395f",
+      "inverted": false,
+      "stream_id": "6af0bfb161b983feab6a395c",
+      "type": 1,
+      "value": "canary"
+    }
+  ],
+  "title": "Canary"
+}

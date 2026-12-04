@@ -1,0 +1,428 @@
+{
+  "created_at": "2026-09-22T19:07:43.489Z",
+  "description": "Подробные журналы Keenetic (поток Syslog Logs). Сводные цифры — на дашборде «Сеть глазами Keenetic».",
+  "favorite": false,
+  "id": "6ab2d7a2a7df6a0301275234",
+  "last_updated_at": "2026-10-21T12:01:35.363Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad8a99fee89e53dab56216c",
+  "state": {
+    "baddb5ed-1ad0-409e-8efe-fa3d15663ae3": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "0a79c148-8379-46f9-bd9b-582db4cddfd8": {
+          "col": 3,
+          "height": 2,
+          "row": 1,
+          "width": 10
+        },
+        "329a6508-ce00-4818-a203-46a4229618e1": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": 2
+        },
+        "4c135e0e-98c8-4175-9daa-24d243dfc59d": {
+          "col": 1,
+          "height": 5,
+          "row": 18,
+          "width": "Infinity"
+        },
+        "60d15e11-5673-40b9-b1d3-4e822c1f86a4": {
+          "col": 1,
+          "height": 5,
+          "row": 3,
+          "width": "Infinity"
+        },
+        "66f8a58d-b8a0-4640-a539-86087c44714d": {
+          "col": 1,
+          "height": 4,
+          "row": 8,
+          "width": "Infinity"
+        },
+        "ac9670cc-1abf-47b1-ac10-8dbc0c990382": {
+          "col": 1,
+          "height": 6,
+          "row": 12,
+          "width": "Infinity"
+        },
+        "db830b59-781a-4649-ba03-157e96003272": {
+          "col": 1,
+          "height": 5,
+          "row": 23,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "0a79c148-8379-46f9-bd9b-582db4cddfd8": "📈 Keenetic Activity Timeline (Line Chart) Router Activity Over Time",
+          "329a6508-ce00-4818-a203-46a4229618e1": "🚨 Total ARP Conflicts (KPI)",
+          "4c135e0e-98c8-4175-9daa-24d243dfc59d": "WireGuard: отказы и успешные входы",
+          "60d15e11-5673-40b9-b1d3-4e822c1f86a4": "📋 Detailed Conflict Log (Message Table)",
+          "66f8a58d-b8a0-4640-a539-86087c44714d": "Конфликты ARP по IP",
+          "832d4598-2c8e-42e4-9faf-0526c0a43890": "ARP Conflicts Over Time",
+          "ac9670cc-1abf-47b1-ac10-8dbc0c990382": "SSH Connections",
+          "db830b59-781a-4649-ba03-157e96003272": "WiFi Events (отключение/подключение клиентов)"
+        }
+      },
+      "widget_mapping": {
+        "0a79c148-8379-46f9-bd9b-582db4cddfd8": [
+          "89aab53d-9937-4aaf-9ef9-a2d951d5c048"
+        ],
+        "329a6508-ce00-4818-a203-46a4229618e1": [
+          "3c6ca44e-c62a-465c-b263-22614e985e89"
+        ],
+        "4c135e0e-98c8-4175-9daa-24d243dfc59d": [
+          "6956f05d-6e69-42ec-a2f5-565f7bc8f3c7"
+        ],
+        "60d15e11-5673-40b9-b1d3-4e822c1f86a4": [
+          "aed60ac5-e59b-4f22-8347-b6ca9dfb80b1"
+        ],
+        "66f8a58d-b8a0-4640-a539-86087c44714d": [
+          "ac063388-fc4f-4db6-91b4-f773404cbb45"
+        ],
+        "ac9670cc-1abf-47b1-ac10-8dbc0c990382": [
+          "e7e9e527-c45a-43bf-8a65-2eceaa420af3"
+        ],
+        "db830b59-781a-4649-ba03-157e96003272": [
+          "e5bd984c-0259-4376-b228-dfaec2168ddf"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "facility",
+              "level",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
+          "query": {
+            "query_string": "message:\"dropbear\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "range": 0,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "level",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "db830b59-781a-4649-ba03-157e96003272",
+          "query": {
+            "query_string": "message:\"WifiMonitor\" AND message:(\"deauthenticated\" OR \"authenticated\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "range": 0,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "kn_conflict_ip"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count(source)"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "66f8a58d-b8a0-4640-a539-86087c44714d",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 3600,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "type": "timeunit",
+                    "unit": "hours",
+                    "value": 1
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "line",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "linear",
+              "interpolation": "linear"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "0a79c148-8379-46f9-bd9b-582db4cddfd8",
+          "query": {
+            "query_string": "source:Keenetic\\-7625",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "level",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "4c135e0e-98c8-4175-9daa-24d243dfc59d",
+          "query": {
+            "query_string": "kn_event_type:(Wireguard_Failed OR Wireguard_Success)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "arp_ip",
+              "arp_mac1",
+              "arp_mac2"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "60d15e11-5673-40b9-b1d3-4e822c1f86a4",
+          "query": {
+            "query_string": "message:\"network conflict\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "329a6508-ce00-4818-a203-46a4229618e1",
+          "query": {
+            "query_string": "message:\"network conflict\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "Активность роутера, ARP-конфликты, SSH, Wi-Fi и WireGuard: детальные журналы",
+  "title": "📡 Keenetic: журналы роутера",
+  "type": "DASHBOARD"
+}

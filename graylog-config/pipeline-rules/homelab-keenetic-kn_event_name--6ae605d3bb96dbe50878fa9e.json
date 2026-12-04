@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T15:14:27.461Z",
+  "description": "Добавляет kn_event_name (русское название события Keenetic) по kn_event_type из Lookup Table homelab-keenetic-events.",
+  "errors": null,
+  "id": "6ae605d3bb96dbe50878fa9e",
+  "modified_at": "2026-10-31T15:14:27.461Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"homelab: keenetic kn_event_name\"\nwhen\n  has_field(\"kn_event_type\")\n  AND lookup_has_value(\"homelab-keenetic-events\", to_string($message.kn_event_type))\nthen\n  set_field(\"kn_event_name\", lookup_value(\"homelab-keenetic-events\", to_string($message.kn_event_type)));\nend",
+  "title": "homelab: keenetic kn_event_name"
+}

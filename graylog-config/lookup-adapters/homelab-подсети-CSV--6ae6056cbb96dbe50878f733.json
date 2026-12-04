@@ -1,0 +1,23 @@
+{
+  "_scope": "DEFAULT",
+  "config": {
+    "case_insensitive_lookup": true,
+    "check_interval": 60,
+    "cidr_lookup": true,
+    "key_column": "key",
+    "multi_value_lookup": false,
+    "path": "/etc/graylog/server/lookups/homelab-subnets.csv",
+    "quotechar": "\"",
+    "separator": ",",
+    "type": "csvfile",
+    "value_column": "value"
+  },
+  "content_pack": null,
+  "custom_error_ttl": null,
+  "custom_error_ttl_enabled": false,
+  "custom_error_ttl_unit": null,
+  "description": "Файл /etc/graylog/server/lookups/homelab-subnets.csv",
+  "id": "6ae6056cbb96dbe50878f733",
+  "name": "homelab-subnets-csv",
+  "title": "homelab: подсети (CSV)"
+}

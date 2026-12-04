@@ -1,0 +1,156 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6a3ff99a027bb5d3458ac9a2",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-06-27T16:26:02.777Z",
+  "description": "",
+  "favorite": false,
+  "id": "6a3ffc4e027bb5d3458ac9a5",
+  "last_updated_at": "2026-07-05T16:38:43.957Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6a4a88849b9377646339ab1b",
+  "state": {
+    "30898d97-c70f-4e96-a0ef-a4c7ef7c7219": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "36b7f8f2-68b5-4952-b80c-07ca236b1405": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        },
+        "9c0bd9f5-f8f3-4c16-95ed-b81093fb7788": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "36b7f8f2-68b5-4952-b80c-07ca236b1405": "All Messages",
+          "9c0bd9f5-f8f3-4c16-95ed-b81093fb7788": "Message Count"
+        }
+      },
+      "widget_mapping": {
+        "36b7f8f2-68b5-4952-b80c-07ca236b1405": [
+          "0fa9fada-334a-4546-ab9b-f11b9a8db4a0"
+        ],
+        "9c0bd9f5-f8f3-4c16-95ed-b81093fb7788": [
+          "38ec446d-0c99-49b7-a2e4-e1ac8c734102"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "9c0bd9f5-f8f3-4c16-95ed-b81093fb7788",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "category",
+              "eventMessage",
+              "eventType",
+              "log_file_path",
+              "processImagePath",
+              "senderImagePath"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "36b7f8f2-68b5-4952-b80c-07ca236b1405",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "MacOS JSON Extractor",
+  "type": "SEARCH"
+}

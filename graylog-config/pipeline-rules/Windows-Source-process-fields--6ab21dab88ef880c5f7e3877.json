@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-22T06:18:19.859Z",
+  "description": "Extract source process fields",
+  "errors": null,
+  "id": "6ab21dab88ef880c5f7e3877",
+  "modified_at": "2026-09-22T06:18:19.859Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"Windows: Source process fields\"\nwhen\n  has_field(\"winlogbeat_winlog_event_data_SourceImage\")\nthen\n  set_field(\"win_source_image\", to_string($message.winlogbeat_winlog_event_data_SourceImage));\nend",
+  "title": "Windows: Source process fields"
+}

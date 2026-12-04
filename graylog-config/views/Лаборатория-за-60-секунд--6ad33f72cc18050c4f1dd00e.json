@@ -1,0 +1,507 @@
+{
+  "created_at": "2026-10-17T09:27:14.879Z",
+  "description": "Масштаб домашней лаборатории мониторинга одним экраном.",
+  "favorite": false,
+  "id": "6ad33f72cc18050c4f1dd00e",
+  "last_updated_at": "2026-10-17T09:27:14.879Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad33f72cc18050c4f1dd006",
+  "state": {
+    "cd413c62-5a8e-44b2-bc88-c45a0da3c174": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "28419dfb-4769-41bd-b7e8-898192677556": {
+          "col": 10,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "8d27ae2d-6df1-4650-bb43-500e9eeb4e8d": {
+          "col": 4,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "badda9a3-75e5-49d0-b291-5dc9581b29fc": {
+          "col": 7,
+          "height": 5,
+          "row": 8,
+          "width": 6
+        },
+        "c0bf8a65-210c-4aad-bded-4b83af110f7d": {
+          "col": 1,
+          "height": 5,
+          "row": 8,
+          "width": 6
+        },
+        "ca9c0411-c32c-4d79-b736-82260f82569d": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        },
+        "cbbfe6ff-ce02-4667-ab7e-593cc164ea6d": {
+          "col": 1,
+          "height": 5,
+          "row": 3,
+          "width": 12
+        },
+        "d624932c-8806-40ac-8b5e-484f951ffba5": {
+          "col": 7,
+          "height": 2,
+          "row": 1,
+          "width": 3
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "28419dfb-4769-41bd-b7e8-898192677556": "🔴 HIGH за 24 ч",
+          "8d27ae2d-6df1-4650-bb43-500e9eeb4e8d": "🖥️ Уникальных хостов",
+          "badda9a3-75e5-49d0-b291-5dc9581b29fc": "🔊 Самые «болтливые» хосты",
+          "c0bf8a65-210c-4aad-bded-4b83af110f7d": "🥧 Доли источников",
+          "ca9c0411-c32c-4d79-b736-82260f82569d": "📨 Сообщений за 24 ч",
+          "cbbfe6ff-ce02-4667-ab7e-593cc164ea6d": "📈 Поток сообщений по источникам",
+          "d624932c-8806-40ac-8b5e-484f951ffba5": "🛡️ Событий ИБ за 24 ч"
+        }
+      },
+      "widget_mapping": {
+        "28419dfb-4769-41bd-b7e8-898192677556": [
+          "c38a98bb-0af0-4700-9aab-2030b81b7016"
+        ],
+        "8d27ae2d-6df1-4650-bb43-500e9eeb4e8d": [
+          "57ddaf90-9d5c-438f-ae0e-900300cc78ef"
+        ],
+        "badda9a3-75e5-49d0-b291-5dc9581b29fc": [
+          "1fd54b30-57f2-4b23-b31c-aae5d2b5f788"
+        ],
+        "c0bf8a65-210c-4aad-bded-4b83af110f7d": [
+          "cf602441-855f-4946-859e-ee34deb5c43f"
+        ],
+        "ca9c0411-c32c-4d79-b736-82260f82569d": [
+          "caa2922c-5fb1-447d-8894-cf55c395a1f5"
+        ],
+        "cbbfe6ff-ce02-4667-ab7e-593cc164ea6d": [
+          "f0593379-2fd6-4e7a-97e6-aabf2db4b666"
+        ],
+        "d624932c-8806-40ac-8b5e-484f951ffba5": [
+          "192e96dc-08fd-4e48-92d8-674e6c71ead7"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 12,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 12,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "source"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "badda9a3-75e5-49d0-b291-5dc9581b29fc",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f",
+            "6a37eff6e24d85dd10885bca",
+            "6a3630b288b8df857cfde575",
+            "6ace5fc8f4876d4ecb1a556b",
+            "6a362fa188b8df857cfdd94e",
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d624932c-8806-40ac-8b5e-484f951ffba5",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "card(source)"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "8d27ae2d-6df1-4650-bb43-500e9eeb4e8d",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f",
+            "6a37eff6e24d85dd10885bca",
+            "6a3630b288b8df857cfde575",
+            "6ace5fc8f4876d4ecb1a556b",
+            "6a362fa188b8df857cfdd94e",
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ca9c0411-c32c-4d79-b736-82260f82569d",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f",
+            "6a37eff6e24d85dd10885bca",
+            "6a3630b288b8df857cfde575",
+            "6ace5fc8f4876d4ecb1a556b",
+            "6a362fa188b8df857cfdd94e",
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 8,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "cbbfe6ff-ce02-4667-ab7e-593cc164ea6d",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f",
+            "6a37eff6e24d85dd10885bca",
+            "6a3630b288b8df857cfde575",
+            "6ace5fc8f4876d4ecb1a556b",
+            "6a362fa188b8df857cfdd94e",
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "28419dfb-4769-41bd-b7e8-898192677556",
+          "query": {
+            "query_string": "priority:3",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 8,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "c0bf8a65-210c-4aad-bded-4b83af110f7d",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f",
+            "6a37eff6e24d85dd10885bca",
+            "6a3630b288b8df857cfde575",
+            "6ace5fc8f4876d4ecb1a556b",
+            "6a362fa188b8df857cfdd94e",
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        }
+      ]
+    }
+  },
+  "summary": "Обзор всей лаборатории: объём, хосты, источники",
+  "title": "🏠 Лаборатория за 60 секунд",
+  "type": "DASHBOARD"
+}

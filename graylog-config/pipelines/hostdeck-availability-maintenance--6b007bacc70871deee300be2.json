@@ -1,0 +1,20 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-20T16:56:12.647Z",
+  "description": "Maintenance-контекст только для явно обозначенных availability-сообщений",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6b007bacc70871deee300be2",
+  "modified_at": "2026-11-20T16:56:12.647Z",
+  "source": "pipeline \"hostdeck: availability maintenance\"\nstage 5 match either\nrule \"availability: HostDeck maintenance\"\nend",
+  "stages": [
+    {
+      "match": "EITHER",
+      "rules": [
+        "availability: HostDeck maintenance"
+      ],
+      "stage": 5
+    }
+  ],
+  "title": "hostdeck: availability maintenance"
+}

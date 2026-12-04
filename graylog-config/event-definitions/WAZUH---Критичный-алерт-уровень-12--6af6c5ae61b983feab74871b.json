@@ -1,0 +1,169 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">=",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-"
+        },
+        "right": {
+          "expr": "number",
+          "value": 1.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [
+      "wazuh_agent",
+      "rule_id",
+      "rule_level",
+      "wazuh_rule_desc",
+      "source"
+    ],
+    "query": "tool:wazuh AND rule_level:[12 TO 15] AND NOT rule_id:40101",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6af6b43661b983feab741352"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Алерт Wazuh с уровнем 12-15. Правило 40101 (логон системной учётки) исключено как шумное. В IRIS передаётся через TicketBridge с приоритетом High.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.wazuh_rule_desc}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "rule_id": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.rule_id}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "rule_level": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.rule_level}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "wazuh_agent": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.wazuh_agent}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "wazuh_rule_desc": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.wazuh_rule_desc}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "wazuh_rule_id": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.rule_id}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "wazuh_rule_level": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.rule_level}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af6c5ae61b983feab74871b",
+  "key_spec": [
+    "host",
+    "wazuh_rule_id"
+  ],
+  "matched_at": "2026-11-28T00:00:18.962Z",
+  "notification_settings": {
+    "backlog_size": 1,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "WAZUH - Критичный алерт (уровень 12+)",
+  "updated_at": "2026-11-13T11:20:41.342Z"
+}

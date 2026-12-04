@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-22T06:31:58.566Z",
+  "description": "Removes verbose winlogbeat fields to save space and clean UI",
+  "errors": null,
+  "id": "6ab220de88ef880c5f7e4da7",
+  "modified_at": "2026-09-22T06:31:58.566Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"Windows: Cleanup old fields\"\nwhen\n  has_field(\"win_event_id\")\nthen\n  remove_field(\"winlogbeat_winlog_event_id\");\n  remove_field(\"winlogbeat_host_name\");\n  remove_field(\"winlogbeat_winlog_channel\");\n  remove_field(\"winlogbeat_event_action\");\n  remove_field(\"winlogbeat_winlog_event_data_Image\");\n  remove_field(\"winlogbeat_winlog_event_data_TargetImage\");\n  remove_field(\"winlogbeat_winlog_event_data_SourceImage\");\n  remove_field(\"winlogbeat_winlog_event_data_CommandLine\");\n  remove_field(\"winlogbeat_winlog_event_data_TargetUserName\");\n  remove_field(\"winlogbeat_winlog_event_data_IpAddress\");\n  remove_field(\"winlogbeat_winlog_event_data_TargetObject\");\n  remove_field(\"winlogbeat_winlog_event_data_User\");\n  remove_field(\"winlogbeat_@metadata_beat\");\n  remove_field(\"winlogbeat_@metadata_type\");\n  remove_field(\"winlogbeat_@metadata_version\");\n  remove_field(\"winlogbeat_agent_ephemeral_id\");\n  remove_field(\"winlogbeat_agent_id\");\n  remove_field(\"winlogbeat_agent_name\");\n  remove_field(\"winlogbeat_agent_type\");\n  remove_field(\"winlogbeat_agent_version\");\n  remove_field(\"winlogbeat_ecs_version\");\n  remove_field(\"winlogbeat_host_architecture\");\n  remove_field(\"winlogbeat_host_id\");\n  remove_field(\"winlogbeat_host_ip\");\n  remove_field(\"winlogbeat_host_mac\");\n  remove_field(\"winlogbeat_host_os_build\");\n  remove_field(\"winlogbeat_host_os_family\");\n  remove_field(\"winlogbeat_host_os_kernel\");\n  remove_field(\"winlogbeat_host_os_name\");\n  remove_field(\"winlogbeat_host_os_platform\");\n  remove_field(\"winlogbeat_host_os_type\");\n  remove_field(\"winlogbeat_host_os_version\");\n  remove_field(\"winlogbeat_winlog_computer_name\");\n  remove_field(\"winlogbeat_winlog_provider_guid\");\n  remove_field(\"winlogbeat_winlog_record_id\");\n  remove_field(\"winlogbeat_winlog_process_pid\");\n  remove_field(\"winlogbeat_winlog_process_thread_id\");\nend",
+  "title": "Windows: Cleanup old fields"
+}

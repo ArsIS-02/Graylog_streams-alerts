@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-08T07:37:36.426Z",
+  "description": "Если ручной справочник homelab-host-os не знает хост, добавляет host_os по source из инвентаря HostDeck (Lookup Table hostdeck-host-os, глава 21).",
+  "errors": null,
+  "id": "6af026c0bb96dbe5088885cf",
+  "modified_at": "2026-11-08T07:37:36.426Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"inventory: host_os from HostDeck\"\nwhen\n  has_field(\"source\")\n  AND NOT has_field(\"host_os\")\n  AND lookup_has_value(\"hostdeck-host-os\", to_string($message.source))\nthen\n  set_field(\"host_os\", lookup_value(\"hostdeck-host-os\", to_string($message.source)));\n  set_field(\"host_os_from\", \"hostdeck\");\nend",
+  "title": "inventory: host_os from HostDeck"
+}

@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-18T03:50:56.876Z",
+  "description": "Помечает повторяющиеся ошибки chown (observiumdb)",
+  "errors": null,
+  "id": "6ad44220cc18050c4f2001af",
+  "modified_at": "2026-10-18T03:50:56.876Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"containers: tag chown errors\"\nwhen\n  has_field(\"container_name\") && contains(to_string($message.message), \"changing ownership\")\nthen\n  set_field(\"event_kind\", \"chown_error\");\nend",
+  "title": "containers: tag chown errors"
+}

@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-21T10:49:22.679Z",
+  "description": "macOS 07: route security events",
+  "errors": null,
+  "id": "6ab10bb288ef880c5f7b87f2",
+  "modified_at": "2026-09-21T10:49:22.679Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "rule \"macOS 07: route security events\"\nwhen\n  has_field(\"macos_security_relevant\")\nthen\n  route_to_stream(name: \"macOS Security\");\nend",
+  "title": "macOS 07: route security events"
+}

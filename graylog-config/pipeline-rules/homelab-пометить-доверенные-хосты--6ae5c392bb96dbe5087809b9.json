@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-31T10:31:46.592Z",
+  "description": "Ставит trusted_host=true, если source есть в таблице homelab-trusted-hosts (проверка, не подключено ни к одному pipeline)",
+  "errors": null,
+  "id": "6ae5c392bb96dbe5087809b9",
+  "modified_at": "2026-10-31T10:31:46.592Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"homelab: пометить доверенные хосты\"\nwhen\n  has_field(\"source\")\n  AND lookup_has_value(\"homelab-trusted-hosts\", to_string($message.source))\nthen\n  set_field(\"trusted_host\", true);\nend",
+  "title": "homelab: пометить доверенные хосты"
+}

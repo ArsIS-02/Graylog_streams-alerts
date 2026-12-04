@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6b007b82c70871deee300b3c",
+  "content_pack": null,
+  "data_adapter_id": "6b007b82c70871deee300b46",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "Имя хоста → активное окно обслуживания HostDeck; истёкшее окно отдаёт until=0",
+  "id": "6b007b82c70871deee300b52",
+  "name": "hostdeck-maintenance-reason",
+  "title": "HostDeck maintenance: причина"
+}

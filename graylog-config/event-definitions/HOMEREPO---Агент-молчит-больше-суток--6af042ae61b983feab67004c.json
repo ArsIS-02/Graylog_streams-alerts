@@ -1,0 +1,183 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "hr_event:agent_silent",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aefecd3bb96dbe508883d2a"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Сторож HomeRepo: устройство не выходило на связь с панелью дольше суток — агент остановлен, хост выключен или сеть недоступна. Пока устройство молчит, напоминание приходит раз в сутки; возвращение на связь — событие hr_event=agent_recovered в журнале.\nMITRE ATT&CK. Тактики: Defense Evasion. Техники: T1562.001 Impair Defenses: Disable or Modify Tools (возможная трактовка: мониторинг на хосте отключён).",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hr_agent_name}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "hours_silent": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hr_hours_silent}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ip": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hr_ip}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "last_seen": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.hr_last_seen}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "maintenance_active": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.maintenance_active}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "maintenance_reason": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.maintenance_reason}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "maintenance_until": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.maintenance_until}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Defense Evasion",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1562.001 Disable or Modify Tools",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1562.001",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af042ae61b983feab67004c",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-12-03T19:33:02.428Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "homerepo",
+    "medium"
+  ],
+  "title": "HOMEREPO - Агент молчит больше суток",
+  "updated_at": "2026-11-20T17:55:35.020Z"
+}

@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6af024b3bb96dbe5088877e1",
+  "content_pack": null,
+  "data_adapter_id": "6af024b3bb96dbe5088877e6",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "Имя хоста (полное и короткое) → ОС из HostDeck (DSV по HTTP)",
+  "id": "6af024b3bb96dbe5088877eb",
+  "name": "hostdeck-host-os",
+  "title": "HostDeck: ОС хоста"
+}

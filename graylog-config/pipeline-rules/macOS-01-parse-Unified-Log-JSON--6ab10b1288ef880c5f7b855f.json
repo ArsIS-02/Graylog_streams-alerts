@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-21T10:46:42.286Z",
+  "description": "macOS 01: parse Unified Log JSON",
+  "errors": null,
+  "id": "6ab10b1288ef880c5f7b855f",
+  "modified_at": "2026-09-21T10:46:42.286Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "rule \"macOS 01: parse Unified Log JSON\"\nwhen\n  has_field(\"message\") AND starts_with(to_string($message.message), \"{\")\nthen\n  let json = parse_json(to_string($message.message));\n  let map = to_map(json);\n  set_fields(map, \"macos_\");\n  set_field(\"macos_log_format\", \"unified_json\");\nend",
+  "title": "macOS 01: parse Unified Log JSON"
+}

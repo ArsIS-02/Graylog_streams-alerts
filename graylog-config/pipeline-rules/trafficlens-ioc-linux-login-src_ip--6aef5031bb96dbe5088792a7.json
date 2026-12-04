@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-07T16:22:09.918Z",
+  "description": "Сверяет адрес источника входа в Linux (src_ip из auditd) с базой IOC TrafficLens (lookup table trafficlens-iocs). При совпадении ставит tl_ioc_hit, tl_ioc_ip и tl_ioc_info (глава 20).",
+  "errors": null,
+  "id": "6aef5031bb96dbe5088792a7",
+  "modified_at": "2026-11-07T16:22:09.918Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"trafficlens: ioc linux login src_ip\"\nwhen\n  has_field(\"src_ip\")\n  AND lookup_has_value(\"trafficlens-iocs\", to_string($message.src_ip))\nthen\n  set_field(\"tl_ioc_hit\", true);\n  set_field(\"tl_ioc_ip\", to_string($message.src_ip));\n  set_field(\"tl_ioc_info\", lookup_value(\"trafficlens-iocs\", to_string($message.src_ip)));\nend",
+  "title": "trafficlens: ioc linux login src_ip"
+}

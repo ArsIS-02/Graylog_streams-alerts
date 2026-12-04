@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-09-21T10:48:44.246Z",
+  "description": "macOS 05: parse native timestamp",
+  "errors": null,
+  "id": "6ab10b8c88ef880c5f7b8753",
+  "modified_at": "2026-09-21T10:48:44.246Z",
+  "rule_builder": null,
+  "simulator_message": "",
+  "source": "rule \"macOS 05: parse native timestamp\"\nwhen\n  has_field(\"macos_timestamp\")\nthen\n  set_field(\"macos_event_time\", parse_date(value: to_string($message.macos_timestamp), pattern: \"yyyy-MM-dd HH:mm:ss.SSSSSSZ\"));\nend",
+  "title": "macOS 05: parse native timestamp"
+}

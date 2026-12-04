@@ -1,0 +1,30 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-11-08T07:37:36.590Z",
+  "description": "host_os, host_profile, src_host из инвентаря HostDeck и HomeRepo, если ручные справочники молчат (глава 21)",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6af026c0bb96dbe5088885e6",
+  "modified_at": "2026-11-08T07:37:36.590Z",
+  "source": "pipeline \"inventory: fallback\"\nstage 3 match either\nrule \"inventory: host_os from HostDeck\"\nrule \"inventory: host_profile\"\nrule \"inventory: windows src_host from HostDeck\"\nstage 4 match either\nrule \"inventory: host_os from HomeRepo\"\nrule \"inventory: windows src_host from HomeRepo\"\nend",
+  "stages": [
+    {
+      "match": "EITHER",
+      "rules": [
+        "inventory: host_os from HostDeck",
+        "inventory: host_profile",
+        "inventory: windows src_host from HostDeck"
+      ],
+      "stage": 3
+    },
+    {
+      "match": "EITHER",
+      "rules": [
+        "inventory: host_os from HomeRepo",
+        "inventory: windows src_host from HomeRepo"
+      ],
+      "stage": 4
+    }
+  ],
+  "title": "inventory: fallback"
+}

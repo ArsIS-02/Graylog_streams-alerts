@@ -1,0 +1,77 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-000"
+        },
+        "right": {
+          "expr": "number",
+          "value": 10.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 0,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [
+      "container_name"
+    ],
+    "query": "(loglevel:(error OR fatal) OR message:(error OR fatal OR panic OR exception OR traceback)) AND _exists_:container_name AND NOT container_name:(cadvisor OR fluent-bit OR promtail OR blackbox OR caddy) AND NOT message:\"SSL_write() failed\" AND NOT (container_name:dozzle AND message:\"context deadline exceeded\") AND NOT (container_name:netalertx AND message:\"forcefully terminated\")",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-000",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6ad43d3fcc18050c4f1fa113"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Больше 10 реальных ошибок за 5 минут в одном контейнере: loglevel error/fatal (loki/promtail) или error/fatal/panic/exception/traceback в message. [18.11 v2: убран warn (шум: caddy aborting, grafana gzip); caddy вынесен в отдельный детектор доступности; вычищены nginx SSL_write broken pipe [info], dozzle context deadline exceeded, netalertx plugin timeout]",
+  "field_spec": {},
+  "id": "6ad46833cc18050c4f225c18",
+  "key_spec": [],
+  "matched_at": "2026-12-03T02:59:15.243Z",
+  "notification_settings": {
+    "backlog_size": 0,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae6b2e9bb96dbe5087a9712",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "Контейнеры: всплеск ошибок",
+  "updated_at": "2026-11-18T14:53:41.662Z"
+}

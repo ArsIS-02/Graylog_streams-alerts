@@ -1,0 +1,71 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 60000,
+    "filters": [],
+    "group_by": [],
+    "query": "audit AND PATH AND (\"/etc/systemd/system\" OR \"config/systemd\") AND (message:/.*(service|timer|socket|mount|automount|slice|scope|swap|device|nspawn|link|netdev|network|conf)/ OR message:/.*\\.path/ OR (message:/.*target/ AND NOT message:wants))",
+    "query_parameters": [],
+    "search_within_ms": 60000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Изменены юниты systemd (/etc/systemd/system или ~/.config/systemd/user) — установка сервиса (persistence). Файл — в тексте события.\nMITRE ATT&CK. Тактика: Persistence / Execution. Техника: T1543.002 System or Service Discovery... Systemd Service.\nУточнено 21.11.2026: детект только для файлов юнитов и drop-in .conf; PATH самого каталога при перезагрузке auditd исключён. Проверено на истории 30 дней: 101/101 событие с юнитами сохранено.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6af0c55d61b983feab6a5672",
+  "key_spec": [],
+  "matched_at": "2026-12-04T19:00:13.765Z",
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "AUDIT - Изменение systemd-юнитов",
+  "updated_at": "2026-11-21T09:24:10.895Z"
+}

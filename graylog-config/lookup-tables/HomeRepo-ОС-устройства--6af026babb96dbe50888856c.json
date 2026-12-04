@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6af026babb96dbe508888562",
+  "content_pack": null,
+  "data_adapter_id": "6af026babb96dbe508888567",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "Имя устройства (полное и короткое) → ОС из HomeRepo (DSV по HTTP)",
+  "id": "6af026babb96dbe50888856c",
+  "name": "homerepo-host-os",
+  "title": "HomeRepo: ОС устройства"
+}

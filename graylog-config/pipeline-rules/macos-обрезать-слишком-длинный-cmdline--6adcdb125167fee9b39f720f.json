@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-10-24T16:21:38.933Z",
+  "description": "osquery иногда присылает командную строку длиннее предела OpenSearch в 32766 байт",
+  "errors": null,
+  "id": "6adcdb125167fee9b39f720f",
+  "modified_at": "2026-10-24T16:21:38.933Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"macos: обрезать слишком длинный cmdline\"\nwhen\n  has_field(\"columns_cmdline\")\n  AND length(to_string($message.columns_cmdline)) > 8000\nthen\n  set_field(\"columns_cmdline\", abbreviate(to_string($message.columns_cmdline), 8000));\n  set_field(\"columns_cmdline_truncated\", true);\nend",
+  "title": "macos: обрезать слишком длинный cmdline"
+}

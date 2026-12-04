@@ -1,0 +1,14 @@
+{
+  "_scope": "DEFAULT",
+  "cache_id": "6ae6056cbb96dbe50878f758",
+  "content_pack": null,
+  "data_adapter_id": "6ae6056cbb96dbe50878f75b",
+  "default_multi_value": "",
+  "default_multi_value_type": "NULL",
+  "default_single_value": "",
+  "default_single_value_type": "NULL",
+  "description": "agent_id → имя хоста",
+  "id": "6ae6056cbb96dbe50878f75e",
+  "name": "homelab-collector-agents",
+  "title": "homelab: агенты Collectors"
+}

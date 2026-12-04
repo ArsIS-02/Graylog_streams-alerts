@@ -1,0 +1,151 @@
+{
+  "_entity_source": {
+    "entity_type": "view",
+    "parent_id": "6a3637d8105a5558e56d0cb9",
+    "source": "USER_DEFINED"
+  },
+  "created_at": "2026-06-20T06:22:32.427Z",
+  "description": "",
+  "favorite": false,
+  "id": "6a363831105a5558e56d0cbb",
+  "last_updated_at": "2026-09-20T11:33:52.317Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6aafc498a829244ca9c1f004",
+  "state": {
+    "dbf8f6b0-4cb1-45a6-9e11-8d719d8434a5": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": {
+        "highlighting": []
+      },
+      "positions": {
+        "6b30ece8-d9bc-49aa-90bb-b46886bb8c53": {
+          "col": 1,
+          "height": 2,
+          "row": 1,
+          "width": "Infinity"
+        },
+        "827517a8-d53c-4861-8847-0cc71c2dc15b": {
+          "col": 1,
+          "height": 6,
+          "row": 3,
+          "width": "Infinity"
+        }
+      },
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {
+          "6b30ece8-d9bc-49aa-90bb-b46886bb8c53": "Message Count",
+          "827517a8-d53c-4861-8847-0cc71c2dc15b": "All Messages"
+        }
+      },
+      "widget_mapping": {
+        "6b30ece8-d9bc-49aa-90bb-b46886bb8c53": [
+          "a1e927de-51f3-484e-89fe-bc77cecd11f5"
+        ],
+        "827517a8-d53c-4861-8847-0cc71c2dc15b": [
+          "c65564ae-6ff2-47a4-af39-dc30b3be740e"
+        ]
+      },
+      "widgets": [
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {
+                "number": {
+                  "color": null,
+                  "title": "Count"
+                },
+                "xaxis": {
+                  "color": null,
+                  "title": "Time Range"
+                }
+              },
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "6b30ece8-d9bc-49aa-90bb-b46886bb8c53",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "audit_type"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "827517a8-d53c-4861-8847-0cc71c2dc15b",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        }
+      ]
+    }
+  },
+  "summary": "",
+  "title": "Linux audisp-syslog",
+  "type": "SEARCH"
+}

@@ -1,0 +1,29 @@
+{
+  "attributes": {
+    "bind_address": "0.0.0.0",
+    "charset_name": "UTF-8",
+    "decompress_size_limit": 8388608,
+    "max_message_size": 2097152,
+    "number_worker_threads": 4,
+    "port": 12209,
+    "recv_buffer_size": 1048576,
+    "tcp_keepalive": false,
+    "tls_cert_file": "",
+    "tls_client_auth": "disabled",
+    "tls_client_auth_cert_file": "",
+    "tls_enable": false,
+    "tls_key_file": "admin",
+    "tls_key_password": "***REDACTED***",
+    "use_null_delimiter": true
+  },
+  "content_pack": null,
+  "created_at": "2026-11-19T06:36:55.504Z",
+  "creator_user_id": "admin",
+  "global": true,
+  "id": "6afe990761b983feab8099f8",
+  "name": "GELF TCP",
+  "node": null,
+  "static_fields": {},
+  "title": "WinLogCollector",
+  "type": "org.graylog2.inputs.gelf.tcp.GELFTCPInput"
+}

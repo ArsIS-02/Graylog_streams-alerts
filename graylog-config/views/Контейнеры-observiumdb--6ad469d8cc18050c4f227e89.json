@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-10-18T06:40:24.253Z",
+  "description": "",
+  "favorite": false,
+  "id": "6ad469d8cc18050c4f227e89",
+  "last_updated_at": "2026-10-18T06:40:24.253Z",
+  "owner": "admin",
+  "properties": [],
+  "requires": {},
+  "search_id": "6ad469d8cc18050c4f227e83",
+  "state": {
+    "7cad29bf-e0f9-4ae6-89a2-d8b4d101de66": {
+      "display_mode_settings": {
+        "positions": {}
+      },
+      "formatting": null,
+      "positions": {},
+      "selected_fields": null,
+      "static_message_list_id": null,
+      "titles": {
+        "widget": {}
+      },
+      "widget_mapping": {},
+      "widgets": []
+    }
+  },
+  "summary": "",
+  "title": "Контейнеры: observiumdb",
+  "type": "SEARCH"
+}

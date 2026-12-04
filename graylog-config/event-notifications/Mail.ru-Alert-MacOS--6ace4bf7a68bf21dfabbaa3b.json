@@ -1,0 +1,39 @@
+{
+  "config": {
+    "bcc_emails": [],
+    "bcc_emails_lut_key": null,
+    "bcc_emails_lut_name": null,
+    "bcc_users": [],
+    "body_template": "🍎 [${if event.priority='3'}HIGH${else}${if event.priority='2'}MEDIUM${else}LOW${end}${end}] ${event_definition_title}\nХост: ${if event.group_by_fields.source}${event.group_by_fields.source}${else}${if event.fields.host}${event.fields.host}${else}хост не определён${end}${end}\nВремя: ${event.timestamp}\nОкно проверки: ${event.timerange_start} — ${event.timerange_end}\nСработало: ${event.message}\n\n${event_definition_description}\n${if event.fields}\n--- Поля события ---\n${foreach event.fields f}  ${f.key}: ${f.value}\n${end}${end}${if backlog}\n--- Исходные сообщения ---\n${foreach backlog m}[${m.timestamp}] ${m.source}:${if m.fields.columns_username} user=${m.fields.columns_username}${end}${if m.fields.columns_name} proc=${m.fields.columns_name}${end}${if m.fields.columns_port} port=${m.fields.columns_port}${end}${if m.fields.columns_target_path} path=${m.fields.columns_target_path}${end}\n  ${m.message}\n${end}${end}\nОткрыть в Graylog: https://redos-server.monitoring.test/graylog/alerts/${event.id}/replay-search\n📖 Разбор в HomeWiki: https://homewiki.apps.monitoring.test/rules/${event_definition_id}",
+    "cc_emails": [],
+    "cc_emails_lut_key": null,
+    "cc_emails_lut_name": null,
+    "cc_users": [],
+    "email_recipients": [
+      "arsentyev_is@mail.ru"
+    ],
+    "html_body_template": "<div style=\"font-family:Arial,Helvetica,sans-serif;background:#1e1e2e;color:#cdd6f4;max-width:760px;border-radius:8px;overflow:hidden;\">\n<div style=\"background:${if event.priority='3'}#f38ba8${else}${if event.priority='2'}#fab387${else}#89b4fa${end}${end};color:#11111b;padding:10px 20px;font-weight:bold;font-size:13px;letter-spacing:1px;\">🍎 MACOS · ${if event.priority='3'}🔴${else}${if event.priority='2'}🟠${else}🔵${end}${end} ${if event.priority='3'}HIGH${else}${if event.priority='2'}MEDIUM${else}LOW${end}${end} · GRAYLOG ALERT</div>\n<div style=\"padding:20px;border-left:5px solid ${if event.priority='3'}#f38ba8${else}${if event.priority='2'}#fab387${else}#89b4fa${end}${end};\">\n<h2 style=\"margin:0 0 6px;color:#cdd6f4;font-size:20px;\">${event_definition_title}</h2>\n<p style=\"margin:0 0 16px;color:#a6adc8;font-size:14px;line-height:1.4;\">${event_definition_description}</p>\n<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:14px;width:100%;\">\n<tr><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#a6adc8;width:170px;\">🖥️ Хост</td><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#f9e2af;font-weight:bold;font-size:17px;\">${if event.group_by_fields.source}${event.group_by_fields.source}${else}${if event.fields.host}${event.fields.host}${else}хост не определён${end}${end}</td></tr>\n<tr><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#a6adc8;\">🕒 Время события</td><td style=\"padding:6px 10px;border-bottom:1px solid #313244;\">${event.timestamp}</td></tr>\n<tr><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#a6adc8;\">🔎 Окно проверки</td><td style=\"padding:6px 10px;border-bottom:1px solid #313244;\">${event.timerange_start} — ${event.timerange_end}</td></tr>\n<tr><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#a6adc8;\">⚡ Сработало</td><td style=\"padding:6px 10px;border-bottom:1px solid #313244;\">${event.message}</td></tr>\n<tr><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#a6adc8;\">🎯 Приоритет</td><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:${if event.priority='3'}#f38ba8${else}${if event.priority='2'}#fab387${else}#89b4fa${end}${end};font-weight:bold;\">${if event.priority='3'}HIGH${else}${if event.priority='2'}MEDIUM${else}LOW${end}${end}</td></tr>\n</table>\n${if event.fields}<h3 style=\"color:#89b4fa;font-size:15px;margin:20px 0 6px;\">Поля события</h3>\n<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:13px;width:100%;\">${foreach event.fields f}<tr><td style=\"padding:6px 10px;border-bottom:1px solid #313244;color:#a6adc8;width:170px;\">${f.key}</td><td style=\"padding:6px 10px;border-bottom:1px solid #313244;font-family:Menlo,Consolas,monospace;\">${f.value}</td></tr>${end}</table>${end}\n${if backlog}<h3 style=\"color:#89b4fa;font-size:15px;margin:20px 0 6px;\">Исходные сообщения</h3>\n${foreach backlog m}<div style=\"background:#313244;border-radius:6px;padding:10px 12px;margin:8px 0;font-size:13px;\">\n<div style=\"color:#a6adc8;font-size:12px;margin-bottom:6px;\">${m.timestamp} · <b style=\"color:#f9e2af;\">${m.source}</b></div>\n<div style=\"margin-bottom:6px;\">${if m.fields.columns_username}👤 пользователь: <b>${m.fields.columns_username}</b>&nbsp;&nbsp;${end}${if m.fields.columns_name}процесс: <b>${m.fields.columns_name}</b>&nbsp;&nbsp;${end}${if m.fields.columns_port}порт: <b>${m.fields.columns_port}</b>&nbsp;&nbsp;${end}${if m.fields.columns_pid}pid: ${m.fields.columns_pid}&nbsp;&nbsp;${end}${if m.fields.columns_action}действие: <b>${m.fields.columns_action}</b>&nbsp;&nbsp;${end}${if m.fields.processImagePath}процесс: ${m.fields.processImagePath}${end}${if m.fields.columns_target_path}<div style=\"margin-top:4px;\">📄 <code style=\"color:#a6e3a1;\">${m.fields.columns_target_path}</code></div>${end}${if m.fields.columns_command}<div style=\"margin-top:4px;\">⌨️ <code style=\"color:#a6e3a1;\">${m.fields.columns_command}</code></div>${end}</div>\n<pre style=\"background:#181825;padding:8px;border-radius:4px;color:#f9e2af;white-space:pre-wrap;word-break:break-all;margin:0;font-size:12px;\">${m.message}</pre>\n</div>${end}${end}\n<p style=\"margin-top:22px;line-height:2.8;\">\n<span style=\"display:inline-block;margin:0 10px 10px 0;\"><a href=\"https://redos-server.monitoring.test/graylog/alerts/${event.id}/replay-search\" style=\"background:#89b4fa;color:#11111b;padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:14px;display:inline-block;\">Открыть в Graylog</a></span>\n<span style=\"display:inline-block;margin:0 10px 10px 0;\"><a href=\"https://homewiki.apps.monitoring.test/rules/${event_definition_id}\" style=\"background:#a6e3a1;color:#11111b;padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:14px;display:inline-block;\">📖 Разбор в HomeWiki</a></span>\n&nbsp;<a href=\"https://redos-server.monitoring.test/graylog/alerts/definitions/${event_definition_id}\" style=\"color:#89b4fa;font-size:13px;\">Настройки алерта</a>\n</p>\n<hr style=\"border:0;border-top:1px solid #45475a;margin:20px 0 10px;\">\n<p style=\"color:#6c7086;font-size:11px;margin:0;\">Graylog · redos-server.monitoring.test · event id ${event.id}</p>\n</div></div>",
+    "include_event_procedure": false,
+    "lookup_bcc_emails": false,
+    "lookup_cc_emails": false,
+    "lookup_recipient_emails": false,
+    "lookup_reply_to_email": false,
+    "lookup_sender_email": false,
+    "recipients_lut_key": null,
+    "recipients_lut_name": null,
+    "reply_to": "",
+    "reply_to_lut_key": null,
+    "reply_to_lut_name": null,
+    "sender": "Graylog Server <arsentyev_is@mail.ru>",
+    "sender_lut_key": null,
+    "sender_lut_name": null,
+    "single_email": false,
+    "subject": "🍎 [${if event.priority='3'}HIGH${else}${if event.priority='2'}MEDIUM${else}LOW${end}${end}] ${event_definition_title} — ${if event.group_by_fields.source}${event.group_by_fields.source}${else}${if event.fields.host}${event.fields.host}${else}хост не определён${end}${end}",
+    "time_zone": "Asia/Yekaterinburg",
+    "type": "email-notification-v1",
+    "user_recipients": []
+  },
+  "description": "Email-уведомление для алертов macOS",
+  "id": "6ace4bf7a68bf21dfabbaa3b",
+  "title": "Mail.ru Alert MacOS"
+}
