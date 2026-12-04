@@ -1,0 +1,88 @@
+diff --git a/graylog-storage-opensearch3/src/main/java/org/graylog/storage/opensearch3/PaginationOS.java b/graylog-storage-opensearch3/src/main/java/org/graylog/storage/opensearch3/PaginationOS.java
+index 70e4680..fb5be7b 100644
+--- a/graylog-storage-opensearch3/src/main/java/org/graylog/storage/opensearch3/PaginationOS.java
++++ b/graylog-storage-opensearch3/src/main/java/org/graylog/storage/opensearch3/PaginationOS.java
+@@ -58,7 +58,9 @@ public class PaginationOS implements MultiChunkResultRetriever {
+     SearchRequest buildSearchRequest(final ChunkCommand chunkCommand) {
+         final SearchRequest.Builder builder = searchRequestFactory.create(chunkCommand);
+ 
+-        builder.index(new LinkedList<>(chunkCommand.indices()));
++        if (!chunkCommand.indices().isEmpty()) {
++            builder.index(new LinkedList<>(chunkCommand.indices()));
++        }
+         builder.ignoreUnavailable(true);
+         builder.allowNoIndices(true);
+         builder.expandWildcards(ExpandWildcard.Open);
+diff --git a/graylog-storage-opensearch3/src/main/java/org/graylog/storage/opensearch3/Scroll.java b/graylog-storage-opensearch3/src/main/java/org/graylog/storage/opensearch3/Scroll.java
+index a6b54c2..fa564e6 100644
+--- a/graylog-storage-opensearch3/src/main/java/org/graylog/storage/opensearch3/Scroll.java
++++ b/graylog-storage-opensearch3/src/main/java/org/graylog/storage/opensearch3/Scroll.java
+@@ -61,7 +61,9 @@ public class Scroll implements MultiChunkResultRetriever {
+ 
+         final Time scrollTime = new Time.Builder().time(DEFAULT_SCROLLTIME).build();
+ 
+-        builder.index(new LinkedList<>(indices));
++        if (!indices.isEmpty()) {
++            builder.index(new LinkedList<>(indices));
++        }
+         builder.ignoreUnavailable(true);
+         builder.allowNoIndices(true);
+         builder.expandWildcards(ExpandWildcard.Open);
+diff --git a/graylog-storage-opensearch3/src/test/java/org/graylog/storage/opensearch3/PaginationOSTest.java b/graylog-storage-opensearch3/src/test/java/org/graylog/storage/opensearch3/PaginationOSTest.java
+index f42e4ef..fcf476c 100644
+--- a/graylog-storage-opensearch3/src/test/java/org/graylog/storage/opensearch3/PaginationOSTest.java
++++ b/graylog-storage-opensearch3/src/test/java/org/graylog/storage/opensearch3/PaginationOSTest.java
+@@ -70,6 +70,23 @@ class PaginationOSTest {
+         assertThat(request.index()).containsExactlyInAnyOrder("graylog_0", "graylog_1", "graylog_2");
+     }
+ 
++    @Test
++    void buildSearchRequestShouldOmitEmptyIndices() {
++        // Given
++        final ChunkCommand chunkCommand = ChunkCommand.builder()
++                .indices(Set.of())
++                .range(RANGE)
++                .fields(List.of("message", "timestamp"))
++                .build();
++
++        // When
++        final SearchRequest request = paginationOS.buildSearchRequest(chunkCommand);
++
++        // Then
++        assertThat(request.index()).isNullOrEmpty();
++        assertThat(SearchRequest._ENDPOINT.requestUrl(request)).isEqualTo("/_search");
++    }
++
+     @Test
+     void buildSearchRequestShouldUseLenientExpandOpenIndicesOptions() {
+         // Given
+diff --git a/graylog-storage-opensearch3/src/test/java/org/graylog/storage/opensearch3/ScrollTest.java b/graylog-storage-opensearch3/src/test/java/org/graylog/storage/opensearch3/ScrollTest.java
+index 1950c36..80a06e9 100644
+--- a/graylog-storage-opensearch3/src/test/java/org/graylog/storage/opensearch3/ScrollTest.java
++++ b/graylog-storage-opensearch3/src/test/java/org/graylog/storage/opensearch3/ScrollTest.java
+@@ -73,6 +73,25 @@ class ScrollTest {
+         assertThat(request.index()).containsExactlyInAnyOrder("graylog_0", "graylog_1", "graylog_2");
+     }
+ 
++    @Test
++    void buildScrollRequestShouldOmitEmptyIndices() {
++        // Given
++        final ChunkCommand chunkCommand = ChunkCommand.builder()
++                .indices(Set.of())
++                .range(RANGE)
++                .fields(List.of("message", "timestamp"))
++                .build();
++
++        final SearchRequest.Builder query = searchRequestFactory.create(chunkCommand);
++
++        // When
++        final SearchRequest request = scroll.buildScrollRequest(query, chunkCommand);
++
++        // Then
++        assertThat(request.index()).isNullOrEmpty();
++        assertThat(SearchRequest._ENDPOINT.requestUrl(request)).isEqualTo("/_search");
++    }
++
+     @Test
+     void buildScrollRequestShouldSetScrollTime() {
+         // Given
