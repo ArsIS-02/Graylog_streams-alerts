@@ -749,3 +749,82 @@ win_event_id:1 AND message:(powershell OR pwsh) AND message:(enc OR ec OR encode
 на `win_command_line` молчало ровно по этой причине; вскрыто ручной валидацией маркером
 (`powershell -EncodedCommand <base64 UTF-16LE>` на W11-Desktop). После перевода запроса на
 `message:` алерт дошёл до IRIS за ~7 минут end-to-end (алерт #1901).
+
+---
+
+## 27. После обновления MongoDB Graylog отдаёт HTTP 500: SELinux блокирует `/etc/mongod.conf`
+
+**Симптомы:** интерфейс Graylog частично открывается, но поиск и дашборды возвращают
+`Internal Server Error`. В ответе API видны `MongoTimeoutException`, `localhost:27017` и
+`ConnectException`. `graylog-server` формально `active`, а `mongod` — `failed`. В журнале MongoDB:
+
+```text
+Error opening config file: Permission denied
+```
+
+**Причина подтверждённого случая:** обновление `mongodb-org-*` с 7.0.43 до 7.0.48 перезапустило
+службу. Локальное правило `semanage fcontext` закрепляло за `/etc/mongod.conf` контекст
+`container_file_t`, поэтому процесс `mongod_t` не смог открыть конфигурацию. Graylog продолжал
+работать, но без MongoDB не мог выполнять поисковые и другие запросы к API. OpenSearch при этом
+был `green` и не являлся причиной сбоя.
+
+Права DAC `root:root 0644` были корректными. Проверка `sudo -u mongod test -r /etc/mongod.conf`
+может ввести в заблуждение: она не воспроизводит SELinux-домен службы. Нужно смотреть контексты.
+
+**Диагностика:**
+
+```bash
+systemctl status mongod graylog-server opensearch --no-pager -l
+sudo journalctl -u mongod -n 80 --no-pager
+sudo tail -n 100 /var/log/graylog-server/server.log
+
+ls -lZ /etc/mongod.conf
+matchpathcon /etc/mongod.conf
+sudo semanage fcontext -l -C | grep '^/etc/mongod.conf'
+
+curl -s http://127.0.0.1:9200/_cluster/health?pretty
+sudo dnf history
+```
+
+Если фактический и назначаемый контекст — `container_file_t`, а в локальных правилах есть
+`/etc/mongod.conf`, причина подтверждена. Правила для других файлов менять не нужно.
+
+**Решение:** удалить только ошибочное локальное переопределение, вернуть штатный контекст `etc_t`
+и запустить MongoDB:
+
+```bash
+sudo semanage fcontext -d /etc/mongod.conf
+sudo restorecon -F -v /etc/mongod.conf
+
+ls -lZ /etc/mongod.conf
+matchpathcon /etc/mongod.conf
+
+sudo systemctl start mongod
+systemctl is-active mongod graylog-server opensearch
+sudo ss -tlnp | grep ':27017'
+```
+
+Флаг `-F` важен: без него `restorecon` может оставить прежний настраиваемый тип и вывести
+`not reset as customized by admin`. После исправления `matchpathcon` и `ls -lZ` должны показывать
+`etc_t`. Содержимое `/etc/mongod.conf`, права `0644` и владелец `root:root` не меняются.
+
+Не отключайте SELinux глобально и не назначайте права `0777`: это не устраняет ошибочную метку
+и ослабляет защиту. Перезапуск Graylog и OpenSearch обычно не нужен — после появления MongoDB
+Graylog восстанавливает соединения сам. Откат обновления пакетов также не требуется.
+
+**Проверка восстановления:**
+
+1. Все три службы возвращают `active`, порт `27017` слушается.
+2. `curl -s http://127.0.0.1:9200/_cluster/health?pretty` показывает `green` или восстанавливающийся
+   кластер без нераспределённых шардов.
+3. `https://graylog.apps.monitoring.test/system/notifications` открывается без HTTP 500.
+4. Поиск `*` за последние 5 минут и поиск хотя бы одного используемого event definition выполняются.
+5. В новых строках `/var/log/graylog-server/server.log` больше нет `MongoTimeoutException`.
+
+Старое системное уведомление Graylog может остаться на странице: оно не доказывает, что сбой
+продолжается. Перед удалением сверьте его время и описание с периодом недоступности MongoDB.
+
+**Протокол кейса (05.12.2026):** обновление пакетов началось в 12:10, `mongod` завершился с ошибкой
+в 12:13:37. После удаления локального правила и `restorecon -F` MongoDB запустилась в 12:20:23.
+API уведомлений и интерфейс стали отвечать HTTP 200, обычный поиск и запрос правила macOS выполнились
+успешно, OpenSearch оставался `green`. Graylog и OpenSearch не перезапускались, пакеты не откатывались.
