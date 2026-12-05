@@ -687,12 +687,12 @@
   },
   {
     "title": "KEENETIC - Отказы WireGuard без восстановления (30 мин)",
-    "description": "Неудачные WireGuard-handshake без восстановления. Оценивается пятиминутный интервал, завершившийся 30 минут назад: для срабатывания нужно не менее 5 отказов и отсутствие успешного handshake того же peer за последние 35 минут. Успех подавляет срабатывание, поэтому краткие сбои сети и ручные перезапуски с восстановлением до 30 минут не создают алерт. Длительный отказ без восстановления обнаруживается с задержкой 30–35 минут. Группировка по source и kn_peer_id; проверка каждые 5 минут. Почтовые уведомления и IRIS сохранены.\nMITRE ATT&CK. Тактики: Persistence, Initial Access. Техники: T1133 External Remote Services.\nОбновлено 29.11.2026 после эпизода MacBookPro-M4Pro: network is unreachable и ручной перезапуск завершились успешным handshake; исключение по хосту или peer не применяется.",
+    "description": "Неудачные WireGuard-handshake без восстановления. Оценивается пятиминутный интервал, завершившийся 30 минут назад: для срабатывания нужно не менее 5 отказов и отсутствие успешного handshake того же peer за последние 35 минут. Успех подавляет срабатывание, поэтому краткие сбои сети и ручные перезапуски с восстановлением до 30 минут не создают алерт. Длительный отказ без восстановления обнаруживается с задержкой 30–35 минут. Группировка по source и kn_peer_id; проверка каждые 5 минут. Почтовые уведомления и IRIS сохранены.\nMITRE ATT&CK. Тактики: Persistence, Initial Access. Техники: T1133 External Remote Services.\nОбновлено 29.11.2026 после эпизода MacBookPro-M4Pro: network is unreachable и ручной перезапуск завершились успешным handshake; для MacBookPro-M4Pro исключение не применяется.\n30.11.2026 временно исключён офисный MacBookPro (172.16.6.2), peer PUJiDmpV298W27F3ZQOE2rFjsHiq4DgqOrOW0fPSfmo=: по наблюдению владельца возможно отключение Wi-Fi. Исключение относится только к этому peer; после восстановления связи его нужно удалить.",
     "priority": 1,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "(kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])",
+      "query": "((kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])) AND NOT kn_peer_id:\"PUJiDmpV298W27F3ZQOE2rFjsHiq4DgqOrOW0fPSfmo=\"",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -837,7 +837,8 @@
       "low",
       "keenetic",
       "recovery-aware",
-      "delayed-recovery"
+      "delayed-recovery",
+      "temporary-peer-exclusion"
     ],
     "tactics_techniques": []
   },

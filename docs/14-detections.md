@@ -1333,7 +1333,7 @@ process:pppd* AND message:("Connection terminated" OR "Modem hangup")
 **KEENETIC - Отказы WireGuard без восстановления (30 мин)**
 
 ```
-(kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])
+((kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])) AND NOT kn_peer_id:"PUJiDmpV298W27F3ZQOE2rFjsHiq4DgqOrOW0fPSfmo="
 ```
 
 </details>

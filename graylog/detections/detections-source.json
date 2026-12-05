@@ -1409,8 +1409,8 @@
     "Mail.ru Alert Daily Digest"
    ],
    "state": "ENABLED",
-   "description": "Не менее 5 неудачных WireGuard-handshake в пятиминутном интервале, оцениваемом после 30-минутной паузы на восстановление. Успешный handshake того же peer за последние 35 минут подавляет срабатывание. Длительный отказ без восстановления обнаруживается через 30–35 минут. Проверка каждые 5 минут; почтовые уведомления и IRIS сохранены.",
-   "query": "(kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])",
+   "description": "Не менее 5 неудачных WireGuard-handshake в пятиминутном интервале, оцениваемом после 30-минутной паузы на восстановление. Успешный handshake того же peer за последние 35 минут подавляет срабатывание. Длительный отказ без восстановления обнаруживается через 30–35 минут. Проверка каждые 5 минут; почтовые уведомления и IRIS сохранены. 30.11.2026 временно исключён офисный MacBookPro (172.16.6.2) из-за возможного отключения Wi-Fi; исключение относится только к его peer и подлежит удалению после восстановления связи.",
+   "query": "((kn_event_type:Wireguard_Failed AND timestamp:[now-35m TO now-30m]) OR (kn_event_type:Wireguard_Success AND timestamp:[now-35m TO now])) AND NOT kn_peer_id:\"PUJiDmpV298W27F3ZQOE2rFjsHiq4DgqOrOW0fPSfmo=\"",
    "group_by": [
     "source",
     "kn_peer_id"
