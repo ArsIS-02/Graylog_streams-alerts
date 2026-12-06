@@ -11,7 +11,7 @@
     "execute_every_ms": 60000,
     "filters": [],
     "group_by": [],
-    "query": "audit AND EXECVE AND base64 AND (\"-d\" OR \"--decode\")",
+    "query": "audit AND EXECVE AND base64 AND (\"-d\" OR \"--decode\") AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 60000,
     "series": [],
@@ -67,5 +67,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "AUDIT - Base64-декодирование в командной строке",
-  "updated_at": "2026-11-11T13:27:48.654Z"
+  "updated_at": "2026-12-06T08:30:44.070Z"
 }

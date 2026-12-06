@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "audit_type:PROCTITLE AND proctitle:/.*(history[ ]+-c|unset[ ]+HISTFILE|HISTFILE=\\/dev\\/null|rm[ ].*bash_history|HISTSIZE=0).*/",
+    "query": "audit_type:PROCTITLE AND proctitle:/.*(history[ ]+-c|unset[ ]+HISTFILE|HISTFILE=\\/dev\\/null|rm[ ].*bash_history|HISTSIZE=0).*/ AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "medium"
   ],
   "title": "LNX - Очистка истории команд (history -c, unset HISTFILE)",
-  "updated_at": "2026-11-11T13:28:11.805Z"
+  "updated_at": "2026-12-06T08:30:45.245Z"
 }

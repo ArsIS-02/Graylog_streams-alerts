@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND ((win_image:/.*(7[zZ]|7[zZ][aA]|7[zZ][gG]|[wW][iI][nN][rR][aA][rR]|[rR][aA][rR]|[zZ][iI][pP])[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*explorer[.]exe/ AND NOT win_image:/.*[Tt]emp.*/) OR win_command_line:/.*([Cc]ompress-[Aa]rchive|tar([.]exe)?[ ]+-[a-zA-Z]*c[a-zA-Z]*[ ]).*/)",
+    "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND ((win_image:/.*(7[zZ]|7[zZ][aA]|7[zZ][gG]|[wW][iI][nN][rR][aA][rR]|[rR][aA][rR]|[zZ][iI][pP])[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*explorer[.]exe/ AND NOT win_image:/.*[Tt]emp.*/) OR win_command_line:/.*([Cc]ompress-[Aa]rchive|tar([.]exe)?[ ]+-[a-zA-Z]*c[a-zA-Z]*[ ]).*/) AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe\" \\/c .*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "low"
   ],
   "title": "Windows - Архивация не из проводника (7z, WinRAR, Compress-Archive)",
-  "updated_at": "2026-11-11T13:28:35.785Z"
+  "updated_at": "2026-12-06T08:30:43.858Z"
 }

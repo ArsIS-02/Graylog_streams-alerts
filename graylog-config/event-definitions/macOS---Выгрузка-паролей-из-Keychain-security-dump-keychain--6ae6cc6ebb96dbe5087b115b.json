@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:\"/usr/bin/security\" AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*[wg]).*/",
+    "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:\"/usr/bin/security\" AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*[wg]).*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "high"
   ],
   "title": "macOS - Выгрузка паролей из Keychain (security dump-keychain)",
-  "updated_at": "2026-11-21T12:09:25.903Z"
+  "updated_at": "2026-12-06T08:01:43.060Z"
 }

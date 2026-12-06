@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\\/([rR][cC][lL][oO][nN][eE]|[mM][eE][gG][aA][sS][yY][nN][cC]|[mM][eE][gG][aA][cC][mM][dD])/",
+    "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\\/([rR][cC][lL][oO][nN][eE]|[mM][eE][gG][aA][sS][yY][nN][cC]|[mM][eE][gG][aA][cC][mM][dD])/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "medium"
   ],
   "title": "macOS - Утилиты выгрузки в облако (rclone, MEGAsync)",
-  "updated_at": "2026-11-17T03:13:27.189Z"
+  "updated_at": "2026-12-06T08:01:49.828Z"
 }

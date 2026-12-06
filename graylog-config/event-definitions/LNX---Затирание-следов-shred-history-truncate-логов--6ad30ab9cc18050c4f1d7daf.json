@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "audit_type:EXECVE AND (a0:(\"shred\" OR \"/usr/bin/shred\") OR message:\".bash_history\" OR (a0:(\"truncate\" OR \"/usr/bin/truncate\") AND message:\"/var/log\"))",
+    "query": "audit_type:EXECVE AND (a0:(\"shred\" OR \"/usr/bin/shred\") OR message:\".bash_history\" OR (a0:(\"truncate\" OR \"/usr/bin/truncate\") AND message:\"/var/log\")) AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -161,5 +161,5 @@
     "high"
   ],
   "title": "LNX - Затирание следов (shred, history, truncate логов)",
-  "updated_at": "2026-11-11T13:28:06.721Z"
+  "updated_at": "2026-12-06T08:30:44.812Z"
 }

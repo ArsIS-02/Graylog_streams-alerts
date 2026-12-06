@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND columns_path:(\\/tmp\\/* OR \\/private\\/tmp\\/* OR \\/Users\\/Shared\\/* OR \\/private\\/var\\/tmp\\/*) AND NOT columns_path:(\\/private\\/tmp\\/bzt.* OR \\/private\\/tmp\\/bz_triage_tmp_*)",
+    "query": "name:es_process_events AND columns_path:(\\/tmp\\/* OR \\/private\\/tmp\\/* OR \\/Users\\/Shared\\/* OR \\/private\\/var\\/tmp\\/*) AND NOT columns_path:(\\/private\\/tmp\\/bzt.* OR \\/private\\/tmp\\/bz_triage_tmp_*) AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -139,5 +139,5 @@
     "medium"
   ],
   "title": "macOS - Запуск программы из /tmp или /Users/Shared",
-  "updated_at": "2026-11-11T13:28:21.423Z"
+  "updated_at": "2026-12-06T08:01:44.110Z"
 }

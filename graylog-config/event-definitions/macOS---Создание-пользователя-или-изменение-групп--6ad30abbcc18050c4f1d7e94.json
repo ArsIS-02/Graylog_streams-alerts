@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND columns_path:(\"/usr/bin/dscl\" OR \"/usr/sbin/sysadminctl\" OR \"/usr/sbin/dseditgroup\") AND message:(\"-create\" OR \"-append\" OR \"-addUser\" OR \"-edit\")",
+    "query": "name:es_process_events AND columns_path:(\"/usr/bin/dscl\" OR \"/usr/sbin/sysadminctl\" OR \"/usr/sbin/dseditgroup\") AND message:(\"-create\" OR \"-append\" OR \"-addUser\" OR \"-edit\") AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -106,7 +106,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-11-27T08:03:08.405Z",
+  "matched_at": "2026-12-06T03:19:12.049Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -139,5 +139,5 @@
     "medium"
   ],
   "title": "macOS - Создание пользователя или изменение групп",
-  "updated_at": "2026-11-11T13:28:29.331Z"
+  "updated_at": "2026-12-06T08:01:48.779Z"
 }

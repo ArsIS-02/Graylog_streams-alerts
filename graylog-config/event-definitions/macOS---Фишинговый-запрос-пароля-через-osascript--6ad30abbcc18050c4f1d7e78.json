@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND message:\"osascript\" AND message:(\"display dialog\" OR \"hidden answer\")",
+    "query": "name:es_process_events AND message:\"osascript\" AND message:(\"display dialog\" OR \"hidden answer\") AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -139,5 +139,5 @@
     "high"
   ],
   "title": "macOS - Фишинговый запрос пароля через osascript",
-  "updated_at": "2026-11-11T13:28:30.841Z"
+  "updated_at": "2026-12-06T08:01:50.019Z"
 }
