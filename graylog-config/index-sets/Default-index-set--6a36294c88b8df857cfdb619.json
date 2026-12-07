@@ -19,7 +19,7 @@
   "index_template_type": null,
   "replicas": 0,
   "retention_strategy": {
-    "max_number_of_indices": 3,
+    "max_number_of_indices": 5,
     "type": "org.graylog2.indexer.retention.strategies.DeletionRetentionStrategyConfig"
   },
   "retention_strategy_class": "org.graylog2.indexer.retention.strategies.DeletionRetentionStrategy",

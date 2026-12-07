@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-12-07T06:51:19.013Z",
+  "description": "Только server/Syslog UDP 1515: audit_type и исходные key=value поля auditd.",
+  "errors": null,
+  "id": "6b165767b4d04308af6f3236",
+  "modified_at": "2026-12-07T06:51:19.013Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"server: raw auditd common\"\nwhen\n  to_string($message.source) == \"server\"\n  AND to_string($message.gl2_source_input) == \"6a3629b688b8df857cfdb8f8\"\n  AND regex(\"^server audit(?:\\\\[\\\\d+\\\\])?: ([A-Z_]+)\", to_string($message.message)).matches == true\nthen\n  let audit_type_match = regex(\"^server audit(?:\\\\[\\\\d+\\\\])?: ([A-Z_]+)\", to_string($message.message));\n  let kv = key_value(value: to_string($message.message), delimiters: \" \", kv_delimiters: \"=\", trim_value_chars: \"\\\"\");\n  set_field(\"audit_type\", to_string(audit_type_match[\"0\"]));\n  set_fields(fields: kv);\n  set_field(\"audit_raw_format\", \"syslog\");\nend",
+  "title": "server: raw auditd common"
+}
