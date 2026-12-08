@@ -1,0 +1,154 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "win_event_id:1 AND message:(powershell OR pwsh) AND message:(enc OR ec OR encodedcommand)",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6a3630b288b8df857cfde575"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "PowerShell/pwsh с флагом кодированной команды (-enc/-e/-encodedcommand). MITRE ATT&CK: T1059.001, T1027. Закрывает гэп 05.12.2026: правила SOCFortress на ruleName не срабатывают, т.к. Sysmon-конфиг W11 не тегирует события.",
+  "field_spec": {
+    "command_line": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_command_line}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "event_id": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_event_id}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "image": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_image}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Execution",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1059.001 Command and Scripting Interpreter: PowerShell",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1059.001, T1027",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.win_user}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6b13a53db4d04308af6a2a3d",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-12-05T06:08:20.561Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4b6da68bf21dfabba5ed",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "windows",
+    "medium"
+  ],
+  "title": "Windows - Encoded PowerShell (T1059.001)",
+  "updated_at": "2026-12-06T08:30:42.875Z"
+}

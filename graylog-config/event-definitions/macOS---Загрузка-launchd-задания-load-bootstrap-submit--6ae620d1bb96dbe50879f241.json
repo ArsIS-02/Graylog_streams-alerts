@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND columns_cmdline:/.*launchctl (load|bootstrap|submit).*/ AND NOT columns_cmdline:/.*(com\\.apple\\.|hostdeck|org\\.graylog|co\\.elastic|beszel|homebrew|com\\.homelab|logatlas).*/ AND NOT columns_cmdline:/.*com\\.microsoft\\.(autoupdate|update\\.agent|office\\.licensingV[23]\\.helper).*/",
+    "query": "name:es_process_events AND columns_cmdline:/.*launchctl (load|bootstrap|submit).*/ AND NOT columns_cmdline:/.*(com\\.apple\\.|hostdeck|org\\.graylog|co\\.elastic|beszel|homebrew|com\\.homelab|logatlas).*/ AND NOT columns_cmdline:/.*com\\.microsoft\\.(autoupdate|update\\.agent|office\\.licensingV[23]\\.helper).*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -106,7 +106,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-01T05:47:59.243Z",
+  "matched_at": "2026-12-06T04:52:34.216Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -139,5 +139,5 @@
     "medium"
   ],
   "title": "macOS - Загрузка launchd-задания (load, bootstrap, submit)",
-  "updated_at": "2026-11-18T02:29:04.561Z"
+  "updated_at": "2026-12-06T08:01:43.536Z"
 }

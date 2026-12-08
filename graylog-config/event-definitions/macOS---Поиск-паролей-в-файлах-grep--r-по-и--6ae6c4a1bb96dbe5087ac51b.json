@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\\/(grep|egrep|rg|find|locate|mdfind)/ AND columns_cmdline:/.*(grep|rg|find)[ ]+(-[a-zA-Z]*[rR][a-zA-Z]*[ ]+)+.*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*[ ](\\/|~|[$]HOME|\\/Users[^ ]*)/ AND NOT columns_cmdline:/.*BatchMode.*/",
+    "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\\/(grep|egrep|rg|find|locate|mdfind)/ AND columns_cmdline:/.*(grep|rg|find)[ ]+(-[a-zA-Z]*[rR][a-zA-Z]*[ ]+)+.*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*[ ](\\/|~|[$]HOME|\\/Users[^ ]*)/ AND NOT columns_cmdline:/.*BatchMode.*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "medium"
   ],
   "title": "macOS - Поиск паролей в файлах (grep -r по / и ~)",
-  "updated_at": "2026-11-17T06:34:51.124Z"
+  "updated_at": "2026-12-06T08:01:47.514Z"
 }

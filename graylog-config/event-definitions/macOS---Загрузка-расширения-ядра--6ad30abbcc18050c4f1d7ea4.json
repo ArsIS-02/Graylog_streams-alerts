@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND (message:\"kextload\" OR (columns_path:\"/usr/bin/kmutil\" AND message:\"load\"))",
+    "query": "name:es_process_events AND (message:\"kextload\" OR (columns_path:\"/usr/bin/kmutil\" AND message:\"load\")) AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -139,5 +139,5 @@
     "medium"
   ],
   "title": "macOS - Загрузка расширения ядра",
-  "updated_at": "2026-11-11T13:28:20.785Z"
+  "updated_at": "2026-12-06T08:01:43.712Z"
 }

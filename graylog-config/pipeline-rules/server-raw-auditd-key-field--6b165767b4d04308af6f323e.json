@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-12-07T06:51:19.067Z",
+  "description": "Добавляет audit_key из key для сырых audit-сообщений server.",
+  "errors": null,
+  "id": "6b165767b4d04308af6f323e",
+  "modified_at": "2026-12-07T06:51:19.067Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"server: raw auditd key field\"\nwhen\n  to_string($message.source) == \"server\"\n  AND to_string($message.audit_raw_format) == \"syslog\"\n  AND has_field(\"key\")\nthen\n  set_field(\"audit_key\", to_string($message.key));\nend",
+  "title": "server: raw auditd key field"
+}

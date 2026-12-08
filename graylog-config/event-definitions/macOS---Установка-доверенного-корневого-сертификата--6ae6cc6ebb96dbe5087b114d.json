@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*security[ ]+(add-trusted-cert|trust-settings-import).*/ AND NOT columns_cmdline:/.*caddy-root.*/",
+    "query": "log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*security[ ]+(add-trusted-cert|trust-settings-import).*/ AND NOT columns_cmdline:/.*caddy-root.*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "high"
   ],
   "title": "macOS - Установка доверенного корневого сертификата",
-  "updated_at": "2026-11-11T13:28:29.706Z"
+  "updated_at": "2026-12-06T08:01:49.325Z"
 }

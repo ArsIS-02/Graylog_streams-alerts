@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND columns_cmdline:/.*(sfltool|osascript.*login item|System Events.*login item).*/",
+    "query": "name:es_process_events AND columns_cmdline:/.*(sfltool|osascript.*login item|System Events.*login item).*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -139,5 +139,5 @@
     "medium"
   ],
   "title": "macOS - Элемент входа через sfltool или osascript",
-  "updated_at": "2026-11-11T13:28:31.167Z"
+  "updated_at": "2026-12-06T08:01:50.217Z"
 }

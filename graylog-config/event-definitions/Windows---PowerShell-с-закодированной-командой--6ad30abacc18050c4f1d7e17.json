@@ -128,7 +128,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-04T05:59:45.901Z",
+  "matched_at": "2026-12-05T06:08:20.561Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -161,5 +161,5 @@
     "high"
   ],
   "title": "Windows - PowerShell с закодированной командой",
-  "updated_at": "2026-11-11T13:28:34.749Z"
+  "updated_at": "2026-12-06T08:30:43.093Z"
 }

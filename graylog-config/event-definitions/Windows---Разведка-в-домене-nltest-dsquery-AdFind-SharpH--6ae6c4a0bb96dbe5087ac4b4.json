@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND (win_image:/.*([nN][lL][tT][eE][sS][tT]|[dD][sS][qQ][uU][eE][rR][yY]|[aA][dD][fF][iI][nN][dD]|[sS][hH][aA][rR][pP][hH][oO][uU][nN][dD]|[bB][lL][oO][oO][dD][hH][oO][uU][nN][dD]|[lL][dD][iI][fF][dD][eE]|[cC][sS][vV][dD][eE]).*/ OR win_command_line:/.*(domain_trusts|dclist|[Gg]et-[Aa][Dd][A-Za-z]+).*/)",
+    "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND (win_image:/.*([nN][lL][tT][eE][sS][tT]|[dD][sS][qQ][uU][eE][rR][yY]|[aA][dD][fF][iI][nN][dD]|[sS][hH][aA][rR][pP][hH][oO][uU][nN][dD]|[bB][lL][oO][oO][dD][hH][oO][uU][nN][dD]|[lL][dD][iI][fF][dD][eE]|[cC][sS][vV][dD][eE]).*/ OR win_command_line:/.*(domain_trusts|dclist|[Gg]et-[Aa][Dd][A-Za-z]+).*/) AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe\" \\/c .*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "medium"
   ],
   "title": "Windows - Разведка в домене (nltest, dsquery, AdFind, SharpHound)",
-  "updated_at": "2026-11-11T13:28:44.369Z"
+  "updated_at": "2026-12-06T08:30:43.675Z"
 }

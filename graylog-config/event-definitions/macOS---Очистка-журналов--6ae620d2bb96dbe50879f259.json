@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND columns_cmdline:/.*(log erase|log config|rm .*(\\/var\\/log|diagnostics)|killall syslogd|truncate .*\\/var\\/log).*/",
+    "query": "name:es_process_events AND columns_cmdline:/.*(log erase|log config|rm .*(\\/var\\/log|diagnostics)|killall syslogd|truncate .*\\/var\\/log).*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -106,7 +106,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-11-27T10:48:53.113Z",
+  "matched_at": "2026-12-06T15:03:41.448Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -139,5 +139,5 @@
     "high"
   ],
   "title": "macOS - Очистка журналов",
-  "updated_at": "2026-11-11T13:28:24.959Z"
+  "updated_at": "2026-12-06T08:01:45.674Z"
 }

@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "key:susp_activity AND audit_type:SYSCALL AND NOT exe:(\"/usr/bin/netstat\" OR \"/usr/bin/curl\" OR \"/usr/bin/ssh\")",
+    "query": "key:susp_activity AND audit_type:SYSCALL AND NOT exe:(\"/usr/bin/netstat\" OR \"/usr/bin/curl\" OR \"/usr/bin/ssh\") AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -150,5 +150,5 @@
     "medium"
   ],
   "title": "LNX - Подозрительные утилиты (base64, nc, socat, scp)",
-  "updated_at": "2026-11-11T13:28:12.727Z"
+  "updated_at": "2026-12-06T08:30:46.125Z"
 }

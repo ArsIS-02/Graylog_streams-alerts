@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "audit_type:EXECVE AND a0:chmod AND a1:(\"u+s\" OR \"g+s\" OR 4755 OR 2755 OR 4777 OR 6755 OR 4750 OR 4711)",
+    "query": "audit_type:EXECVE AND a0:chmod AND a1:(\"u+s\" OR \"g+s\" OR 4755 OR 2755 OR 4777 OR 6755 OR 4750 OR 4711) AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "medium"
   ],
   "title": "LNX - Установка бита setuid или setgid (chmod u+s)",
-  "updated_at": "2026-11-11T13:28:14.646Z"
+  "updated_at": "2026-12-06T08:30:45.671Z"
 }

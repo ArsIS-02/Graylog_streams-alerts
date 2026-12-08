@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "audit_type:EXECVE AND a0:(insmod OR modprobe OR rmmod)",
+    "query": "audit_type:EXECVE AND a0:(insmod OR modprobe OR rmmod) AND NOT auid:4294967295 AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,5 +117,5 @@
     "medium"
   ],
   "title": "LNX - Загрузка или выгрузка модуля ядра (insmod, modprobe, rmmod)",
-  "updated_at": "2026-11-11T13:28:05.351Z"
+  "updated_at": "2026-12-06T08:30:46.558Z"
 }

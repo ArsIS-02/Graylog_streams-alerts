@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(dscl[ ]+[^ ]+[ ]+-create[ ]+\\/Users|sysadminctl.*-addUser|Hide500Users).*/",
+    "query": "log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(dscl[ ]+[^ ]+[ ]+-create[ ]+\\/Users|sysadminctl.*-addUser|Hide500Users).*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -84,7 +84,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-11-27T08:03:08.405Z",
+  "matched_at": "2026-12-06T03:19:12.049Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 3600000
@@ -117,5 +117,5 @@
     "high"
   ],
   "title": "macOS - Создана учётная запись (dscl, sysadminctl)",
-  "updated_at": "2026-11-11T13:28:29.146Z"
+  "updated_at": "2026-12-06T08:01:48.591Z"
 }

@@ -11,7 +11,7 @@
     "execute_every_ms": 60000,
     "filters": [],
     "group_by": [],
-    "query": "audit AND (insmod OR modprobe OR rmmod) AND NOT key:(kernel_modules OR kernel_modules_config) AND NOT (source:wazuh-homelab AND message:modprobe AND (auid:4294967295 OR message:\"auid=4294967295\"))",
+    "query": "audit AND (insmod OR modprobe OR rmmod) AND NOT key:(kernel_modules OR kernel_modules_config) AND NOT (source:wazuh-homelab AND message:modprobe AND (auid:4294967295 OR message:\"auid=4294967295\")) AND NOT message:\"nametype=DELETE\" AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 60000,
     "series": [],
@@ -38,7 +38,7 @@
   },
   "id": "6af0c55d61b983feab6a5664",
   "key_spec": [],
-  "matched_at": "2026-12-03T03:08:51.198Z",
+  "matched_at": "2026-12-05T07:18:04.037Z",
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 0
@@ -67,5 +67,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "AUDIT - Работа с модулями ядра",
-  "updated_at": "2026-11-20T02:07:55.391Z"
+  "updated_at": "2026-12-06T08:30:44.529Z"
 }

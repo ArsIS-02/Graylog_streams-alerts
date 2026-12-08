@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND message:(\"dump-keychain\" OR \"find-generic-password\" OR \"find-internet-password\" OR \"export-keychain\")",
+    "query": "name:es_process_events AND message:(\"dump-keychain\" OR \"find-generic-password\" OR \"find-internet-password\" OR \"export-keychain\") AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -123,7 +123,7 @@
   ],
   "priority": 3,
   "scheduler": null,
-  "state": "DISABLED",
+  "state": "ENABLED",
   "storage": [
     {
       "streams": [
@@ -139,5 +139,5 @@
     "high"
   ],
   "title": "macOS - Выгрузка паролей из Keychain",
-  "updated_at": "2026-11-11T09:53:51.784Z"
+  "updated_at": "2026-12-06T08:01:42.891Z"
 }
