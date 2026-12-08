@@ -459,28 +459,32 @@ OpenSearch теперь не стартует вовсе, а не пытаетс
 ## 20. `Document contains at least one immense term` в ошибках индексации
 
 **Симптом:** растёт счётчик failed indexing attempts (System → Overview → Indexer failures),
-в тексте ошибки `immense term in field="eventMessage"`, `columns` или `columns_cmdline` и
+в тексте ошибки `immense term in field="macos_eventMessage"`, `columns` или `columns_cmdline` и
 «longer than the max length 32766».
 
-**Причина:** значение поля с типом keyword не может быть длиннее 32766 байт. Бывает у `eventMessage`
+**Причина:** значение поля с типом keyword не может быть длиннее 32766 байт. Бывает у `macos_eventMessage`
 в unified log macOS и у полей osquery `columns` / `columns_cmdline`: иногда приходят целые
 простыни. Такой документ индекс отбрасывает целиком.
 
 **Решение:** обрезать значение правилом pipeline до отправки в индекс. Предел с запасом на
-UTF-8 (до 4 байт на символ): 6000 символов для `eventMessage` и 8000 для `columns` и
+UTF-8 (до 4 байт на символ): 6000 символов для `macos_eventMessage` и 8000 для `columns` и
 `columns_cmdline`. Правила оставляют пометки `eventMessage_truncated`, `columns_truncated` и
 `columns_cmdline_truncated`, чтобы обрезанные сообщения можно было найти:
 
 ```
 rule "macos: обрезать слишком длинный eventMessage"
 when
-  has_field("eventMessage")
-  AND length(to_string($message.eventMessage)) > 6000
+  has_field("macos_eventMessage")
+  AND length(to_string($message.macos_eventMessage)) > 6000
 then
-  set_field("eventMessage", abbreviate(to_string($message.eventMessage), 6000));
+  set_field("macos_eventMessage", abbreviate(to_string($message.macos_eventMessage), 6000));
   set_field("eventMessage_truncated", true);
 end
 ```
+
+Важно использовать именно имя `macos_eventMessage`: правило `macOS 01: parse Unified Log JSON`
+добавляет префикс `macos_` всем полям исходного JSON. До 08.12.2026 правило ошибочно проверяло
+непрефиксованное `eventMessage` и поэтому не срабатывало для Unified Log.
 
 Все три правила и порядок подключения лежат в [graylog/pipelines](../graylog/pipelines/README.md).
 `columns` и `columns_cmdline` обрабатываются в стадии 0, `eventMessage` — в **последней** стадии,

@@ -19,7 +19,7 @@
 | `lookup-trusted-hosts-flag.rule` | `homelab: пометить доверенные хосты` | Ставит `trusted_host=true`, если хост есть в Lookup Table (см. ниже) | отдельный pipeline `homelab: trusted hosts`, стадия 2, поток Collectors |
 | `macos-truncate-cmdline.rule` | `macos: обрезать слишком длинный cmdline` | Командная строка osquery длиннее 32766 байт отбрасывается индексом ([п. 20](../../docs/troubleshooting.md)) | `macOS Log Processing`, стадия 0 |
 | `macos-truncate-columns.rule` | `macos: обрезать слишком длинный columns` | То же для исходного поля `columns`; ставит `columns_truncated=true` ([п. 20](../../docs/troubleshooting.md)) | `macOS Log Processing`, стадия 0 |
-| `macos-truncate-eventmessage.rule` | `macos: обрезать слишком длинный eventMessage` | То же для `eventMessage` ([п. 20](../../docs/troubleshooting.md)) | `macOS Log Processing`, стадия 2, в конце |
+| `macos-truncate-eventmessage.rule` | `macos: обрезать слишком длинный eventMessage` | То же для `macos_eventMessage`, который создаёт парсер Unified Log; ставит `eventMessage_truncated=true` ([п. 20](../../docs/troubleshooting.md)) | `macOS Log Processing`, стадия 2, в конце |
 | `windows-preserve-process-creation-time.rule` | `Windows: Preserve hex ProcessCreationTime` | Сохраняет HEX FILETIME в `win_process_creation_time_hex` и убирает конфликт с date mapping ([п. 24](../../docs/troubleshooting.md)) | `Windows Logs`, стадия 0 |
 | `windows-convert-filetime-iso.rule` | `Windows: Convert hex FILETIME to ISO` | Добавляет ISO UTC и epoch ms, сохраняя исходный HEX ([п. 24](../../docs/troubleshooting.md)) | `Windows Logs`, стадия 1 |
 

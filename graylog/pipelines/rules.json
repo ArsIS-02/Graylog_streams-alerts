@@ -146,8 +146,8 @@
   },
   {
     "title": "macos: обрезать слишком длинный eventMessage",
-    "description": "Значение eventMessage длиннее 32766 байт отбрасывается индексом (immense term). Обрезаем до 6000 символов — запас на UTF-8.",
-    "source": "rule \"macos: обрезать слишком длинный eventMessage\"\nwhen\n  has_field(\"eventMessage\")\n  AND length(to_string($message.eventMessage)) > 6000\nthen\n  set_field(\"eventMessage\", abbreviate(to_string($message.eventMessage), 6000));\n  set_field(\"eventMessage_truncated\", true);\nend"
+    "description": "Значение macos_eventMessage длиннее 32766 байт отбрасывается индексом (immense term). Обрезаем до 6000 символов — запас на UTF-8.",
+    "source": "rule \"macos: обрезать слишком длинный eventMessage\"\nwhen\n  has_field(\"macos_eventMessage\")\n  AND length(to_string($message.macos_eventMessage)) > 6000\nthen\n  set_field(\"macos_eventMessage\", abbreviate(to_string($message.macos_eventMessage), 6000));\n  set_field(\"eventMessage_truncated\", true);\nend"
   },
   {
     "title": "trafficlens: ioc keenetic ban IP",

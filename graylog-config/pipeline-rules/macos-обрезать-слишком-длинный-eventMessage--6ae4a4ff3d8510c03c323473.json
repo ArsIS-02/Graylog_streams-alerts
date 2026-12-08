@@ -1,12 +1,12 @@
 {
   "_scope": "DEFAULT",
   "created_at": "2026-10-30T14:09:03.305Z",
-  "description": "Значение eventMessage длиннее 32766 байт отбрасывается индексом (immense term). Обрезаем до 6000 символов — запас на UTF-8.",
+  "description": "Значение macos_eventMessage длиннее 32766 байт отбрасывается индексом (immense term). Обрезаем до 6000 символов — запас на UTF-8.",
   "errors": null,
   "id": "6ae4a4ff3d8510c03c323473",
-  "modified_at": "2026-10-30T14:09:03.305Z",
+  "modified_at": "2026-12-08T05:28:26.791Z",
   "rule_builder": null,
   "simulator_message": null,
-  "source": "rule \"macos: обрезать слишком длинный eventMessage\"\nwhen\n  has_field(\"eventMessage\")\n  AND length(to_string($message.eventMessage)) > 6000\nthen\n  set_field(\"eventMessage\", abbreviate(to_string($message.eventMessage), 6000));\n  set_field(\"eventMessage_truncated\", true);\nend",
+  "source": "rule \"macos: обрезать слишком длинный eventMessage\"\nwhen\n  has_field(\"macos_eventMessage\")\n  AND length(to_string($message.macos_eventMessage)) > 6000\nthen\n  set_field(\"macos_eventMessage\", abbreviate(to_string($message.macos_eventMessage), 6000));\n  set_field(\"eventMessage_truncated\", true);\nend",
   "title": "macos: обрезать слишком длинный eventMessage"
 }
