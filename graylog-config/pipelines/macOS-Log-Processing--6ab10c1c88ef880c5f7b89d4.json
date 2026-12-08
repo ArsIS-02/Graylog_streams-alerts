@@ -5,8 +5,8 @@
   "errors": null,
   "has_deprecated_functions": null,
   "id": "6ab10c1c88ef880c5f7b89d4",
-  "modified_at": "2026-12-04T10:09:47.390Z",
-  "source": "pipeline \"macOS Log Processing\"\nstage 0 match either\nrule \"macOS 00: Fix traceID overflow\"\nrule \"macOS 01: parse Unified Log JSON\"\nrule \"macOS 02: parse shell history line\"\nrule \"macOS 01: Fix log_ts scientific notation\"\nrule \"macos: обрезать слишком длинный cmdline\"\nrule \"macos: обрезать слишком длинный columns\"\nstage 1 match either\nrule \"macOS 03: extract process name\"\nrule \"macOS 04: severity from messageType\"\nrule \"macOS 05: parse native timestamp\"\nrule \"macos: сброс macos_columns при гигантском cmdline\"\nstage 2 match either\nrule \"macOS 06: tag security-relevant\"\nrule \"macOS 07: route security events\"\nrule \"macOS 08: drop noisy fields\"\nrule \"macos: обрезать слишком длинный eventMessage\"\nend",
+  "modified_at": "2026-12-08T07:10:56.029Z",
+  "source": "pipeline \"macOS Log Processing\"\nstage 0 match either\nrule \"macOS 00: Fix traceID overflow\"\nrule \"macOS 01: parse Unified Log JSON\"\nrule \"macOS 02: parse shell history line\"\nrule \"macOS 01: Fix log_ts scientific notation\"\nrule \"macos: обрезать слишком длинный cmdline\"\nrule \"macos: обрезать слишком длинный columns\"\nstage 1 match either\nrule \"macOS 03: extract process name\"\nrule \"macOS 04: severity from messageType\"\nrule \"macOS 05: parse native timestamp\"\nrule \"macos: сброс macos_columns при гигантском cmdline\"\nstage 2 match either\nrule \"macOS 06: tag security-relevant\"\nrule \"macOS 07: route security events\"\nrule \"macOS 08: drop noisy fields\"\nrule \"macos: обрезать слишком длинный eventMessage\"\nrule \"macos: обрезать слишком длинный raw eventMessage\"\nend",
   "stages": [
     {
       "match": "EITHER",
@@ -36,7 +36,8 @@
         "macOS 06: tag security-relevant",
         "macOS 07: route security events",
         "macOS 08: drop noisy fields",
-        "macos: обрезать слишком длинный eventMessage"
+        "macos: обрезать слишком длинный eventMessage",
+        "macos: обрезать слишком длинный raw eventMessage"
       ],
       "stage": 2
     }

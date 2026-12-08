@@ -638,6 +638,53 @@
         },
         {
           "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10
+                },
+                "fields": [
+                  "source"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": "Message count",
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d3d3f4dc-ced0-46b0-b65d-981897c5d94b",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "range": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
             "column_limit": 15,
             "column_pivots": [
               {
@@ -714,53 +761,6 @@
           "filter": null,
           "filters": [],
           "id": "e3016dd4-6586-400c-a214-538a29d5a641",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": {
-            "range": 300,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": 10,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 10
-                },
-                "fields": [
-                  "source"
-                ],
-                "type": "values"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": "Message count",
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "pie",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "d3d3f4dc-ced0-46b0-b65d-981897c5d94b",
           "query": null,
           "stream_categories": [],
           "streams": [],
