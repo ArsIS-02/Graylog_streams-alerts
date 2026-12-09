@@ -543,7 +543,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "mac_bz_event_type:AsepInfo AND asep_file_age:<86400 AND NOT asep_file_path:\\/Library\\/LaunchDaemons\\/com.homelab.bzt* AND NOT asep_file_path:*\\/Library\\/LaunchAgents\\/sh.brew.beszel-agent.plist",
+      "query": "mac_bz_event_type:AsepInfo AND asep_file_age:<86400 AND NOT asep_file_path:*com.homelab.bzt* AND NOT asep_file_path:*sh.brew.beszel-agent.plist",
       "query_parameters": [],
       "filters": [],
       "streams": [
