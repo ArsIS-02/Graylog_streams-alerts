@@ -7251,7 +7251,7 @@
           "type": "aggregation-v1",
           "query": {
             "@type": "string",
-            "@value": "mac_bz_event_type:AsepInfo AND asep_file_age:<86400 AND NOT asep_file_path:*com.homelab.bzt*"
+            "@value": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\""
           },
           "query_parameters": [],
           "filters": [],

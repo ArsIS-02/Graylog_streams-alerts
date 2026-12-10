@@ -3,7 +3,17 @@
  "alert": true,
  "config": {
   "conditions": {
-   "expression": null
+   "expression": {
+    "expr": ">",
+    "left": {
+     "expr": "number-ref",
+     "ref": "count-"
+    },
+    "right": {
+     "expr": "number",
+     "value": 0.0
+    }
+   }
   },
   "cron_expression": null,
   "cron_timezone": null,
@@ -11,10 +21,16 @@
   "execute_every_ms": 300000,
   "filters": [],
   "group_by": [],
-  "query": "mac_bz_event_type:AsepInfo AND asep_file_age:<86400 AND NOT asep_file_path:*com.homelab.bzt* AND NOT asep_file_path:*sh.brew.beszel-agent.plist",
+  "query": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\"",
   "query_parameters": [],
   "search_within_ms": 300000,
-  "series": [],
+  "series": [
+   {
+    "field": null,
+    "id": "count-",
+    "type": "count"
+   }
+  ],
   "stream_categories": [],
   "streams": [
    "6ace5fc8f4876d4ecb1a556b"

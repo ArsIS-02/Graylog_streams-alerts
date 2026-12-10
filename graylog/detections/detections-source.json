@@ -4276,7 +4276,7 @@
    ],
    "state": "ENABLED",
    "description": "LaunchAgent/LaunchDaemon или другой элемент автозагрузки создан менее суток назад (кроме служб com.homelab.bzt-*). Классический способ закрепления.",
-   "query": "mac_bz_event_type:AsepInfo AND asep_file_age:<86400 AND NOT asep_file_path:*com.homelab.bzt* AND NOT asep_file_path:*sh.brew.beszel-agent.plist",
+   "query": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\"",
    "group_by": [],
    "condition": null,
    "aggregated": false,
