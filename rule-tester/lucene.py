@@ -9,6 +9,7 @@
 """
 import itertools
 import re
+import time
 
 try:  # Python 3.11+
     import re._parser as _sp
@@ -42,6 +43,25 @@ class Lit:
 
 _RANGE_PATTERN = r"([\[\{])\s*(-?(?:\d+(?:\.\d+)?|\.\d+)|\*)\s+TO\s+(-?(?:\d+(?:\.\d+)?|\.\d+)|\*)\s*([\]\}])"
 _RANGE_RE = re.compile(_RANGE_PATTERN, re.I)
+
+# Дата-диапазон Graylog/OpenSearch: [now-35m TO now], {now-1h TO now-5m] и т.п.
+_DATE_RANGE_RE = re.compile(
+    r"[\[\{]\s*now(?:-\d+[smhdw])?(?:\|\|\/[smhdw])?\s+TO\s+now(?:-\d+[smhdw])?(?:\|\|\/[smhdw])?\s*[\]\}]",
+    re.I)
+
+_DATE_OFFSET_RE = re.compile(r"now(?:-(\d+)([smhdw]))?", re.I)
+_DATE_UNIT_SECONDS = {"s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800}
+
+
+def _date_math_ts(expr, now=None):
+    """now[-N<unit>] → unix-время; N по умолчанию 0."""
+    if now is None:
+        now = time.time()
+    m = _DATE_OFFSET_RE.fullmatch(expr.strip())
+    if not m:
+        raise QueryError("некорректная дата-арифметика: %s" % expr)
+    n, unit = m.group(1), m.group(2)
+    return now - (int(n) * _DATE_UNIT_SECONDS[unit.lower()] if n else 0)
 
 
 def _range_parts(text):
@@ -197,12 +217,16 @@ class Parser:
             return Lit(field, "regex", "".join(buf))
         if c in "[{":
             m = _RANGE_RE.match(self.s, self.i)
-            if not m:
-                raise QueryError("поддерживаются числовые диапазоны вида [1 TO 5], {1 TO 5} и [3 TO *]")
-            text = m.group(0)
-            _range_parts(text)
-            self.i = m.end()
-            return Lit(field, "range", text)
+            if m:
+                text = m.group(0)
+                _range_parts(text)
+                self.i = m.end()
+                return Lit(field, "range", text)
+            dm = _DATE_RANGE_RE.match(self.s, self.i)
+            if dm:
+                self.i = dm.end()
+                return Lit(field, "daterange", dm.group(0))
+            raise QueryError("поддерживаются числовые диапазоны вида [1 TO 5], {1 TO 5} и [3 TO *]")
         txt, wild = self.bare(want_wild=True)
         self.suffix()
         if re.fullmatch(r"(<=|>=|<|>)-?\d+(\.\d+)?", txt):
@@ -293,6 +317,34 @@ def _wild_re(pat, flags=0):
     return re.compile("".join(out), flags | re.S)
 
 
+def _daterange_bounds(text):
+    """[now-35m TO now] → (lo_ts, hi_ts) unix-времени."""
+    m = re.match(r"[\[\{]\s*(.+?)\s+TO\s+(.+?)\s*[\]\}]", text)
+    if not m:
+        raise QueryError("некорректный дата-диапазон: %s" % text)
+    return _date_math_ts(m.group(1)), _date_math_ts(m.group(2))
+
+
+def _parse_ts(v):
+    """ISO-время/epoch → unix-время; None при неудаче."""
+    s = str(v).strip()
+    try:
+        f = float(s)
+        if f > 1e12:
+            f /= 1000.0
+        return f
+    except ValueError:
+        pass
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            import datetime
+            dt = datetime.datetime.strptime(s.replace("Z", "").split(".")[0], fmt)
+            return dt.replace(tzinfo=datetime.timezone.utc).timestamp()
+        except ValueError:
+            continue
+    return None
+
+
 def _py_regex(p):
     return re.compile(p, re.S)
 
@@ -301,6 +353,15 @@ def match_lit(lit, doc):
     vals = _vals(doc, lit.field)
     if lit.kind == "exists":
         return any(v != "" for v in vals)
+    if lit.kind == "daterange":
+        lo, hi = _daterange_bounds(lit.text)
+        parsed = [_parse_ts(v) for v in vals]
+        parsed = [ts for ts in parsed if ts is not None]
+        # без значений timestamp применять офлайн не можем — считаем совпадением,
+        # решающее слово за Graylog (run-queries/run-e2e)
+        if not parsed:
+            return True
+        return any(lo <= ts <= hi for ts in parsed)
     if lit.kind == "range":
         relative = re.fullmatch(r"(<=|>=|<|>)(.+)", lit.text)
         bracket = None if relative else _range_parts(lit.text)
@@ -441,6 +502,9 @@ def lit_example(lit):
         return regex_example(lit.text)
     if lit.kind == "exists":
         return "rt"
+    if lit.kind == "daterange":
+        import datetime
+        return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     if lit.kind == "range":
         m = re.fullmatch(r"(<=|>=|<|>)(.+)", lit.text)
         if m:
