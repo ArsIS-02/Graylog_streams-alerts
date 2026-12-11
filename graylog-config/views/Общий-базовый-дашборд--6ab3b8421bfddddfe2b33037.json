@@ -468,93 +468,6 @@
                   "limit": 15
                 },
                 "fields": [
-                  "streams"
-                ],
-                "type": "values"
-              }
-            ],
-            "event_annotation": false,
-            "formatting_settings": {
-              "chart_colors": [
-                {
-                  "chart_color": "#1a237e",
-                  "field_name": "6a3630b288b8df857cfde575"
-                },
-                {
-                  "chart_color": "#b71c1c",
-                  "field_name": "6a362d1b88b8df857cfdc963"
-                },
-                {
-                  "chart_color": "#6044a8",
-                  "field_name": "6a362fa188b8df857cfdd94e"
-                },
-                {
-                  "chart_color": "#f0f4c3",
-                  "field_name": "6a37eff6e24d85dd10885bca"
-                },
-                {
-                  "chart_color": "#c5cae9",
-                  "field_name": "6a36313088b8df857cfde88f"
-                }
-              ]
-            },
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [
-              {
-                "config": {
-                  "interval": {
-                    "scaling": 0.25,
-                    "type": "auto"
-                  }
-                },
-                "fields": [
-                  "timestamp"
-                ],
-                "type": "time"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": "Message count",
-                  "thresholds": []
-                },
-                "function": "sum(gl2_accounted_message_size)"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "stack"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "e3016dd4-6586-400c-a214-538a29d5a641",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": {
-            "range": 300,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": 15,
-            "column_pivots": [
-              {
-                "config": {
-                  "limit": 15
-                },
-                "fields": [
                   "gl2_source_node"
                 ],
                 "type": "values"
@@ -665,6 +578,93 @@
           "filter": null,
           "filters": [],
           "id": "7e6a1cb8-9aac-470d-9f74-19d274703b1d",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "range": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": 15,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 15
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": {
+              "chart_colors": [
+                {
+                  "chart_color": "#1a237e",
+                  "field_name": "6a3630b288b8df857cfde575"
+                },
+                {
+                  "chart_color": "#b71c1c",
+                  "field_name": "6a362d1b88b8df857cfdc963"
+                },
+                {
+                  "chart_color": "#6044a8",
+                  "field_name": "6a362fa188b8df857cfdd94e"
+                },
+                {
+                  "chart_color": "#f0f4c3",
+                  "field_name": "6a37eff6e24d85dd10885bca"
+                },
+                {
+                  "chart_color": "#c5cae9",
+                  "field_name": "6a36313088b8df857cfde88f"
+                }
+              ]
+            },
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 0.25,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": "Message count",
+                  "thresholds": []
+                },
+                "function": "sum(gl2_accounted_message_size)"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e3016dd4-6586-400c-a214-538a29d5a641",
           "query": null,
           "stream_categories": [],
           "streams": [],
