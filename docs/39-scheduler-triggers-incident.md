@@ -75,7 +75,14 @@
 - **«Сирота» ≠ «нет jobdef»**. Перед удалением триггера проверять, что
   jobdef действительно не связан с существующим event definition
   (связка `trigger → jobdef → event_definition`).
-- Установить `mongosh` (совместимую сборку) на redos-server — штатный
-  mongo-shell падает с SIGILL на этом CPU.
-- Остались 20 инертных jobdef от удалённых ранее правил — не мешают работе,
-  вычистить при ближайшем регламентном окне.
+
+## Закрытие хвостов (11.12.2026)
+
+- ✅ `tools/graylog_config_snapshot.py` захарднен (см. выше).
+- ✅ Установлен `mongosh` 2.14.4 (`/usr/local/bin/mongosh`) на redos-server —
+  штатный mongo-shell падает с SIGILL на этом CPU (AMD A10 PRO-7800B).
+- ✅ Вычищены 20 инертных jobdef от удалённых ранее правил вместе с их
+  триггерами (40 документов). Перед удалением — свежий бэкап
+  `~/backups/mongodump-scheduler-cleanup-20261211` + манифест
+  `DELETED-ORPHANS.txt`; после: сирот 0, все 269 живых правил с триггерами,
+  API `/api/events/definitions` → 200.
