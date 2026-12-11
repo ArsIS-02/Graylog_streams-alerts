@@ -78,7 +78,7 @@
   "key_spec": [
     "soc_canary_id"
   ],
-  "matched_at": "2026-12-09T17:14:44.553Z",
+  "matched_at": "2026-12-11T04:13:44.553Z",
   "notification_settings": {
     "backlog_size": 1,
     "grace_period_ms": 0

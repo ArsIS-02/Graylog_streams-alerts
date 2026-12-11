@@ -134,7 +134,7 @@
     "host",
     "path"
   ],
-  "matched_at": null,
+  "matched_at": "2026-12-11T16:14:07.323Z",
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 604800000
