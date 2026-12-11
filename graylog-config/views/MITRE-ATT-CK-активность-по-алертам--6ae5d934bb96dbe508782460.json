@@ -1,4 +1,5 @@
 {
+  "_scope": "DEFAULT",
   "created_at": "2026-10-31T12:04:04.026Z",
   "description": "Поля mitre_* добавлены в определения событий; соответствия в репозитории Graylog_streams-alerts",
   "favorite": false,
@@ -72,30 +73,34 @@
       "widgets": [
         {
           "config": {
-            "column_limit": null,
-            "column_pivots": [],
+            "column_limit": 10,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 10
+                },
+                "fields": [
+                  "fields.mitre_tactic"
+                ],
+                "type": "values"
+              }
+            ],
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": true,
-            "row_limit": 20,
+            "row_limit": null,
             "row_pivots": [
               {
                 "config": {
-                  "limit": 20
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
                 },
                 "fields": [
-                  "fields.mitre_technique"
+                  "timestamp"
                 ],
-                "type": "values"
-              },
-              {
-                "config": {
-                  "limit": 20
-                },
-                "fields": [
-                  "fields.host"
-                ],
-                "type": "values"
+                "type": "time"
               }
             ],
             "series": [
@@ -107,22 +112,20 @@
                 "function": "count()"
               }
             ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "count()",
-                "type": "series"
-              }
-            ],
+            "sort": [],
             "units": {},
-            "visualization": "table",
-            "visualization_config": null
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "33f05883-c3b7-4fb1-af1e-4e6fc2d448b2",
+          "id": "e1f45923-3ad9-4dd8-8595-7bc07017134a",
           "query": {
             "query_string": "_exists_:fields.mitre_technique",
             "type": "elasticsearch"
@@ -132,7 +135,7 @@
             "000000000000000000000002"
           ],
           "timerange": {
-            "range": 604800,
+            "range": 2592000,
             "type": "relative"
           },
           "type": "aggregation"
@@ -255,34 +258,30 @@
         },
         {
           "config": {
-            "column_limit": 10,
-            "column_pivots": [
-              {
-                "config": {
-                  "limit": 10
-                },
-                "fields": [
-                  "fields.mitre_tactic"
-                ],
-                "type": "values"
-              }
-            ],
+            "column_limit": null,
+            "column_pivots": [],
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": true,
-            "row_limit": null,
+            "row_limit": 20,
             "row_pivots": [
               {
                 "config": {
-                  "interval": {
-                    "scaling": 1.0,
-                    "type": "auto"
-                  }
+                  "limit": 20
                 },
                 "fields": [
-                  "timestamp"
+                  "fields.mitre_technique"
                 ],
-                "type": "time"
+                "type": "values"
+              },
+              {
+                "config": {
+                  "limit": 20
+                },
+                "fields": [
+                  "fields.host"
+                ],
+                "type": "values"
               }
             ],
             "series": [
@@ -294,20 +293,22 @@
                 "function": "count()"
               }
             ],
-            "sort": [],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
             "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "stack"
-            }
+            "visualization": "table",
+            "visualization_config": null
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "e1f45923-3ad9-4dd8-8595-7bc07017134a",
+          "id": "33f05883-c3b7-4fb1-af1e-4e6fc2d448b2",
           "query": {
             "query_string": "_exists_:fields.mitre_technique",
             "type": "elasticsearch"
@@ -317,7 +318,7 @@
             "000000000000000000000002"
           ],
           "timerange": {
-            "range": 2592000,
+            "range": 604800,
             "type": "relative"
           },
           "type": "aggregation"

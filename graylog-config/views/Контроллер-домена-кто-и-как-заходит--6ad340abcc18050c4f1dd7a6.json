@@ -1,4 +1,5 @@
 {
+  "_scope": "DEFAULT",
   "created_at": "2026-10-17T09:32:27.425Z",
   "description": "Доступ к контроллеру домена и активность процессов по Sysmon и журналу безопасности.",
   "favorite": false,
@@ -159,22 +160,35 @@
         },
         {
           "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": 15,
-            "row_pivots": [
+            "column_limit": 6,
+            "column_pivots": [
               {
                 "config": {
-                  "limit": 15,
+                  "limit": 6,
                   "skip_empty_values": true
                 },
                 "fields": [
-                  "winlogbeat_winlog_event_data_QueryName"
+                  "win_channel"
                 ],
                 "type": "values"
+              }
+            ],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
               }
             ],
             "series": [
@@ -186,28 +200,114 @@
                 "function": "count()"
               }
             ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "count()",
-                "type": "series"
-              }
-            ],
+            "sort": [],
             "units": {},
             "visualization": "bar",
             "visualization_config": {
               "axis_config": null,
               "axis_type": "linear",
-              "barmode": "group"
+              "barmode": "stack"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "69dc340a-ebaa-4632-90c7-b526a6f3dc12",
+          "id": "98a8f05e-982f-4217-93a0-9531983eeb9b",
           "query": {
-            "query_string": "win_event_id:22",
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "1678051e-6e55-44af-bf5f-0b9827c5287a",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "205cd9ac-e007-4e96-87ea-4efcd3f145f3",
+          "query": {
+            "query_string": "win_event_id:3",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -315,9 +415,118 @@
           "description": null,
           "filter": null,
           "filters": [],
+          "id": "d424c98b-6f83-4145-9765-824ab888ef30",
+          "query": {
+            "query_string": "win_event_id:4624",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
           "id": "1d65ecd0-aaa0-42d5-b325-8293fba9e4ce",
           "query": {
             "query_string": "win_event_id:1",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "winlogbeat_winlog_event_data_QueryName"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "69dc340a-ebaa-4632-90c7-b526a6f3dc12",
+          "query": {
+            "query_string": "win_event_id:22",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -375,214 +584,6 @@
           "filter": null,
           "filters": [],
           "id": "c5a259f3-210a-4099-8db9-012fd981081f",
-          "query": {
-            "query_string": "win_event_id:4624",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": 6,
-            "column_pivots": [
-              {
-                "config": {
-                  "limit": 6,
-                  "skip_empty_values": true
-                },
-                "fields": [
-                  "win_channel"
-                ],
-                "type": "values"
-              }
-            ],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [
-              {
-                "config": {
-                  "interval": {
-                    "scaling": 1.0,
-                    "type": "auto"
-                  }
-                },
-                "fields": [
-                  "timestamp"
-                ],
-                "type": "time"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "stack"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "98a8f05e-982f-4217-93a0-9531983eeb9b",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "205cd9ac-e007-4e96-87ea-4efcd3f145f3",
-          "query": {
-            "query_string": "win_event_id:3",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "1678051e-6e55-44af-bf5f-0b9827c5287a",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "d424c98b-6f83-4145-9765-824ab888ef30",
           "query": {
             "query_string": "win_event_id:4624",
             "type": "elasticsearch"

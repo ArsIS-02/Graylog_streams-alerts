@@ -128,7 +128,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": null,
+  "matched_at": "2026-12-10T06:44:08.023Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000

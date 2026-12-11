@@ -4,6 +4,7 @@
     "parent_id": "6a363ac9545f46c584f95ef0",
     "source": "USER_DEFINED"
   },
+  "_scope": "DEFAULT",
   "created_at": "2026-06-20T06:57:22.182Z",
   "description": "",
   "favorite": false,
@@ -52,6 +53,41 @@
         ]
       },
       "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "subsystem",
+              "log_type",
+              "log_file_path",
+              "processImagePath",
+              "processID",
+              "userID"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "af240d7a-bded-43bb-a6cc-33dbcd05c83b",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
         {
           "config": {
             "column_limit": null,
@@ -111,41 +147,6 @@
           "streams": [],
           "timerange": null,
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "subsystem",
-              "log_type",
-              "log_file_path",
-              "processImagePath",
-              "processID",
-              "userID"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "af240d7a-bded-43bb-a6cc-33dbcd05c83b",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": null,
-          "type": "messages"
         }
       ]
     }

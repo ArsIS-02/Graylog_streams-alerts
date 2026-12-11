@@ -8,7 +8,7 @@
     "cron_expression": null,
     "cron_timezone": null,
     "event_limit": 100,
-    "execute_every_ms": 300000,
+    "execute_every_ms": 900000,
     "filters": [],
     "group_by": [],
     "query": "mac_bz_event_type:NetworkHostsFileInfo AND inventory_task_name:\"LineInFileFound - Hosts Inventory\" AND NOT file_match:(\"192.168.1.1 keenetic-7625 keenetic\" OR \"192.168.1.137 redos-server.monitoring.test redos-server\" OR \"192.168.1.148 redos-raspi.monitoring.test redos-raspi\" OR \"192.168.1.210 homelab.monitoring.test homelab\" OR \"192.168.1.254 DC.arsentyev.local\" OR \"192.168.1.3 MacMiniM2\" OR \"192.168.1.37 wazuh-homelab.monitoring.test wazuh-homelab\" OR \"192.168.1.50 server.monitoring.test server\" OR \"192.168.1.56 homeserver.monitoring.test homeserver\" OR \"::1             localhost\" OR \"192.168.1.117 wazuh.monitoring.test wazuh\" OR \"192.168.1.55 redosrp16 redosrp16.monitoring.test\" OR \"127.0.0.1\tlocalhost\" OR \"192.168.1.5 MacBookPro-M4Pro\" OR \"255.255.255.255\tbroadcasthost\" OR \"127.0.0.1       localhost\" OR \"127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4\" OR \"172.16.6.2 MacBookPro\" OR \"192.168.1.145 RedOS-Workstation\" OR \"192.168.1.146 RedOS-Workstation\" OR \"192.168.1.149 redos-raspi.monitoring.test\" OR \"255.255.255.255 broadcasthost\" OR \"::1         localhost localhost.localdomain localhost6 localhost6.localdomain6\" OR \"192.168.1.117 wazuh wazuh.monitoring.test\" OR \"192.168.1.55 RedOSRP16 RedOSRP16.monitoring.test\" OR 192.168.1.137\\ *.apps.monitoring.test OR \"192.168.1.3 macminim2\" OR \"172.16.6.2    MacBookPro\" OR \"192.168.1.149 redos-raspi.monitoring.test redos-raspi\" OR \"127.0.0.1   localhost\" OR \"::1         localhost\" OR \"192.168.1.147 W11-Desktop\" OR \"192.168.1.55    redosrp16.monitoring.test redosrp16\" OR \"192.168.1.5 macbookpro-m4pro\" OR \"192.168.1.145 RedOS-Workstation redos-workstation\" OR \"192.168.1.55 redosrp16.monitoring.test redosrp16\" OR \"192.168.1.254 DC.arsentyev.local dc\" OR \"172.16.6.2    MacBookPro macbookpro\" OR \"192.168.1.147 W11-Desktop w11-desktop\")",
@@ -96,7 +96,7 @@
     "host",
     "entry"
   ],
-  "matched_at": "2026-12-07T22:01:27.356Z",
+  "matched_at": "2026-12-10T22:02:03.144Z",
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 604800000

@@ -8,7 +8,7 @@
     "cron_expression": null,
     "cron_timezone": null,
     "event_limit": 100,
-    "execute_every_ms": 300000,
+    "execute_every_ms": 900000,
     "filters": [],
     "group_by": [],
     "query": "mac_bz_event_type:ProcessInfo AND proc_file_path:(\\/tmp\\/* OR \\/private\\/tmp\\/* OR \\/Users\\/Shared\\/* OR \\/private\\/var\\/tmp\\/*) AND NOT proc_file_path:(\\/tmp\\/bzt.* OR \\/private\\/tmp\\/bzt.* OR \\/tmp\\/bz_triage_tmp_* OR \\/private\\/tmp\\/bz_triage_tmp_* OR \\/tmp\\/bun-node-* OR \\/private\\/tmp\\/bun-node-*)",

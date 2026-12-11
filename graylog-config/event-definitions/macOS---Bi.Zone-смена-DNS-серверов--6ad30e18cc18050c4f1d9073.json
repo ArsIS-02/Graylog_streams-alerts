@@ -8,7 +8,7 @@
     "cron_expression": null,
     "cron_timezone": null,
     "event_limit": 100,
-    "execute_every_ms": 300000,
+    "execute_every_ms": 900000,
     "filters": [],
     "group_by": [],
     "query": "inventory_task_name:\"LineInFileFound - Resolv Inventory\" AND file_match:nameserver* AND NOT file_match:(\"nameserver 192.168.1.1\" OR \"nameserver 8.8.8.8\" OR \"nameserver 1.1.1.1\" OR \"nameserver 208.67.220.220\" OR \"nameserver 208.67.222.222\" OR \"nameserver 9.9.9.9\")",

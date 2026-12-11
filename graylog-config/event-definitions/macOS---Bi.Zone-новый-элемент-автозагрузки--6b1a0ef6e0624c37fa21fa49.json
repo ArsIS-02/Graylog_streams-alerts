@@ -1,172 +1,172 @@
 {
- "_scope": "DEFAULT",
- "alert": true,
- "config": {
-  "conditions": {
-   "expression": {
-    "expr": ">",
-    "left": {
-     "expr": "number-ref",
-     "ref": "count-"
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-"
+        },
+        "right": {
+          "expr": "number",
+          "value": 0.0
+        }
+      }
     },
-    "right": {
-     "expr": "number",
-     "value": 0.0
-    }
-   }
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\"",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6ace5fc8f4876d4ecb1a556b"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
   },
-  "cron_expression": null,
-  "cron_timezone": null,
-  "event_limit": 100,
-  "execute_every_ms": 300000,
-  "filters": [],
-  "group_by": [],
-  "query": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\"",
-  "query_parameters": [],
-  "search_within_ms": 300000,
-  "series": [
-   {
-    "field": null,
-    "id": "count-",
-    "type": "count"
-   }
+  "description": "LaunchAgent/LaunchDaemon или другой элемент автозагрузки создан менее суток назад (кроме служб com.homelab.bzt-*). Классический способ закрепления.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техники: T1543.004 Launch Daemon; T1543.001 Launch Agent.",
+  "field_spec": {
+    "created": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.file_crtime}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "md5": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.file_md5}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Persistence",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1543.004 Launch Daemon",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1543.004, T1543.001",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "path": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.asep_file_path}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "signature": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.file_sig_status}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6b1a0ef6e0624c37fa21fa49",
+  "key_spec": [
+    "host",
+    "path"
   ],
-  "stream_categories": [],
-  "streams": [
-   "6ace5fc8f4876d4ecb1a556b"
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 3,
+    "grace_period_ms": 604800000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4bf7a68bf21dfabbaa3b",
+      "notification_parameters": null
+    }
   ],
-  "type": "aggregation-v1",
-  "use_cron_scheduling": false
- },
- "description": "LaunchAgent/LaunchDaemon или другой элемент автозагрузки создан менее суток назад (кроме служб com.homelab.bzt-*). Классический способ закрепления.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техники: T1543.004 Launch Daemon; T1543.001 Launch Agent.",
- "field_spec": {
-  "created": {
-   "data_type": "string",
-   "providers": [
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
     {
-     "exclude_empty_fields": true,
-     "require_values": false,
-     "template": "${source.file_crtime}",
-     "type": "template-v1"
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
     }
-   ]
-  },
-  "host": {
-   "data_type": "string",
-   "providers": [
-    {
-     "exclude_empty_fields": true,
-     "require_values": false,
-     "template": "${source.source}",
-     "type": "template-v1"
-    }
-   ]
-  },
-  "md5": {
-   "data_type": "string",
-   "providers": [
-    {
-     "exclude_empty_fields": true,
-     "require_values": false,
-     "template": "${source.file_md5}",
-     "type": "template-v1"
-    }
-   ]
-  },
-  "mitre_tactic": {
-   "data_type": "string",
-   "providers": [
-    {
-     "exclude_empty_fields": false,
-     "require_values": false,
-     "template": "Persistence",
-     "type": "template-v1"
-    }
-   ]
-  },
-  "mitre_technique": {
-   "data_type": "string",
-   "providers": [
-    {
-     "exclude_empty_fields": false,
-     "require_values": false,
-     "template": "T1543.004 Launch Daemon",
-     "type": "template-v1"
-    }
-   ]
-  },
-  "mitre_techniques": {
-   "data_type": "string",
-   "providers": [
-    {
-     "exclude_empty_fields": false,
-     "require_values": false,
-     "template": "T1543.004, T1543.001",
-     "type": "template-v1"
-    }
-   ]
-  },
-  "path": {
-   "data_type": "string",
-   "providers": [
-    {
-     "exclude_empty_fields": true,
-     "require_values": false,
-     "template": "${source.asep_file_path}",
-     "type": "template-v1"
-    }
-   ]
-  },
-  "signature": {
-   "data_type": "string",
-   "providers": [
-    {
-     "exclude_empty_fields": true,
-     "require_values": false,
-     "template": "${source.file_sig_status}",
-     "type": "template-v1"
-    }
-   ]
-  }
- },
- "id": "6ad30e17cc18050c4f1d903d",
- "key_spec": [
-  "host",
-  "path"
- ],
- "matched_at": null,
- "notification_settings": {
-  "backlog_size": 3,
-  "grace_period_ms": 604800000
- },
- "notifications": [
-  {
-   "notification_id": "6af1cf9b61b983feab6b8a3a",
-   "notification_parameters": null
-  },
-  {
-   "notification_id": "6ace4bf7a68bf21dfabbaa3b",
-   "notification_parameters": null
-  }
- ],
- "priority": 2,
- "scheduler": null,
- "state": "ENABLED",
- "storage": [
-  {
-   "streams": [
-    "000000000000000000000002"
-   ],
-   "type": "persist-to-streams-v1"
-  }
- ],
- "tactics_techniques": [],
- "tags": [
-  "detection",
-  "macos",
-  "bizone",
-  "medium"
- ],
- "title": "macOS - Bi.Zone: новый элемент автозагрузки",
- "updated_at": "2026-12-04T09:33:40.696Z"
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "macos",
+    "bizone",
+    "medium"
+  ],
+  "title": "macOS - Bi.Zone: новый элемент автозагрузки",
+  "updated_at": "2026-12-10T02:53:45.920Z"
 }

@@ -8,6 +8,8 @@
   },
   "default": false,
   "description": "Логи Windows: winlogbeat/Sysmon",
+  "dynamic_mapping_disabled": null,
+  "field_limit": null,
   "field_restrictions": null,
   "field_type_profile": null,
   "field_type_refresh_interval": 5000,
@@ -17,6 +19,7 @@
   "index_optimization_max_num_segments": 1,
   "index_prefix": "windows",
   "index_template_type": null,
+  "kept_fields_count": null,
   "replicas": 0,
   "retention_strategy": {
     "max_number_of_indices": 20,

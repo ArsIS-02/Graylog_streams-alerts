@@ -1,4 +1,5 @@
 {
+  "_scope": "DEFAULT",
   "created_at": "2026-10-21T11:51:48.644Z",
   "description": "",
   "favorite": false,
@@ -234,46 +235,6 @@
         },
         {
           "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "priority",
-              "source",
-              "event_definition_id",
-              "message"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "2b005ecb-8c37-4457-8674-a33d83ce5ef1",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "000000000000000000000002"
-          ],
-          "timerange": {
-            "from": 604800,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -313,6 +274,46 @@
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "priority",
+              "source",
+              "event_definition_id",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "2b005ecb-8c37-4457-8674-a33d83ce5ef1",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "messages"
         },
         {
           "config": {

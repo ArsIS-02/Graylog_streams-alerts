@@ -4,6 +4,7 @@
     "parent_id": "6a3631a8105a5558e56d0c9f",
     "source": "USER_DEFINED"
   },
+  "_scope": "DEFAULT",
   "created_at": "2026-06-20T06:22:32.427Z",
   "description": "",
   "favorite": false,
@@ -52,6 +53,45 @@
         ]
       },
       "widgets": [
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "auid",
+              "syscall",
+              "success",
+              "tty",
+              "comm",
+              "exe",
+              "key",
+              "pid",
+              "ppid",
+              "ses"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "827517a8-d53c-4861-8847-0cc71c2dc15b",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
         {
           "config": {
             "column_limit": null,
@@ -111,45 +151,6 @@
           "streams": [],
           "timerange": null,
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "auid",
-              "syscall",
-              "success",
-              "tty",
-              "comm",
-              "exe",
-              "key",
-              "pid",
-              "ppid",
-              "ses"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "827517a8-d53c-4861-8847-0cc71c2dc15b",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": null,
-          "type": "messages"
         }
       ]
     }

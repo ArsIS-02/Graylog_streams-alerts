@@ -8,7 +8,7 @@
     "cron_expression": null,
     "cron_timezone": null,
     "event_limit": 100,
-    "execute_every_ms": 300000,
+    "execute_every_ms": 900000,
     "filters": [],
     "group_by": [],
     "query": "mac_bz_event_type:SudoersInfo AND NOT sudoers_rule:(\"%admin ALL = (ALL) ALL\" OR \"logatlas-collect ALL=(root) NOPASSWD: /usr/local/libexec/logatlas/collect.sh\" OR \"root ALL = (ALL) ALL\")",

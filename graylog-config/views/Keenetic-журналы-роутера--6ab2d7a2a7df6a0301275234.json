@@ -1,4 +1,5 @@
 {
+  "_scope": "DEFAULT",
   "created_at": "2026-09-22T19:07:43.489Z",
   "description": "Подробные журналы Keenetic (поток Syslog Logs). Сводные цифры — на дашборде «Сеть глазами Keenetic».",
   "favorite": false,
@@ -100,128 +101,38 @@
       "widgets": [
         {
           "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "facility",
-              "level",
-              "message"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
-          "query": {
-            "query_string": "message:\"dropbear\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "range": 0,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "level",
-              "message"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "db830b59-781a-4649-ba03-157e96003272",
-          "query": {
-            "query_string": "message:\"WifiMonitor\" AND message:(\"deauthenticated\" OR \"authenticated\")",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "range": 0,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
-            "row_limit": 15,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 15,
-                  "skip_empty_values": true
-                },
-                "fields": [
-                  "kn_conflict_ip"
-                ],
-                "type": "values"
-              }
-            ],
+            "row_limit": null,
+            "row_pivots": [],
             "series": [
               {
                 "config": {
                   "name": null,
                   "thresholds": []
                 },
-                "function": "count(source)"
+                "function": "count()"
               }
             ],
             "sort": [],
             "units": {},
-            "visualization": "bar",
+            "visualization": "numeric",
             "visualization_config": {
-              "axis_config": {},
-              "axis_type": "linear",
-              "barmode": "group"
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "66f8a58d-b8a0-4640-a539-86087c44714d",
+          "id": "329a6508-ce00-4818-a203-46a4229618e1",
           "query": {
-            "query_string": "",
+            "query_string": "message:\"network conflict\"",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -229,7 +140,7 @@
             "6a36313088b8df857cfde88f"
           ],
           "timerange": {
-            "from": 3600,
+            "from": 300,
             "type": "relative"
           },
           "type": "aggregation"
@@ -293,6 +204,45 @@
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "level",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "db830b59-781a-4649-ba03-157e96003272",
+          "query": {
+            "query_string": "message:\"WifiMonitor\" AND message:(\"deauthenticated\" OR \"authenticated\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "range": 0,
+            "type": "relative"
+          },
+          "type": "messages"
         },
         {
           "config": {
@@ -380,33 +330,44 @@
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "kn_conflict_ip"
+                ],
+                "type": "values"
+              }
+            ],
             "series": [
               {
                 "config": {
                   "name": null,
                   "thresholds": []
                 },
-                "function": "count()"
+                "function": "count(source)"
               }
             ],
             "sort": [],
             "units": {},
-            "visualization": "numeric",
+            "visualization": "bar",
             "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
+              "axis_config": {},
+              "axis_type": "linear",
+              "barmode": "group"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "329a6508-ce00-4818-a203-46a4229618e1",
+          "id": "66f8a58d-b8a0-4640-a539-86087c44714d",
           "query": {
-            "query_string": "message:\"network conflict\"",
+            "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -414,10 +375,50 @@
             "6a36313088b8df857cfde88f"
           ],
           "timerange": {
-            "from": 300,
+            "from": 3600,
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "facility",
+              "level",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
+          "query": {
+            "query_string": "message:\"dropbear\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "range": 0,
+            "type": "relative"
+          },
+          "type": "messages"
         }
       ]
     }

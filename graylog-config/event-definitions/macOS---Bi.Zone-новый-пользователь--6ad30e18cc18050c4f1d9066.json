@@ -8,7 +8,7 @@
     "cron_expression": null,
     "cron_timezone": null,
     "event_limit": 100,
-    "execute_every_ms": 300000,
+    "execute_every_ms": 900000,
     "filters": [],
     "group_by": [],
     "query": "mac_bz_event_type:UserInfo AND usr_tgt_id:>=500 AND NOT mac_bz_user:(\"igor\" OR \"logatlas-collect\" OR \"nobody\")",

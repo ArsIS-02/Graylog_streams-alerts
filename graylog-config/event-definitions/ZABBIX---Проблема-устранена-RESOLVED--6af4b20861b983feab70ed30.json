@@ -201,7 +201,7 @@
   "key_spec": [
     "zabbix_event_id"
   ],
-  "matched_at": "2026-12-08T16:13:56.712Z",
+  "matched_at": "2026-12-11T02:03:56.712Z",
   "notification_settings": {
     "backlog_size": 1,
     "grace_period_ms": 0

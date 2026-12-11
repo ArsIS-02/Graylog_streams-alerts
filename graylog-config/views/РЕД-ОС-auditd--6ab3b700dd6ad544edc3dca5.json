@@ -4,6 +4,7 @@
     "parent_id": "6ab183ba91853c58dff6608b",
     "source": "USER_DEFINED"
   },
+  "_scope": "DEFAULT",
   "created_at": "2026-09-21T19:21:21.425Z",
   "description": "Данные auditd с хостов РЕД ОС (поток RedOS auditd Logs), обработанные Python-декодером.",
   "favorite": false,
@@ -166,6 +167,152 @@
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15
+                },
+                "fields": [
+                  "syslog_hostname"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "syslog_hostname",
+                "type": "pivot"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "4c58a687-3fb3-40da-b626-a54260f4e449",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "audit_type",
+              "ses",
+              "comm",
+              "pid",
+              "exe",
+              "msg"
+            ],
+            "show_message_row": true,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "caefbd25-5a45-4f70-841c-66ff91c1fe44",
+          "query": {
+            "query_string": "audit_type:(\"SERVICE_START\" OR \"SERVICE_STOP\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "audit_type",
+              "uid",
+              "auid",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "7f0382bd-a426-4209-b8b4-bb27c4dd14de",
+          "query": {
+            "query_string": "audit_type:(\"USER_START\" OR \"USER_END\" OR \"USER_LOGIN\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
             "row_limit": null,
             "row_pivots": [],
             "series": [
@@ -190,9 +337,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "99ef4af0-024d-426f-8e73-dc9b2c5a13d7",
+          "id": "51c8fffa-4a76-41b9-b999-11ada73259b2",
           "query": {
-            "query_string": "",
+            "query_string": "audit_type:\"EXECVE\"",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -239,6 +386,65 @@
           "id": "59192d0a-a369-4f75-a6ae-b295ae78d40e",
           "query": {
             "query_string": "audit_type:(\"USER_START\" OR \"USER_END\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "line",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "linear",
+              "interpolation": "linear"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d3f9a481-7dbd-46bf-b1a4-cc4baebd5442",
+          "query": {
+            "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -328,109 +534,7 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "51c8fffa-4a76-41b9-b999-11ada73259b2",
-          "query": {
-            "query_string": "audit_type:\"EXECVE\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "audit_type",
-              "ses",
-              "comm",
-              "pid",
-              "exe",
-              "msg"
-            ],
-            "show_message_row": true,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "caefbd25-5a45-4f70-841c-66ff91c1fe44",
-          "query": {
-            "query_string": "audit_type:(\"SERVICE_START\" OR \"SERVICE_STOP\")",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [
-              {
-                "config": {
-                  "interval": {
-                    "scaling": 1.0,
-                    "type": "auto"
-                  }
-                },
-                "fields": [
-                  "timestamp"
-                ],
-                "type": "time"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "line",
-            "visualization_config": {
-              "axis_config": {},
-              "axis_type": "linear",
-              "interpolation": "linear"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "d3f9a481-7dbd-46bf-b1a4-cc4baebd5442",
+          "id": "99ef4af0-024d-426f-8e73-dc9b2c5a13d7",
           "query": {
             "query_string": "",
             "type": "elasticsearch"
@@ -444,47 +548,6 @@
             "type": "relative"
           },
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "audit_type",
-              "uid",
-              "auid",
-              "message"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "7f0382bd-a426-4209-b8b4-bb27c4dd14de",
-          "query": {
-            "query_string": "audit_type:(\"USER_START\" OR \"USER_END\" OR \"USER_LOGIN\")",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "messages"
         },
         {
           "config": {
@@ -534,6 +597,21 @@
         },
         {
           "config": {
+            "text": " **Security Deep Dive (Детали безопасности)**\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ae2add36-d75b-41ba-8c39-e2409ef282ab",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "text"
+        },
+        {
+          "config": {
             "decorators": [],
             "fields": [
               "timestamp",
@@ -572,83 +650,6 @@
             "type": "relative"
           },
           "type": "messages"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": 15,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 15
-                },
-                "fields": [
-                  "syslog_hostname"
-                ],
-                "type": "values"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "syslog_hostname",
-                "type": "pivot"
-              }
-            ],
-            "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": {},
-              "axis_type": "linear",
-              "barmode": "group"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "4c58a687-3fb3-40da-b626-a54260f4e449",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "text": " **Security Deep Dive (Детали безопасности)**\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "ae2add36-d75b-41ba-8c39-e2409ef282ab",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": null,
-          "type": "text"
         },
         {
           "config": {

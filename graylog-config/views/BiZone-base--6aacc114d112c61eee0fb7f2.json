@@ -4,6 +4,7 @@
     "parent_id": "6aacc0a1d112c61eee0fb7ee",
     "source": "USER_DEFINED"
   },
+  "_scope": "DEFAULT",
   "created_at": "2026-09-18T04:40:01.919Z",
   "description": "",
   "favorite": false,
@@ -50,36 +51,6 @@
         ]
       },
       "widgets": [
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "SystemHostname",
-              "source"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "64dd9d1b-3ef5-4eef-b9c5-8b1a12f6fa6d",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": null,
-          "type": "messages"
-        },
         {
           "config": {
             "column_limit": null,
@@ -139,6 +110,36 @@
           "streams": [],
           "timerange": null,
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "SystemHostname",
+              "source"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "64dd9d1b-3ef5-4eef-b9c5-8b1a12f6fa6d",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
         }
       ]
     }
