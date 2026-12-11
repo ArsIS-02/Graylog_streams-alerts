@@ -94,21 +94,41 @@ def dump(kind: str, items: list) -> int:
 
 
 def main() -> None:
-    stats = {}
-    stats["streams"] = dump("streams", api("/api/streams").get("streams", []))
-    stats["pipeline-rules"] = dump("pipeline-rules", api("/api/system/pipelines/rule"))
-    stats["pipelines"] = dump("pipelines", api("/api/system/pipelines/pipeline"))
-    stats["pipeline-connections"] = dump("pipeline-connections", api("/api/system/pipelines/connections"))
-    stats["event-definitions"] = dump("event-definitions", paged("/api/events/definitions", "event_definitions"))
-    stats["event-notifications"] = dump("event-notifications", paged("/api/events/notifications", "notifications"))
-    stats["lookup-tables"] = dump("lookup-tables", api("/api/system/lookup/tables?per_page=200").get("lookup_tables", []))
-    stats["lookup-adapters"] = dump("lookup-adapters", api("/api/system/lookup/adapters?per_page=200").get("data_adapters", []))
-    stats["lookup-caches"] = dump("lookup-caches", api("/api/system/lookup/caches?per_page=200").get("caches", []))
-    stats["views"] = dump("views", paged("/api/views", "views"))
-    stats["index-sets"] = dump("index-sets", api("/api/system/indices/index_sets?skip_default_index_set=false").get("index_sets", []))
-    stats["inputs"] = dump("inputs", api("/api/system/inputs").get("inputs", []))
+    """Выгрузить все разделы; сбой одного endpoint'а не должен валить джобу.
+
+    Инцидент 10.12.2026: 500 на /api/events/definitions (NPE после чистки
+    триггеров планировщика) ронял весь снапшот, хотя остальные 11 разделов
+    были доступны. Теперь ошибка фиксируется, раздел пропускается, а джоба
+    завершается кодом 1 со сводкой — снапшот частичный, но сохранён.
+    """
+    steps = [
+        ("streams", lambda: api("/api/streams").get("streams", [])),
+        ("pipeline-rules", lambda: api("/api/system/pipelines/rule")),
+        ("pipelines", lambda: api("/api/system/pipelines/pipeline")),
+        ("pipeline-connections", lambda: api("/api/system/pipelines/connections")),
+        ("event-definitions", lambda: paged("/api/events/definitions", "event_definitions")),
+        ("event-notifications", lambda: paged("/api/events/notifications", "notifications")),
+        ("lookup-tables", lambda: api("/api/system/lookup/tables?per_page=200").get("lookup_tables", [])),
+        ("lookup-adapters", lambda: api("/api/system/lookup/adapters?per_page=200").get("data_adapters", [])),
+        ("lookup-caches", lambda: api("/api/system/lookup/caches?per_page=200").get("caches", [])),
+        ("views", lambda: paged("/api/views", "views")),
+        ("index-sets", lambda: api("/api/system/indices/index_sets?skip_default_index_set=false").get("index_sets", [])),
+        ("inputs", lambda: api("/api/system/inputs").get("inputs", [])),
+    ]
+    stats, errors = {}, {}
+    for kind, load in steps:
+        try:
+            stats[kind] = dump(kind, load())
+        except Exception as e:  # noqa: BLE001 - снапшот обязан дойти до конца
+            errors[kind] = f"{type(e).__name__}: {e}"
     for kind, (n, removed) in stats.items():
         print(f"{kind:22} выгружено: {n:4}  удалено устаревших: {removed}")
+    if errors:
+        print("\nОШИБКИ endpoint'ов (разделы пропущены):")
+        for kind, err in errors.items():
+            print(f"  {kind:22} {err}")
+        print("снапшот ->", OUT, "(ЧАСТИЧНЫЙ)")
+        sys.exit(1)
     print("снапшот ->", OUT)
 
 
