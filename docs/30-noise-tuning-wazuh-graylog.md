@@ -267,6 +267,32 @@ systemctl restart wazuh-agent
 После отката повторно проверить `systemctl is-active wazuh-agent`, соединение с менеджером,
 `auditctl -s`, контрольные audit-события и их поступление в Graylog.
 
+## Исключение ansible-прогонов HomeRepo (12.12.2026)
+
+Ночные запуски плейбуков HomeRepo поднимали две группы алертов: Wazuh 17101
+«Вход реального пользователя ночью» (92 алерта за сутки — SSH-входы служебной
+учётки `homerepo-ansible` с redosrp16) и правила Graylog «LNX - Изменение прав
+доступа (chmod)» / «LNX - Использование sudo» (ansible ставит права и вызывает
+sudo на каждом хосте).
+
+Что сделано:
+
+| Где | Изменение | Эффект |
+|---|---|---|
+| Wazuh, `local_rules.xml` | правило 199015, уровень 3: `if_sid 17101` + `<user>homerepo-ansible</user>` | ночные входы ansible видны в Wazuh (уровень 3), но не уходят в Graylog/IRIS |
+| Graylog, «LNX - Изменение прав доступа (chmod)» | `AND NOT ((source:homelab AND auid:1002) OR (source:redosrp16 AND auid:1003) OR (source:server AND auid:1003) OR (source:redos-raspi AND auid:1003) OR (source:redos-server AND auid:1004) OR (source:homeserver AND auid:1005) OR (source:wazuh AND auid:1005) OR (source:wazuh-homelab AND auid:1005))` | chmod от ansible не алертит |
+| Graylog, «LNX - Использование sudo» | те же пары по полю `uid` | sudo от ansible не алертит |
+
+Почему пары «хост:uid», а не голый uid: uid учётки `homerepo-ansible` различается
+по хостам (1002–1005), и те же номера заняты другими локальными пользователями
+(`sec_fw-admin`, `ansible`, `ksc`, `test123`) — голое исключение по uid замаскировало
+бы их действия. uid на RedOS-Workstation добавить, когда хост будет в сети.
+
+Проверки: `wazuh-analysisd -t` чисто (только ранее существующие warning 7605/7610),
+менеджер перезапущен. NB: в Wazuh 4.14 `<dstuser>` как тег невалиден,
+`<field name="dstuser">` — «static», рабочий вариант — `<user>` (матчит поле
+dstuser, как в стоковом правиле 5302).
+
 ## Закрытые алерты IRIS (все с комментариями)
 
 #1138, #1140 (модули ядра — системный modprobe при crash-loop netavark), #1139 (PPPoE),
