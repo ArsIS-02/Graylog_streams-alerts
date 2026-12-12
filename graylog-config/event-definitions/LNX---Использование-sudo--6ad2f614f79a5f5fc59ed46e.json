@@ -23,7 +23,7 @@
     "group_by": [
       "source"
     ],
-    "query": "audit_type:EXECVE AND a0:\"sudo\" AND NOT uid:\"1001\" AND NOT a2=\"/usr/local/libexec/zaslon/agent\"",
+    "query": "audit_type:EXECVE AND a0:\"sudo\" AND NOT uid:\"1001\" AND NOT a2=\"/usr/local/libexec/zaslon/agent\" AND NOT ((source:homelab AND uid:1002) OR (source:redosrp16 AND uid:1003) OR (source:server AND uid:1003) OR (source:redos-raspi AND uid:1003) OR (source:redos-server AND uid:1004) OR (source:homeserver AND uid:1005) OR (source:wazuh AND uid:1005) OR (source:wazuh-homelab AND uid:1005))",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [
@@ -40,7 +40,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Выполнение команды через sudo (кроме uid 1001). Команда собирается из аргументов a0 a1 a2 a3 в исходных сообщениях.\nMITRE ATT&CK. Тактики: Privilege Escalation. Техники: T1548.003 Sudo and Sudo Caching.",
+  "description": "Выполнение команды через sudo (кроме uid 1001). Команда собирается из аргументов a0 a1 a2 a3 в исходных сообщениях.\nMITRE ATT&CK. Тактики: Privilege Escalation. Техники: T1548.003 Sudo and Sudo Caching.\n2026-12-12: исключён homerepo-ansible (sudo из ansible-прогонов HomeRepo), пары хост:uid.",
   "field_spec": {
     "host": {
       "data_type": "string",
@@ -91,7 +91,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-07T09:04:12.389Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -120,5 +120,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "LNX - Использование sudo",
-  "updated_at": "2026-11-11T13:28:08.057Z"
+  "updated_at": "2026-12-12T07:02:55.801Z"
 }

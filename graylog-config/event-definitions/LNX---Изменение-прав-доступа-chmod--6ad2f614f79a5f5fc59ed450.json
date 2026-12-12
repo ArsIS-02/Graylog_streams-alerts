@@ -23,7 +23,7 @@
     "group_by": [
       "source"
     ],
-    "query": "audit_type:SYSCALL AND comm:chmod AND success:yes AND -uid:\"1001\" AND NOT auid:4294967295 AND NOT log_type:macos_osquery",
+    "query": "audit_type:SYSCALL AND comm:chmod AND success:yes AND -uid:\"1001\" AND NOT auid:4294967295 AND NOT log_type:macos_osquery AND NOT ((source:homelab AND auid:1002) OR (source:redosrp16 AND auid:1003) OR (source:server AND auid:1003) OR (source:redos-raspi AND auid:1003) OR (source:redos-server AND auid:1004) OR (source:homeserver AND auid:1005) OR (source:wazuh AND auid:1005) OR (source:wazuh-homelab AND auid:1005))",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [
@@ -40,7 +40,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Изменение прав доступа через chmod (кроме uid 1001). В исходных сообщениях: режим, файл и пользователь.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1222.002 Linux and Mac Permissions.",
+  "description": "Изменение прав доступа через chmod (кроме uid 1001). В исходных сообщениях: режим, файл и пользователь.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1222.002 Linux and Mac Permissions.\n2026-12-12: исключён homerepo-ansible (chmod из ansible-прогонов HomeRepo), пары хост:auid.",
   "field_spec": {
     "host": {
       "data_type": "string",
@@ -91,7 +91,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-11T03:14:12.079Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -120,5 +120,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "LNX - Изменение прав доступа (chmod)",
-  "updated_at": "2026-12-06T08:30:46.385Z"
+  "updated_at": "2026-12-12T07:01:20.293Z"
 }
