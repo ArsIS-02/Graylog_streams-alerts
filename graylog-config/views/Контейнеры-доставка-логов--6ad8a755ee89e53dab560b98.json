@@ -287,9 +287,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "1537012f-90de-4a26-8a0d-f89116c4c0c7",
+          "id": "d4278c12-02e5-4b71-89d4-46c05a040456",
           "query": {
-            "query_string": "container_name:loki AND loglevel:error",
+            "query_string": "message:\"context deadline exceeded\" AND container_name:promtail",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -409,9 +409,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "d4278c12-02e5-4b71-89d4-46c05a040456",
+          "id": "1537012f-90de-4a26-8a0d-f89116c4c0c7",
           "query": {
-            "query_string": "message:\"context deadline exceeded\" AND container_name:promtail",
+            "query_string": "container_name:loki AND loglevel:error",
             "type": "elasticsearch"
           },
           "stream_categories": [],

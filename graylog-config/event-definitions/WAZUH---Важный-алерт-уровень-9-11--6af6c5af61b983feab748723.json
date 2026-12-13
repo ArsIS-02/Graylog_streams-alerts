@@ -27,7 +27,7 @@
       "wazuh_rule_desc",
       "source"
     ],
-    "query": "tool:wazuh AND rule_level:[9 TO 11] AND NOT (rule_id:31151 AND data_id:[400 TO 401] AND (data_url:\"/api/v2/auth/refresh-token\" OR data_url:\"/api/v2/dashboard/reviews/list\" OR data_url:\"/api/v2/notifications/unread-count\" OR data_url:\"/api/v2/users/mentionable?q=\"))",
+    "query": "tool:wazuh AND rule_level:[9 TO 11] AND NOT (rule_id:31151 AND data_id:[400 TO 401] AND (data_url:\"/api/v2/auth/refresh-token\" OR data_url:\"/api/v2/dashboard/reviews/list\" OR data_url:\"/api/v2/notifications/unread-count\" OR data_url:\"/api/v2/users/mentionable?q=\")) AND NOT (rule_id:80710 AND data_audit_prom:0) AND NOT (rule_id:521 AND data_title:/.*\\/var\\/lib\\/containers\\/storage\\/overlay\\/.*/)",
     "query_parameters": [],
     "search_within_ms": 60000,
     "series": [
@@ -44,7 +44,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Алерт Wazuh с уровнем 9-11 (входы в нерабочее время, изменения учёток и т.п.). В IRIS передаётся через TicketBridge с приоритетом Medium.",
+  "description": "Алерт Wazuh с уровнем 9-11 (входы в нерабочее время, изменения учёток и т.п.). В IRIS передаётся через TicketBridge с приоритетом Medium.\nBaseline 13.12.2026: для 80710 исключены события выхода из promiscuous mode (prom=0); вход в режим (prom=256, old_prom=0) по-прежнему детектируется. Для 521 исключены известные stat/readdir-расхождения rootcheck в /var/lib/containers/storage/overlay/: это артефакт overlayfs, а не самостоятельный признак rootkit. Другие пути и алерты Wazuh 9-11 сохранены. Проверка 90 минут: 161 → 0; за 7 дней остаются 248 событий других сигнатур и реальные входы в promiscuous mode.",
   "field_spec": {
     "event": {
       "data_type": "string",
@@ -140,7 +140,7 @@
     "host",
     "wazuh_rule_id"
   ],
-  "matched_at": "2026-12-12T12:25:19.043Z",
+  "matched_at": "2026-12-13T16:11:19.043Z",
   "notification_settings": {
     "backlog_size": 1,
     "grace_period_ms": 3600000
@@ -165,5 +165,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "WAZUH - Важный алерт (уровень 9-11)",
-  "updated_at": "2026-11-20T14:20:48.074Z"
+  "updated_at": "2026-12-13T15:01:35.542Z"
 }

@@ -11,7 +11,7 @@
     "execute_every_ms": 60000,
     "filters": [],
     "group_by": [],
-    "query": "audit AND (insmod OR modprobe OR rmmod) AND NOT key:(kernel_modules OR kernel_modules_config) AND NOT (source:wazuh-homelab AND message:modprobe AND (auid:4294967295 OR message:\"auid=4294967295\")) AND NOT message:\"nametype=DELETE\" AND NOT log_type:macos_osquery",
+    "query": "audit_type:SYSCALL AND key:(kernel_modules OR kernel_modules_config) AND comm:(insmod OR modprobe OR rmmod) AND success:yes AND NOT auid:4294967295 AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 60000,
     "series": [],
@@ -22,7 +22,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Запущены insmod/modprobe/rmmod или изменён /etc/modprobe.d — загрузка или выгрузка модулей ядра (rootkit-активность). Команда — в тексте события.\nMITRE ATT&CK. Тактика: Persistence / Defense Evasion. Техника: T1547.006 Boot or Logon Autostart Execution: Kernel Modules and Extensions.\nУточнено 20.11.2026: события с key=kernel_modules/kernel_modules_config обрабатываются правилом LNX - Загрузка модуля ядра; здесь исключены дубли.",
+  "description": "Успешный вызов init_module/finit_module/delete_module от insmod/modprobe/rmmod в интерактивной пользовательской сессии. SELinux AVC, записи PATH и фоновые события без auid не считаются этим детектом; общая загрузка модулей также контролируется правилом LNX - Загрузка модуля ядра.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техника: T1547.006 Kernel Modules and Extensions.\nИсправлено 13.12.2026 после ложных срабатываний на AVC rlimitinh процесса modprobe.",
   "field_spec": {
     "event": {
       "data_type": "string",
@@ -38,7 +38,7 @@
   },
   "id": "6af0c55d61b983feab6a5664",
   "key_spec": [],
-  "matched_at": "2026-12-12T14:39:28.324Z",
+  "matched_at": "2026-12-13T12:44:46.495Z",
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 0
@@ -67,5 +67,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "AUDIT - Работа с модулями ядра",
-  "updated_at": "2026-12-06T08:30:44.529Z"
+  "updated_at": "2026-12-13T12:50:28.256Z"
 }

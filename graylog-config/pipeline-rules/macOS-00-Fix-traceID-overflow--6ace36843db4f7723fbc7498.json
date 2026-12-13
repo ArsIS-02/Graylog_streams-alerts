@@ -4,9 +4,9 @@
   "description": "Force traceID to string to prevent OpenSearch long overflow",
   "errors": null,
   "id": "6ace36843db4f7723fbc7498",
-  "modified_at": "2026-10-21T20:04:25.712Z",
+  "modified_at": "2026-12-13T08:05:08.849Z",
   "rule_builder": null,
-  "simulator_message": "",
-  "source": "rule \"macOS 00: Fix traceID overflow\"\nwhen\n    has_field(\"traceID\")\nthen\n    // 1. Сразу преобразуем значение в строку и записываем в новое поле\n    set_field(\"traceID_str\", to_string($message.traceID));\n    \n    // 2. Удаляем исходное поле, чтобы избежать дублирования и ошибок парсинга чисел с плавающей точкой\n    remove_field(\"traceID\");\nend",
+  "simulator_message": null,
+  "source": "rule \"macOS 00: Fix traceID overflow\"\nwhen\n    has_field(\"traceID\")\nthen\n    // 1. Сразу преобразуем значение в строку и записываем в новое поле\n    set_field(\"traceID_str\", to_string($message.traceID));\n\n    // 2. Удаляем исходное поле (perf: remove_single_field вместо deprecated remove_field)\n    remove_single_field(\"traceID\");\nend",
   "title": "macOS 00: Fix traceID overflow"
 }

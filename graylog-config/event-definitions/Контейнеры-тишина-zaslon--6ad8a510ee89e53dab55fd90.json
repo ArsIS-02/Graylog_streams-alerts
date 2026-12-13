@@ -42,7 +42,7 @@
   "field_spec": {},
   "id": "6ad8a510ee89e53dab55fd90",
   "key_spec": [],
-  "matched_at": null,
+  "matched_at": "2026-12-13T08:00:37.535Z",
   "notification_settings": {
     "backlog_size": 0,
     "grace_period_ms": 3600000

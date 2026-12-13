@@ -4,9 +4,9 @@
   "description": "containers: drop log_ts",
   "errors": null,
   "id": "6ada50395167fee9b39a0850",
-  "modified_at": "2026-10-22T18:04:41.017Z",
+  "modified_at": "2026-12-13T08:05:11.546Z",
   "rule_builder": null,
-  "simulator_message": "",
-  "source": "rule \"containers: drop log_ts\"\nwhen\n  has_field(\"log_ts\")\nthen\n  remove_field(\"log_ts\");\nend",
+  "simulator_message": null,
+  "source": "rule \"containers: drop log_ts\"\nwhen\n  has_field(\"log_ts\")\nthen\n  remove_single_field(\"log_ts\");\nend",
   "title": "containers: drop log_ts"
 }

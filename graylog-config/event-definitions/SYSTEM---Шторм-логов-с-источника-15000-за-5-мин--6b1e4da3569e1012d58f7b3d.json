@@ -1,0 +1,89 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">=",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-"
+        },
+        "right": {
+          "expr": "number",
+          "value": 15000.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [
+      "source"
+    ],
+    "query": "*",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Источник присылает аномально много сообщений (>15000 за 5 минут). Признак шторма логов, который может переполнить буферы Graylog и остановить приём. Пример 13.12.2026: задача GovernedFeatureUsageProcessing на W11-Desktop порождала ~21 taskhostw.exe/с.",
+  "field_spec": {
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6b1e4da3569e1012d58f7b3d",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 300000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ae6e19fbb96dbe5087b75e7",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [],
+  "title": "SYSTEM - Шторм логов с источника (15000+ за 5 мин)",
+  "updated_at": "2026-12-13T09:59:37.232Z"
+}

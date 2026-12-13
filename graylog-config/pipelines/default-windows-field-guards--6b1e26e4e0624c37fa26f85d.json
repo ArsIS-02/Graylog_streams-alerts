@@ -1,0 +1,27 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-12-13T05:02:28.186Z",
+  "description": "Страховка для Windows-сообщений, попадающих в Default Stream мимо WindowsLogs (W11-Desktop): hex FILETIME из ProcessCreationTime уходит в отдельные поля, чтобы не падала индексация (date mapping).",
+  "errors": null,
+  "has_deprecated_functions": null,
+  "id": "6b1e26e4e0624c37fa26f85d",
+  "modified_at": "2026-12-13T05:02:28.186Z",
+  "source": "pipeline \"default: windows field guards\"\nstage 0 match either\nrule \"Windows: Preserve hex ProcessCreationTime\"\nstage 1 match either\nrule \"Windows: Convert hex FILETIME to ISO\"\nend",
+  "stages": [
+    {
+      "match": "EITHER",
+      "rules": [
+        "Windows: Preserve hex ProcessCreationTime"
+      ],
+      "stage": 0
+    },
+    {
+      "match": "EITHER",
+      "rules": [
+        "Windows: Convert hex FILETIME to ISO"
+      ],
+      "stage": 1
+    }
+  ],
+  "title": "default: windows field guards"
+}

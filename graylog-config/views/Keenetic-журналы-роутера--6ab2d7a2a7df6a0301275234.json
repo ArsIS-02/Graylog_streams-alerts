@@ -101,6 +101,45 @@
       "widgets": [
         {
           "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "level",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "4c135e0e-98c8-4175-9daa-24d243dfc59d",
+          "query": {
+            "query_string": "kn_event_type:(Wireguard_Failed OR Wireguard_Success)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -250,11 +289,12 @@
             "fields": [
               "timestamp",
               "source",
+              "facility",
               "level",
               "message"
             ],
-            "show_message_row": false,
-            "show_summary": false,
+            "show_message_row": true,
+            "show_summary": true,
             "sort": [
               {
                 "direction": "Descending",
@@ -268,9 +308,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "4c135e0e-98c8-4175-9daa-24d243dfc59d",
+          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
           "query": {
-            "query_string": "kn_event_type:(Wireguard_Failed OR Wireguard_Success)",
+            "query_string": "message:\"dropbear\"",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -278,7 +318,7 @@
             "6a36313088b8df857cfde88f"
           ],
           "timerange": {
-            "from": 86400,
+            "range": 0,
             "type": "relative"
           },
           "type": "messages"
@@ -379,46 +419,6 @@
             "type": "relative"
           },
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "facility",
-              "level",
-              "message"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
-          "query": {
-            "query_string": "message:\"dropbear\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "range": 0,
-            "type": "relative"
-          },
-          "type": "messages"
         }
       ]
     }

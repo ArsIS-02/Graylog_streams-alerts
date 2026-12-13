@@ -403,48 +403,6 @@
         },
         {
           "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "343e8443-0f91-43ac-8baa-5a598d88baab",
-          "query": {
-            "query_string": "kn_event_type:Wireguard_Failed",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "from": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
             "decorators": [],
             "fields": [
               "timestamp",
@@ -485,6 +443,48 @@
             "type": "relative"
           },
           "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "343e8443-0f91-43ac-8baa-5a598d88baab",
+          "query": {
+            "query_string": "kn_event_type:Wireguard_Failed",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
         },
         {
           "config": {

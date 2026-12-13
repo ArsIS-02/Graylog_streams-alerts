@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "key:anon_file_create AND audit_type:SYSCALL AND NOT exe:(\"/usr/bin/python3.11\" OR \"/usr/lib/systemd/systemd\" OR \"/usr/bin/pipewire\" OR \"/usr/bin/dbus-broker-launch\" OR \"/usr/bin/dbus-broker\" OR \"/usr/bin/gjs-console\" OR \"/usr/bin/wireplumber\" OR \"/usr/bin/gnome-shell\" OR \"/usr/lib64/chromium-browser/chromium-browser\" OR \"/opt/yandex/browser/yandex_browser\" OR \"/usr/libexec/gsd-media-keys\" OR \"/usr/libexec/gnome-session-check-accelerated-gl-helper\") AND NOT outline",
+    "query": "key:anon_file_create AND audit_type:SYSCALL AND NOT exe:(\"/usr/bin/python3.11\" OR \"/usr/lib/systemd/systemd\" OR \"/usr/bin/pipewire\" OR \"/usr/bin/dbus-broker-launch\" OR \"/usr/bin/dbus-broker\" OR \"/usr/bin/gjs-console\" OR \"/usr/bin/wireplumber\" OR \"/usr/bin/gnome-shell\" OR \"/usr/lib64/chromium-browser/chromium-browser\" OR \"/opt/yandex/browser/yandex_browser\" OR \"/usr/libexec/gsd-media-keys\" OR \"/usr/libexec/gnome-session-check-accelerated-gl-helper\") AND NOT outline AND NOT auid:4294967295",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -22,7 +22,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Создан анонимный файл в памяти (memfd_create). Так работают fileless-загрузчики; легитимно — некоторые AppImage.\nMITRE ATT&CK. Тактики: Stealth. Техники: T1620 Reflective Code Loading.",
+  "description": "Создан анонимный файл в памяти (memfd_create). Так работают fileless-загрузчики; легитимно — некоторые AppImage.\nMITRE ATT&CK. Тактики: Stealth. Техники: T1620 Reflective Code Loading.\nИсправлено 13.12.2026: правило анализирует интерактивные пользовательские сессии; системные GUI-процессы с auid=4294967295 исключены.",
   "field_spec": {
     "audit_key": {
       "data_type": "string",
@@ -150,5 +150,5 @@
     "medium"
   ],
   "title": "LNX - Исполнение из памяти (memfd_create)",
-  "updated_at": "2026-11-11T13:28:07.875Z"
+  "updated_at": "2026-12-13T12:50:28.590Z"
 }

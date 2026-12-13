@@ -22,7 +22,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Сторож HomeRepo: устройство не выходило на связь с панелью дольше суток — агент остановлен, хост выключен или сеть недоступна. Пока устройство молчит, напоминание приходит раз в сутки; возвращение на связь — событие hr_event=agent_recovered в журнале.\nMITRE ATT&CK. Тактики: Defense Evasion. Техники: T1562.001 Impair Defenses: Disable or Modify Tools (возможная трактовка: мониторинг на хосте отключён).",
+  "description": "Сторож HomeRepo: устройство не выходило на связь с панелью дольше суток — агент остановлен, хост выключен или сеть недоступна. Пока устройство молчит, напоминание приходит раз в сутки; возвращение на связь — событие hr_event=agent_recovered в журнале.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1685 Disable or Modify Tools: Disable or Modify Tools (возможная трактовка: мониторинг на хосте отключён).",
   "field_spec": {
     "event": {
       "data_type": "string",
@@ -118,7 +118,7 @@
         {
           "exclude_empty_fields": false,
           "require_values": false,
-          "template": "Defense Evasion",
+          "template": "Defense Impairment",
           "type": "template-v1"
         }
       ]
@@ -129,7 +129,7 @@
         {
           "exclude_empty_fields": false,
           "require_values": false,
-          "template": "T1562.001 Disable or Modify Tools",
+          "template": "T1685 Disable or Modify Tools",
           "type": "template-v1"
         }
       ]
@@ -140,7 +140,7 @@
         {
           "exclude_empty_fields": false,
           "require_values": false,
-          "template": "T1562.001",
+          "template": "T1685",
           "type": "template-v1"
         }
       ]
@@ -150,7 +150,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-06T12:33:02.466Z",
+  "matched_at": "2026-12-13T11:19:16.953Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 0
@@ -179,5 +179,5 @@
     "medium"
   ],
   "title": "HOMEREPO - Агент молчит больше суток",
-  "updated_at": "2026-11-20T17:55:35.020Z"
+  "updated_at": "2026-12-13T12:57:35.303Z"
 }

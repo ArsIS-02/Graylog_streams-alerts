@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "audit_type:PROCTITLE AND proctitle:/.*(setenforce[ ]+0|auditctl[ ]+-e[ ]+0|semanage[ ]+permissive|SELINUX=(disabled|permissive)).*/",
+    "query": "audit_type:EXECVE AND ((a0:/(.*\\/)?systemctl/ AND a1:(stop OR disable OR mask)) OR (a0:sudo AND message:systemctl AND message:(stop OR disable OR mask)) OR (a0:/(.*\\/)?podman/ AND a1:(stop OR kill OR rm)) OR (a0:sudo AND message:podman AND message:(stop OR kill OR rm))) AND message:(graylog OR opensearch OR mongod OR mongodb OR wazuh OR osquery OR filebeat) AND NOT auid:4294967295",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -22,15 +22,26 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "SELinux переведён в разрешающий режим или отключён аудит ядра.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1685 Disable or Modify Tools.",
+  "description": "Остановка, отключение, маскировка или удаление компонентов Graylog, OpenSearch, MongoDB, Wazuh, osquery и filebeat через systemctl или podman, включая запуск через sudo. Обычные status и restart не детектируются. Правило дополняет существующий детект остановки auditd/rsyslog. Уведомления включены 13.12.2026 по штатным каналам Linux-детектов.\nMITRE ATT&CK. Тактика: Defense Impairment. Техника: T1685 Disable or Modify Tools.",
   "field_spec": {
-    "event": {
+    "audit_user": {
       "data_type": "string",
       "providers": [
         {
           "exclude_empty_fields": true,
           "require_values": false,
-          "template": "${source.message}",
+          "template": "${source.auid_decoded}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "command": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.a0}",
           "type": "template-v1"
         }
       ]
@@ -50,7 +61,7 @@
       "data_type": "string",
       "providers": [
         {
-          "exclude_empty_fields": false,
+          "exclude_empty_fields": true,
           "require_values": false,
           "template": "Defense Impairment",
           "type": "template-v1"
@@ -61,7 +72,7 @@
       "data_type": "string",
       "providers": [
         {
-          "exclude_empty_fields": false,
+          "exclude_empty_fields": true,
           "require_values": false,
           "template": "T1685 Disable or Modify Tools",
           "type": "template-v1"
@@ -72,7 +83,7 @@
       "data_type": "string",
       "providers": [
         {
-          "exclude_empty_fields": false,
+          "exclude_empty_fields": true,
           "require_values": false,
           "template": "T1685",
           "type": "template-v1"
@@ -80,14 +91,14 @@
       ]
     }
   },
-  "id": "6ae6cc6cbb96dbe5087b10f4",
+  "id": "6b1e95187b218a6c68fc291f",
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-12T10:58:35.047Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 5,
-    "grace_period_ms": 3600000
+    "grace_period_ms": 0
   },
   "notifications": [
     {
@@ -99,7 +110,7 @@
       "notification_parameters": null
     }
   ],
-  "priority": 3,
+  "priority": 2,
   "scheduler": null,
   "state": "ENABLED",
   "storage": [
@@ -113,9 +124,8 @@
   "tactics_techniques": [],
   "tags": [
     "detection",
-    "linux",
-    "high"
+    "linux"
   ],
-  "title": "LNX - Отключение SELinux или аудита (setenforce 0, auditctl -e 0)",
-  "updated_at": "2026-11-11T13:28:11.406Z"
+  "title": "LNX - Ослабление SOC и автономной защиты",
+  "updated_at": "2026-12-13T14:32:08.136Z"
 }

@@ -332,6 +332,67 @@
             "formatting_settings": null,
             "rollup": true,
             "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "type": "timeunit",
+                    "unit": "days",
+                    "value": 1
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "fb6b0a93-4257-4f65-a603-d9fee14901fa",
+          "query": {
+            "query_string": "message:homerepo OR message:hostdeck OR message:zaslon OR message:trafficlens OR message:logatlas OR message:blockboard",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000001",
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
             "row_pivots": [],
             "series": [
               {
@@ -503,68 +564,6 @@
         },
         {
           "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": 8,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 8
-                },
-                "fields": [
-                  "streams"
-                ],
-                "type": "values"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "count()",
-                "type": "series"
-              }
-            ],
-            "units": {},
-            "visualization": "table",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "c370d2a6-8f7f-473a-97b4-7dca09213a21",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aefecd3bb96dbe508883d39",
-            "6aef4d8bbb96dbe5088788a6",
-            "6aefecd3bb96dbe508883d1b",
-            "6aefecd3bb96dbe508883d2a",
-            "6aefecd3bb96dbe508883d4b"
-          ],
-          "timerange": {
-            "range": 3600,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
             "decorators": [],
             "fields": [
               "timestamp",
@@ -596,6 +595,90 @@
             "type": "relative"
           },
           "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "afc74536-5631-46ed-8d2b-b46f11155d2f",
+          "query": {
+            "query_string": "tool:blockboard",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000001"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "218797bb-0da4-4271-8d2f-d7f7f9eb3800",
+          "query": {
+            "query_string": "hd_event:heartbeat",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aefecd3bb96dbe508883d39"
+          ],
+          "timerange": {
+            "range": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
         },
         {
           "config": {
@@ -697,90 +780,6 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "afc74536-5631-46ed-8d2b-b46f11155d2f",
-          "query": {
-            "query_string": "tool:blockboard",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "000000000000000000000001"
-          ],
-          "timerange": {
-            "range": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "218797bb-0da4-4271-8d2f-d7f7f9eb3800",
-          "query": {
-            "query_string": "hd_event:heartbeat",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aefecd3bb96dbe508883d39"
-          ],
-          "timerange": {
-            "range": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
           "id": "4745a008-378c-42b9-ac93-f8c333907c5f",
           "query": {
             "query_string": "",
@@ -845,20 +844,16 @@
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": true,
-            "row_limit": null,
+            "row_limit": 8,
             "row_pivots": [
               {
                 "config": {
-                  "interval": {
-                    "type": "timeunit",
-                    "unit": "days",
-                    "value": 1
-                  }
+                  "limit": 8
                 },
                 "fields": [
-                  "timestamp"
+                  "streams"
                 ],
-                "type": "time"
+                "type": "values"
               }
             ],
             "series": [
@@ -870,31 +865,36 @@
                 "function": "count()"
               }
             ],
-            "sort": [],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
             "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "stack"
-            }
+            "visualization": "table",
+            "visualization_config": null
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "fb6b0a93-4257-4f65-a603-d9fee14901fa",
+          "id": "c370d2a6-8f7f-473a-97b4-7dca09213a21",
           "query": {
-            "query_string": "message:homerepo OR message:hostdeck OR message:zaslon OR message:trafficlens OR message:logatlas OR message:blockboard",
+            "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],
           "streams": [
-            "000000000000000000000001",
-            "000000000000000000000002"
+            "6aefecd3bb96dbe508883d39",
+            "6aef4d8bbb96dbe5088788a6",
+            "6aefecd3bb96dbe508883d1b",
+            "6aefecd3bb96dbe508883d2a",
+            "6aefecd3bb96dbe508883d4b"
           ],
           "timerange": {
-            "range": 604800,
+            "range": 3600,
             "type": "relative"
           },
           "type": "aggregation"

@@ -1,5 +1,7 @@
 {
   "id": "6ada57fd5167fee9b39a347f",
-  "pipeline_ids": [],
+  "pipeline_ids": [
+    "6b1e26e4e0624c37fa26f85d"
+  ],
   "stream_id": "000000000000000000000001"
 }

@@ -22,7 +22,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "log erase, log config, rm в /var/log или diagnostics, killall syslogd, truncate логов. Так заметают следы.\nMITRE ATT&CK. Тактики: Stealth. Техники: T1070.002 Clear Linux or Mac System Logs.",
+  "description": "log erase, log config, rm в /var/log или diagnostics, killall syslogd, truncate логов. Так заметают следы.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1685.006 Clear Linux or Mac System Logs.",
   "field_spec": {
     "cmdline": {
       "data_type": "string",
@@ -52,7 +52,7 @@
         {
           "exclude_empty_fields": false,
           "require_values": false,
-          "template": "Stealth",
+          "template": "Defense Impairment",
           "type": "template-v1"
         }
       ]
@@ -63,7 +63,7 @@
         {
           "exclude_empty_fields": false,
           "require_values": false,
-          "template": "T1070.002 Clear Linux or Mac System Logs",
+          "template": "T1685.006 Clear Linux or Mac System Logs",
           "type": "template-v1"
         }
       ]
@@ -74,7 +74,7 @@
         {
           "exclude_empty_fields": false,
           "require_values": false,
-          "template": "T1070, T1070.002",
+          "template": "T1685.006",
           "type": "template-v1"
         }
       ]
@@ -139,5 +139,5 @@
     "high"
   ],
   "title": "macOS - Очистка журналов",
-  "updated_at": "2026-12-06T08:01:45.674Z"
+  "updated_at": "2026-12-13T12:57:35.668Z"
 }

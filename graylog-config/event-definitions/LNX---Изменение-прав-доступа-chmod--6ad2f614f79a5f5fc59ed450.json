@@ -23,7 +23,7 @@
     "group_by": [
       "source"
     ],
-    "query": "audit_type:SYSCALL AND comm:chmod AND success:yes AND -uid:\"1001\" AND NOT auid:4294967295 AND NOT log_type:macos_osquery AND NOT ((source:homelab AND auid:1002) OR (source:redosrp16 AND auid:1003) OR (source:server AND auid:1003) OR (source:redos-raspi AND auid:1003) OR (source:redos-server AND auid:1004) OR (source:homeserver AND auid:1005) OR (source:wazuh AND auid:1005) OR (source:wazuh-homelab AND auid:1005))",
+    "query": "audit_type:SYSCALL AND comm:chmod AND success:yes AND key:perm_modification AND ((syscall:(53 OR 268) AND a2:/.*[2367abef]/) OR (syscall:(52 OR 90 OR 91) AND a1:/.*[2367abef]/)) AND NOT auid:4294967295 AND NOT log_type:macos_osquery",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [
@@ -40,7 +40,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Изменение прав доступа через chmod (кроме uid 1001). В исходных сообщениях: режим, файл и пользователь.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1222.002 Linux and Mac Permissions.\n2026-12-12: исключён homerepo-ansible (chmod из ansible-прогонов HomeRepo), пары хост:auid.",
+  "description": "Опасное ослабление прав через chmod/fchmod/fchmodat: в новом режиме установлен бит записи для others (world-writable). Обычные chmod 0600/0640/0644/0700/0750/0755 и другие режимы без записи для others не создают оповещение. Setuid/setgid детектируются отдельными правилами «LNX - Установка setuid или setgid» и «LNX - Установка бита setuid или setgid (chmod u+s)».\nMITRE ATT&CK. Тактика: Defense Impairment. Техника: T1222.002 Linux and Mac Permissions.\nИсправлено 13.12.2026 по baseline: вместо любого успешного chmod анализируются младшие биты режима для syscall 52/53/90/91/268. Проверка истории: 255 → 0 совпадений за 30 дней.",
   "field_spec": {
     "host": {
       "data_type": "string",
@@ -120,5 +120,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "LNX - Изменение прав доступа (chmod)",
-  "updated_at": "2026-12-12T07:01:20.293Z"
+  "updated_at": "2026-12-13T14:42:56.301Z"
 }

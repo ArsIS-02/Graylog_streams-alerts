@@ -1,0 +1,123 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "((audit_type:PROCTITLE AND proctitle:/.*(setenforce[ ]+0|auditctl[ ]+-e[ ]+0|semanage[ ]+permissive|SELINUX=(disabled|permissive)).*/) OR audit_type:MAC_STATUS OR audit_type:USER_MAC_STATUS OR audit_type:MAC_POLICY_LOAD OR audit_type:USER_MAC_POLICY_LOAD OR audit_type:SELINUX_ERR OR (audit_type:AVC AND permissive:1) OR (audit_type:AVC AND scontext:unconfined_t)) AND NOT exe:\"/usr/bin/dbus-broker\"",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Детект обхода/ослабления SELinux и аудита: команды setenforce 0 / auditctl -e 0 / semanage permissive / SELINUX=disabled (PROCTITLE); смена режима enforcing (MAC_STATUS); загрузка политики (MAC_POLICY_LOAD, искл. штатный dbus-broker); отказы в permissive-режиме (permissive=1) — признак выключенного enforcing; процессы в unconfined_t; внутренние ошибки SELinux (SELINUX_ERR, напр. запрещённые bounded-переходы). MITRE ATT&CK: Defense Impairment / Disable or Modify Tools (T1685, T1685.001).",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "Defense Impairment",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1685 Disable or Modify Tools",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": false,
+          "require_values": false,
+          "template": "T1685",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6ae6cc6cbb96dbe5087b10f4",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": "2026-12-13T12:04:04.871Z",
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "high",
+    "linux",
+    "selinux",
+    "defense-evasion"
+  ],
+  "title": "LNX - Обход политики SELinux (отключение, permissive, смена политики)",
+  "updated_at": "2026-12-13T12:57:34.788Z"
+}

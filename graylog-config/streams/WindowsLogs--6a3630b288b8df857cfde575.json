@@ -10,7 +10,7 @@
   "index_set_id": "6ad2ff4ccc18050c4f1d3344",
   "is_default": false,
   "is_editable": true,
-  "matching_type": "AND",
+  "matching_type": "OR",
   "outputs": [],
   "remove_matches_from_default_stream": true,
   "rules": [
@@ -22,6 +22,15 @@
       "stream_id": "6a3630b288b8df857cfde575",
       "type": 1,
       "value": "windows"
+    },
+    {
+      "description": "События с ProcessCreationTime (W11 и др.) — даже без winlogbeat-полей",
+      "field": "ProcessCreationTime",
+      "id": "6b1e285ae0624c37fa270932",
+      "inverted": false,
+      "stream_id": "6a3630b288b8df857cfde575",
+      "type": 5,
+      "value": ""
     }
   ],
   "title": "WindowsLogs"

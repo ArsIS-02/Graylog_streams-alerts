@@ -55,7 +55,7 @@
   ],
   "priority": 3,
   "scheduler": null,
-  "state": "DISABLED",
+  "state": "ENABLED",
   "storage": [
     {
       "streams": [

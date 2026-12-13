@@ -1,12 +1,12 @@
 {
   "_scope": "DEFAULT",
   "created_at": "2026-09-21T10:49:49.570Z",
-  "description": "macOS 08: drop noisy fields",
+  "description": "",
   "errors": null,
   "id": "6ab10bcd88ef880c5f7b8869",
-  "modified_at": "2026-09-21T10:49:49.570Z",
+  "modified_at": "2026-12-13T08:05:53.151Z",
   "rule_builder": null,
-  "simulator_message": "",
-  "source": "rule \"macOS 08: drop noisy fields\"\nwhen\n  has_field(\"macos_log_format\")\nthen\n  remove_field(\"macos_backtrace\");\n  remove_field(\"macos_senderImageUUID\");\n  remove_field(\"macos_processImageUUID\");\n  remove_field(\"macos_bootUUID\");\n  remove_field(\"macos_machTimestamp\");\n  remove_field(\"macos_traceID\");\n  remove_field(\"macos_senderProgramCounter\");\n  remove_field(\"macos_parentActivityIdentifier\");\n  remove_field(\"raw_message\");\nend",
+  "simulator_message": null,
+  "source": "rule \"macOS 08: drop noisy fields\"\nwhen\n  has_field(\"macos_log_format\")\nthen\n  remove_multiple_fields(\"^(macos_backtrace|macos_senderImageUUID|macos_processImageUUID|macos_bootUUID|macos_machTimestamp|macos_traceID|macos_senderProgramCounter|macos_parentActivityIdentifier|raw_message)$\");\nend",
   "title": "macOS 08: drop noisy fields"
 }

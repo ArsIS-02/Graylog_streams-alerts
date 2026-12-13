@@ -1,0 +1,149 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">=",
+        "left": {
+          "expr": "number-ref",
+          "ref": "card-a0"
+        },
+        "right": {
+          "expr": "number",
+          "value": 4.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [
+      "source"
+    ],
+    "query": "audit_type:EXECVE AND a0:/(.*\\/)?(id|whoami|groups|ip|hostname|ss|netstat|ps|getent|find|ls)/ AND NOT auid:4294967295",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [
+      {
+        "field": "a0",
+        "id": "card-a0",
+        "type": "card"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Не менее четырёх разных непосредственно запущенных discovery-команд на одном хосте за пять минут: id, whoami, groups, ip, hostname, ss, netstat, ps, getent, find или ls. Группировка по source: у EXECVE в текущей телеметрии нет auid, поэтому это серия на хосте, а не доказанная серия одной пользовательской сессии. Команды внутри sudo/shell без отдельного EXECVE в cardinality не попадают. Уведомления включены 13.12.2026 по штатным каналам Linux-детектов.\nMITRE ATT&CK. Тактика: Discovery. Техники: T1016, T1057, T1069, T1083.",
+  "field_spec": {
+    "audit_user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.auid_decoded}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "command": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.a0}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "Discovery",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "T1016 System Network Configuration Discovery",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "T1016, T1057, T1069, T1083",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6b1e95187b218a6c68fc2931",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "linux"
+  ],
+  "title": "LNX - Серия разных discovery-команд на хосте (4+ за 5 мин)",
+  "updated_at": "2026-12-13T14:32:09.511Z"
+}

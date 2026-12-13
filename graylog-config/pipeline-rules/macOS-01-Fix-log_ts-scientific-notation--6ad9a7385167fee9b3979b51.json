@@ -4,9 +4,9 @@
   "description": "macOS 01: Fix log_ts scientific notation",
   "errors": null,
   "id": "6ad9a7385167fee9b3979b51",
-  "modified_at": "2026-10-22T06:03:36.376Z",
+  "modified_at": "2026-12-13T08:05:09.232Z",
   "rule_builder": null,
-  "simulator_message": "",
-  "source": "rule \"macOS 01: Fix log_ts scientific notation\"\nwhen\n    has_field(\"log_ts\")\nthen\n    let raw_str = to_string($message.log_ts);\n    let numeric = to_double(raw_str);\n    let fixed_ts = to_long(numeric);\n    remove_field(\"log_ts\");\n    set_field(\"log_ts\", fixed_ts);\nend",
+  "simulator_message": null,
+  "source": "rule \"macOS 01: Fix log_ts scientific notation\"\nwhen\n    has_field(\"log_ts\")\nthen\n    let raw_str = to_string($message.log_ts);\n    let numeric = to_double(raw_str);\n    let fixed_ts = to_long(numeric);\n    remove_single_field(\"log_ts\");\n    set_field(\"log_ts\", fixed_ts);\nend",
   "title": "macOS 01: Fix log_ts scientific notation"
 }

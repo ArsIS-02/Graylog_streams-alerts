@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "audit_type:AVC AND NOT comm:ftdc AND NOT comm:\"flb-pipeline\" AND NOT comm:portainer",
+    "query": "audit_type:AVC AND permissive:0 AND NOT comm:ftdc AND NOT comm:\"flb-pipeline\" AND NOT comm:portainer AND NOT comm:modprobe AND NOT comm:kworker* AND NOT message:(rlimitinh OR noatsecure OR siginh OR nnp_transition OR nosuid_transition) AND NOT (message:net_admin AND comm:(systemd-tmpfile OR \"f2b/f.sshd\" OR systemd-user-ru)) AND NOT (comm:snmpd AND message:module_request AND message:(podman0 OR veth0)) AND NOT (source:homeserver AND comm:php-fpm83 AND message:app.conf) AND NOT (source:wazuh AND comm:agent AND message:podman.sock) AND NOT (source:redos-server AND comm:chown AND message:fifo_file) AND NOT (source:redos-server AND comm:head AND message:rabbitmq.conf) AND NOT (source:redos-server AND comm:cat AND message:probe) AND NOT (scontext:\"system_u:system_r:httpd_t:s0\" AND tcontext:\"system_u:system_r:httpd_t:s0\" AND message:net_admin) AND NOT (scontext:\"system_u:system_r:zabbix_agent_t:s0\" AND (tcontext:\"system_u:object_r:devlog_t:s0\" OR tcontext:\"system_u:object_r:rpm_exec_t:s0\")) AND NOT scontext:/system_u:system_r:NetworkManager_dispatcher.*/ AND NOT (comm:(php-fpm OR php-fpm83) AND tcontext:\"system_u:object_r:var_log_t:s0\") AND NOT (comm:rsyslogd AND message:name_bind AND message:\"src=1514\")",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -22,7 +22,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "SELinux запретил действие процессу. Может указывать на попытку обхода политики или на ошибку настройки.",
+  "description": "SELinux-отказ в режиме enforcing. Оповещения сохранены для новых и нехарактерных сигнатур. По baseline 13.12.2026 исключены штатные переходы доменов (rlimitinh/noatsecure/siginh/nnp_transition/nosuid_transition), известные отказы php-fpm/httpd, Zabbix, NetworkManager Dispatcher, SNMP при обнаружении podman/veth и шесть подтверждённых контейнерных сигнатур. Отказы permissive и попытки обхода политики контролируются отдельным правилом «LNX - Обход политики SELinux». Проверка истории: 843 → 0 совпадений за 7 дней; это отфильтрованные отказы легитимных сервисов, а не отключение AVC-мониторинга.",
   "field_spec": {
     "audit_key": {
       "data_type": "string",
@@ -95,7 +95,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-12T16:01:47.713Z",
+  "matched_at": "2026-12-13T13:45:24.746Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -128,5 +128,5 @@
     "low"
   ],
   "title": "LNX - Отказ SELinux (AVC)",
-  "updated_at": "2026-11-11T13:28:10.658Z"
+  "updated_at": "2026-12-13T14:42:55.776Z"
 }

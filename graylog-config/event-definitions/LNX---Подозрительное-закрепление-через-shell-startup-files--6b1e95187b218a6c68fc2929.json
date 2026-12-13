@@ -1,0 +1,131 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": null
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [],
+    "query": "audit_type:EXECVE AND a0:/(.*\\/)?(sh|bash|zsh|sed|tee|vi|vim|nano|ed|python|python3|perl|ruby|base64)/ AND message:(.bashrc OR .zshrc OR .profile OR /etc/profile OR /etc/bashrc OR /etc/zshrc) AND message:(curl OR wget OR base64 OR nc OR socat OR LD_PRELOAD OR DYLD_INSERT_LIBRARIES) AND NOT auid:4294967295",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [],
+    "stream_categories": [],
+    "streams": [
+      "6aafbd5619d17c02a62559a4"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Команда shell, редактора или интерпретатора одновременно упоминает startup-файл (.bashrc, .zshrc, .profile, /etc/profile и аналоги) и загрузку/выполнение кода (curl, wget, base64, nc, socat, LD_PRELOAD, DYLD_INSERT_LIBRARIES). Любое обычное редактирование .bashrc не вызывает событие. Правило видит только командную строку EXECVE; изменения файлов без таких маркеров требуют отдельного file integrity monitoring. Уведомления включены 13.12.2026 по штатным каналам Linux-детектов.\nMITRE ATT&CK. Тактика: Persistence. Техника: T1546.004 Unix Shell Configuration Modification.",
+  "field_spec": {
+    "audit_user": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.auid_decoded}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "command": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.a0}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "Persistence",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "T1546.004 Unix Shell Configuration Modification",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "T1546.004",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6b1e95187b218a6c68fc2929",
+  "key_spec": [
+    "host"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 0
+  },
+  "notifications": [
+    {
+      "notification_id": "6af1cf9b61b983feab6b8a3a",
+      "notification_parameters": null
+    },
+    {
+      "notification_id": "6ace4abfa68bf21dfabba04d",
+      "notification_parameters": null
+    }
+  ],
+  "priority": 2,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "linux"
+  ],
+  "title": "LNX - Подозрительное закрепление через shell startup files",
+  "updated_at": "2026-12-13T14:32:08.605Z"
+}

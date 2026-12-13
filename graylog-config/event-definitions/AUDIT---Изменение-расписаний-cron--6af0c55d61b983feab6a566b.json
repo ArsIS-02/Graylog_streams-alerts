@@ -38,7 +38,7 @@
   },
   "id": "6af0c55d61b983feab6a566b",
   "key_spec": [],
-  "matched_at": "2026-11-25T15:18:54.053Z",
+  "matched_at": "2026-12-13T11:45:57.598Z",
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 0
@@ -51,7 +51,7 @@
   ],
   "priority": 2,
   "scheduler": null,
-  "state": "DISABLED",
+  "state": "ENABLED",
   "storage": [
     {
       "streams": [
