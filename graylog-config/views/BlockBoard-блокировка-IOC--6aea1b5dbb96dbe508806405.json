@@ -203,6 +203,43 @@
       "widgets": [
         {
           "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "action",
+              "indicator",
+              "result"
+            ],
+            "show_message_row": true,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "0c74f87d-410b-5629-b890-d02223e67508",
+          "query": {
+            "query_string": "tool:blockboard AND level:3",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -243,35 +280,61 @@
         },
         {
           "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "action",
-              "indicator",
-              "itype",
-              "reason",
-              "ttl_hours",
-              "verdict",
-              "result"
-            ],
-            "show_message_row": true,
-            "show_summary": false,
-            "sort": [
+            "column_limit": 10,
+            "column_pivots": [
               {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
+                "config": {
+                  "limit": 10
+                },
+                "fields": [
+                  "action"
+                ],
+                "type": "values"
               }
             ],
-            "units": {}
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
+            }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "9d2fa74f-0898-485d-9170-5cfe01218c8f",
+          "id": "efea6f7d-edc8-4776-9b91-7684cee0e38d",
           "query": {
-            "query_string": "tool:blockboard AND (action:block OR action:unblock OR action:expire)",
+            "query_string": "tool:blockboard AND (action:block OR action:unblock OR action:expire OR action:reconcile)",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -280,7 +343,7 @@
             "range": 604800,
             "type": "relative"
           },
-          "type": "messages"
+          "type": "aggregation"
         },
         {
           "config": {
@@ -416,7 +479,7 @@
                   "limit": 10
                 },
                 "fields": [
-                  "indicator_city_name"
+                  "reason"
                 ],
                 "type": "values"
               }
@@ -449,9 +512,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "10f8f83a-1e52-4695-9d1e-834411bbb775",
+          "id": "db6d399d-8951-513b-b560-d1ce121ec896",
           "query": {
-            "query_string": "tool:blockboard AND action:block AND _exists_:indicator_city_name",
+            "query_string": "tool:blockboard AND action:block AND _exists_:reason",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -492,129 +555,6 @@
           "id": "4cbc092c-dd68-5d20-b60a-17daf5bbe1f3",
           "query": {
             "query_string": "tool:blockboard AND action:reconcile",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [],
-          "timerange": {
-            "range": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": 10,
-            "column_pivots": [
-              {
-                "config": {
-                  "limit": 10
-                },
-                "fields": [
-                  "action"
-                ],
-                "type": "values"
-              }
-            ],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": null,
-            "row_pivots": [
-              {
-                "config": {
-                  "interval": {
-                    "scaling": 1.0,
-                    "type": "auto"
-                  }
-                },
-                "fields": [
-                  "timestamp"
-                ],
-                "type": "time"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "stack"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "efea6f7d-edc8-4776-9b91-7684cee0e38d",
-          "query": {
-            "query_string": "tool:blockboard AND (action:block OR action:unblock OR action:expire OR action:reconcile)",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [],
-          "timerange": {
-            "range": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": 5,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 5
-                },
-                "fields": [
-                  "itype"
-                ],
-                "type": "values"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "count()",
-                "type": "series"
-              }
-            ],
-            "units": {},
-            "visualization": "pie",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "d811f0fe-8962-4208-a188-3bf04faef228",
-          "query": {
-            "query_string": "tool:blockboard AND action:block",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -672,6 +612,247 @@
           "id": "fe148211-04e1-4fe8-97e0-047804addc9e",
           "query": {
             "query_string": "tool:blockboard AND action:block",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "action",
+              "indicator",
+              "itype",
+              "reason",
+              "ttl_hours",
+              "verdict",
+              "result"
+            ],
+            "show_message_row": true,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "9d2fa74f-0898-485d-9170-5cfe01218c8f",
+          "query": {
+            "query_string": "tool:blockboard AND (action:block OR action:unblock OR action:expire)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10
+                },
+                "fields": [
+                  "indicator_city_name"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "10f8f83a-1e52-4695-9d1e-834411bbb775",
+          "query": {
+            "query_string": "tool:blockboard AND action:block AND _exists_:indicator_city_name",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10
+                },
+                "fields": [
+                  "indicator_country_code"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "5fd6c0f4-7d0c-48e0-b8bb-90cd7a5079c8",
+          "query": {
+            "query_string": "tool:blockboard AND action:block",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d8a68439-8009-4430-a97c-ce136277ba1d",
+          "query": {
+            "query_string": "tool:blockboard AND action:block",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "acfa55ca-f69c-54da-bae0-0726c3277a96",
+          "query": {
+            "query_string": "tool:blockboard AND action:unblock",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -769,123 +950,6 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "d8a68439-8009-4430-a97c-ce136277ba1d",
-          "query": {
-            "query_string": "tool:blockboard AND action:block",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [],
-          "timerange": {
-            "range": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "acfa55ca-f69c-54da-bae0-0726c3277a96",
-          "query": {
-            "query_string": "tool:blockboard AND action:unblock",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [],
-          "timerange": {
-            "range": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "action",
-              "indicator",
-              "result"
-            ],
-            "show_message_row": true,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "0c74f87d-410b-5629-b890-d02223e67508",
-          "query": {
-            "query_string": "tool:blockboard AND level:3",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [],
-          "timerange": {
-            "range": 604800,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
           "id": "c2f42b95-cf6a-4ee5-8337-8dc4ca0dec8c",
           "query": {
             "query_string": "tool:blockboard AND action:block AND itype:ip",
@@ -906,14 +970,14 @@
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": true,
-            "row_limit": 10,
+            "row_limit": 5,
             "row_pivots": [
               {
                 "config": {
-                  "limit": 10
+                  "limit": 5
                 },
                 "fields": [
-                  "indicator_country_code"
+                  "itype"
                 ],
                 "type": "values"
               }
@@ -935,80 +999,16 @@
               }
             ],
             "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "group"
-            }
+            "visualization": "pie",
+            "visualization_config": null
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "5fd6c0f4-7d0c-48e0-b8bb-90cd7a5079c8",
+          "id": "d811f0fe-8962-4208-a188-3bf04faef228",
           "query": {
             "query_string": "tool:blockboard AND action:block",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [],
-          "timerange": {
-            "range": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": 10,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 10
-                },
-                "fields": [
-                  "reason"
-                ],
-                "type": "values"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "count()",
-                "type": "series"
-              }
-            ],
-            "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "group"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "db6d399d-8951-513b-b560-d1ce121ec896",
-          "query": {
-            "query_string": "tool:blockboard AND action:block AND _exists_:reason",
             "type": "elasticsearch"
           },
           "stream_categories": [],

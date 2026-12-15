@@ -113,6 +113,52 @@
       "widgets": [
         {
           "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "8b0fb4d1-dc3e-4649-8fcc-a124ea276a48",
+          "query": {
+            "query_string": "kn_event_type:ARP_Conflict",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
             "column_limit": 8,
             "column_pivots": [
               {
@@ -229,6 +275,52 @@
         },
         {
           "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "446b1588-2281-4418-8379-5e140b2b737b",
+          "query": {
+            "query_string": "kn_event_type:Wireguard_Success",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
             "decorators": [],
             "fields": [
               "timestamp",
@@ -280,7 +372,7 @@
                   "skip_empty_values": true
                 },
                 "fields": [
-                  "kn_event_type"
+                  "kn_conflict_ip"
                 ],
                 "type": "values"
               }
@@ -302,106 +394,18 @@
               }
             ],
             "units": {},
-            "visualization": "pie",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "e5e9f4c6-aa61-4b1e-bcdd-32945f63b719",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "from": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
+            "visualization": "bar",
             "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "group"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "446b1588-2281-4418-8379-5e140b2b737b",
-          "query": {
-            "query_string": "kn_event_type:Wireguard_Success",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "from": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "8b0fb4d1-dc3e-4649-8fcc-a124ea276a48",
+          "id": "9a803f79-cc63-4d06-ab7b-942328df6758",
           "query": {
             "query_string": "kn_event_type:ARP_Conflict",
             "type": "elasticsearch"
@@ -477,7 +481,7 @@
                   "skip_empty_values": true
                 },
                 "fields": [
-                  "kn_conflict_ip"
+                  "kn_event_type"
                 ],
                 "type": "values"
               }
@@ -499,20 +503,16 @@
               }
             ],
             "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "group"
-            }
+            "visualization": "pie",
+            "visualization_config": null
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "9a803f79-cc63-4d06-ab7b-942328df6758",
+          "id": "e5e9f4c6-aa61-4b1e-bcdd-32945f63b719",
           "query": {
-            "query_string": "kn_event_type:ARP_Conflict",
+            "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],

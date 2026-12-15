@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "key:sshd AND audit_type:SYSCALL AND NOT exe:(\"/var/ossec/bin/wazuh-syscheckd\" OR \"/usr/sbin/sshd\")",
+    "query": "key:sshd AND audit_type:SYSCALL AND NOT exe:(\"/var/ossec/bin/wazuh-syscheckd\" OR \"/usr/sbin/sshd\") AND NOT (source:RedOS-Workstation AND audit_user:1000)",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -117,7 +117,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-11-27T07:31:59.967Z",
+  "matched_at": "2026-12-14T19:51:31.324Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -150,5 +150,5 @@
     "high"
   ],
   "title": "LNX - Изменение sshd_config",
-  "updated_at": "2026-11-11T13:28:07.119Z"
+  "updated_at": "2026-12-15T02:49:53.806Z"
 }

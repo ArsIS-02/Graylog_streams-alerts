@@ -129,14 +129,19 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "28419dfb-4769-41bd-b7e8-898192677556",
+          "id": "ca9c0411-c32c-4d79-b736-82260f82569d",
           "query": {
-            "query_string": "priority:3",
+            "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],
           "streams": [
-            "000000000000000000000002"
+            "6a36313088b8df857cfde88f",
+            "6a37eff6e24d85dd10885bca",
+            "6a3630b288b8df857cfde575",
+            "6ace5fc8f4876d4ecb1a556b",
+            "6a362fa188b8df857cfdd94e",
+            "6aafbd5619d17c02a62559a4"
           ],
           "timerange": {
             "from": 86400,
@@ -146,13 +151,37 @@
         },
         {
           "config": {
-            "column_limit": null,
-            "column_pivots": [],
+            "column_limit": 8,
+            "column_pivots": [
+              {
+                "config": {
+                  "limit": 8,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "streams"
+                ],
+                "type": "values"
+              }
+            ],
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
             "row_limit": null,
-            "row_pivots": [],
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
             "series": [
               {
                 "config": {
@@ -164,18 +193,18 @@
             ],
             "sort": [],
             "units": {},
-            "visualization": "numeric",
+            "visualization": "bar",
             "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
+              "axis_config": null,
+              "axis_type": "linear",
+              "barmode": "stack"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "ca9c0411-c32c-4d79-b736-82260f82569d",
+          "id": "cbbfe6ff-ce02-4667-ab7e-593cc164ea6d",
           "query": {
             "query_string": "",
             "type": "elasticsearch"
@@ -226,9 +255,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "d624932c-8806-40ac-8b5e-484f951ffba5",
+          "id": "28419dfb-4769-41bd-b7e8-898192677556",
           "query": {
-            "query_string": "",
+            "query_string": "priority:3",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -362,37 +391,13 @@
         },
         {
           "config": {
-            "column_limit": 8,
-            "column_pivots": [
-              {
-                "config": {
-                  "limit": 8,
-                  "skip_empty_values": true
-                },
-                "fields": [
-                  "streams"
-                ],
-                "type": "values"
-              }
-            ],
+            "column_limit": null,
+            "column_pivots": [],
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
             "row_limit": null,
-            "row_pivots": [
-              {
-                "config": {
-                  "interval": {
-                    "scaling": 1.0,
-                    "type": "auto"
-                  }
-                },
-                "fields": [
-                  "timestamp"
-                ],
-                "type": "time"
-              }
-            ],
+            "row_pivots": [],
             "series": [
               {
                 "config": {
@@ -404,30 +409,25 @@
             ],
             "sort": [],
             "units": {},
-            "visualization": "bar",
+            "visualization": "numeric",
             "visualization_config": {
-              "axis_config": null,
-              "axis_type": "linear",
-              "barmode": "stack"
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "cbbfe6ff-ce02-4667-ab7e-593cc164ea6d",
+          "id": "d624932c-8806-40ac-8b5e-484f951ffba5",
           "query": {
             "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],
           "streams": [
-            "6a36313088b8df857cfde88f",
-            "6a37eff6e24d85dd10885bca",
-            "6a3630b288b8df857cfde575",
-            "6ace5fc8f4876d4ecb1a556b",
-            "6a362fa188b8df857cfdd94e",
-            "6aafbd5619d17c02a62559a4"
+            "000000000000000000000002"
           ],
           "timerange": {
             "from": 86400,

@@ -73,6 +73,64 @@
       "widgets": [
         {
           "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": true,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15
+                },
+                "fields": [
+                  "fields.mitre_tactic"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": "Событий",
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": null
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "9387f2ba-fe1d-4ff9-a6f9-ecae491039e7",
+          "query": {
+            "query_string": "_exists_:fields.mitre_technique",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "000000000000000000000002"
+          ],
+          "timerange": {
+            "range": 604800,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
             "column_limit": 10,
             "column_pivots": [
               {
@@ -251,64 +309,6 @@
           "filter": null,
           "filters": [],
           "id": "33f05883-c3b7-4fb1-af1e-4e6fc2d448b2",
-          "query": {
-            "query_string": "_exists_:fields.mitre_technique",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "000000000000000000000002"
-          ],
-          "timerange": {
-            "range": 604800,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": true,
-            "row_limit": 15,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 15
-                },
-                "fields": [
-                  "fields.mitre_tactic"
-                ],
-                "type": "values"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": "Событий",
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "count()",
-                "type": "series"
-              }
-            ],
-            "units": {},
-            "visualization": "bar",
-            "visualization_config": null
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "9387f2ba-fe1d-4ff9-a6f9-ecae491039e7",
           "query": {
             "query_string": "_exists_:fields.mitre_technique",
             "type": "elasticsearch"

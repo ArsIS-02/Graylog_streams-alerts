@@ -27,7 +27,7 @@
       "wazuh_rule_desc",
       "source"
     ],
-    "query": "tool:wazuh AND rule_level:[9 TO 11] AND NOT (rule_id:31151 AND data_id:[400 TO 401] AND (data_url:\"/api/v2/auth/refresh-token\" OR data_url:\"/api/v2/dashboard/reviews/list\" OR data_url:\"/api/v2/notifications/unread-count\" OR data_url:\"/api/v2/users/mentionable?q=\")) AND NOT (rule_id:80710 AND data_audit_prom:0) AND NOT (rule_id:521 AND data_title:/.*\\/var\\/lib\\/containers\\/storage\\/overlay\\/.*/)",
+    "query": "tool:wazuh AND rule_level:[9 TO 11] AND NOT (rule_id:31151 AND data_id:[400 TO 401] AND (data_url:\"/api/v2/auth/refresh-token\" OR data_url:\"/api/v2/dashboard/reviews/list\" OR data_url:\"/api/v2/notifications/unread-count\" OR data_url:\"/api/v2/users/mentionable?q=\")) AND NOT (rule_id:80710 AND data_audit_prom:0) AND NOT (rule_id:521 AND data_title:/.*\\/var\\/lib\\/containers\\/storage\\/overlay\\/.*/) AND NOT (rule_id:80710 AND data_audit_dev:veth*) AND NOT (rule_id:17101 AND source:homelab.monitoring.test)",
     "query_parameters": [],
     "search_within_ms": 60000,
     "series": [
@@ -140,7 +140,7 @@
     "host",
     "wazuh_rule_id"
   ],
-  "matched_at": "2026-12-14T16:12:19.043Z",
+  "matched_at": "2026-12-15T12:46:19.043Z",
   "notification_settings": {
     "backlog_size": 1,
     "grace_period_ms": 3600000
@@ -165,5 +165,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "WAZUH - Важный алерт (уровень 9-11)",
-  "updated_at": "2026-12-13T15:01:35.542Z"
+  "updated_at": "2026-12-15T02:49:53.113Z"
 }

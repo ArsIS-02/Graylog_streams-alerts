@@ -101,15 +101,73 @@
       "widgets": [
         {
           "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "kn_conflict_ip"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count(source)"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "66f8a58d-b8a0-4640-a539-86087c44714d",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 3600,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
             "decorators": [],
             "fields": [
               "timestamp",
               "source",
+              "facility",
               "level",
               "message"
             ],
-            "show_message_row": false,
-            "show_summary": false,
+            "show_message_row": true,
+            "show_summary": true,
             "sort": [
               {
                 "direction": "Descending",
@@ -123,9 +181,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "4c135e0e-98c8-4175-9daa-24d243dfc59d",
+          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
           "query": {
-            "query_string": "kn_event_type:(Wireguard_Failed OR Wireguard_Success)",
+            "query_string": "message:\"dropbear\"",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -133,7 +191,7 @@
             "6a36313088b8df857cfde88f"
           ],
           "timerange": {
-            "from": 86400,
+            "range": 0,
             "type": "relative"
           },
           "type": "messages"
@@ -253,8 +311,8 @@
               "level",
               "message"
             ],
-            "show_message_row": true,
-            "show_summary": true,
+            "show_message_row": false,
+            "show_summary": false,
             "sort": [
               {
                 "direction": "Descending",
@@ -268,9 +326,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "db830b59-781a-4649-ba03-157e96003272",
+          "id": "4c135e0e-98c8-4175-9daa-24d243dfc59d",
           "query": {
-            "query_string": "message:\"WifiMonitor\" AND message:(\"deauthenticated\" OR \"authenticated\")",
+            "query_string": "kn_event_type:(Wireguard_Failed OR Wireguard_Success)",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -278,7 +336,7 @@
             "6a36313088b8df857cfde88f"
           ],
           "timerange": {
-            "range": 0,
+            "from": 86400,
             "type": "relative"
           },
           "type": "messages"
@@ -289,7 +347,6 @@
             "fields": [
               "timestamp",
               "source",
-              "facility",
               "level",
               "message"
             ],
@@ -308,9 +365,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
+          "id": "db830b59-781a-4649-ba03-157e96003272",
           "query": {
-            "query_string": "message:\"dropbear\"",
+            "query_string": "message:\"WifiMonitor\" AND message:(\"deauthenticated\" OR \"authenticated\")",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -362,63 +419,6 @@
             "type": "relative"
           },
           "type": "messages"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": 15,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 15,
-                  "skip_empty_values": true
-                },
-                "fields": [
-                  "kn_conflict_ip"
-                ],
-                "type": "values"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count(source)"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": {},
-              "axis_type": "linear",
-              "barmode": "group"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "66f8a58d-b8a0-4640-a539-86087c44714d",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "from": 3600,
-            "type": "relative"
-          },
-          "type": "aggregation"
         }
       ]
     }
