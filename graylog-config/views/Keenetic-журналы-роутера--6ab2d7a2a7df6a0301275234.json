@@ -106,6 +106,131 @@
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "329a6508-ce00-4818-a203-46a4229618e1",
+          "query": {
+            "query_string": "message:\"network conflict\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "level",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "db830b59-781a-4649-ba03-157e96003272",
+          "query": {
+            "query_string": "message:\"WifiMonitor\" AND message:(\"deauthenticated\" OR \"authenticated\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "range": 0,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "facility",
+              "level",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
+          "query": {
+            "query_string": "message:\"dropbear\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "range": 0,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
             "row_limit": 15,
             "row_pivots": [
               {
@@ -162,9 +287,48 @@
             "fields": [
               "timestamp",
               "source",
-              "facility",
               "level",
               "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "4c135e0e-98c8-4175-9daa-24d243dfc59d",
+          "query": {
+            "query_string": "kn_event_type:(Wireguard_Failed OR Wireguard_Success)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "arp_ip",
+              "arp_mac1",
+              "arp_mac2"
             ],
             "show_message_row": true,
             "show_summary": true,
@@ -181,53 +345,7 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "ac9670cc-1abf-47b1-ac10-8dbc0c990382",
-          "query": {
-            "query_string": "message:\"dropbear\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "range": 0,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "329a6508-ce00-4818-a203-46a4229618e1",
+          "id": "60d15e11-5673-40b9-b1d3-4e822c1f86a4",
           "query": {
             "query_string": "message:\"network conflict\"",
             "type": "elasticsearch"
@@ -237,10 +355,10 @@
             "6a36313088b8df857cfde88f"
           ],
           "timerange": {
-            "from": 300,
+            "from": 86400,
             "type": "relative"
           },
-          "type": "aggregation"
+          "type": "messages"
         },
         {
           "config": {
@@ -301,124 +419,6 @@
             "type": "relative"
           },
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "level",
-              "message"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "4c135e0e-98c8-4175-9daa-24d243dfc59d",
-          "query": {
-            "query_string": "kn_event_type:(Wireguard_Failed OR Wireguard_Success)",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "level",
-              "message"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "db830b59-781a-4649-ba03-157e96003272",
-          "query": {
-            "query_string": "message:\"WifiMonitor\" AND message:(\"deauthenticated\" OR \"authenticated\")",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "range": 0,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "arp_ip",
-              "arp_mac1",
-              "arp_mac2"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "60d15e11-5673-40b9-b1d3-4e822c1f86a4",
-          "query": {
-            "query_string": "message:\"network conflict\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
         }
       ]
     }
