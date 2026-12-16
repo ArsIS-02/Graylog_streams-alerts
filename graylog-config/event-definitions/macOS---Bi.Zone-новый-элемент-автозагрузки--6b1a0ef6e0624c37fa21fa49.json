@@ -21,7 +21,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\"",
+    "query": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\" AND NOT asep_file_path:\"*GoogleUpdater*\" AND NOT asep_file_path:\"*nomachine*\"",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [
@@ -134,7 +134,7 @@
     "host",
     "path"
   ],
-  "matched_at": "2026-12-15T16:09:07.323Z",
+  "matched_at": "2026-12-16T06:09:07.323Z",
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 604800000
@@ -168,5 +168,5 @@
     "medium"
   ],
   "title": "macOS - Bi.Zone: новый элемент автозагрузки",
-  "updated_at": "2026-12-10T02:53:45.920Z"
+  "updated_at": "2026-12-16T05:53:38.625Z"
 }
