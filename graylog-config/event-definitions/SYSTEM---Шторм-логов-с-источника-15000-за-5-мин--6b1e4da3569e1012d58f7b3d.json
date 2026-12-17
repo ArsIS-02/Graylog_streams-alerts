@@ -56,10 +56,10 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-16T15:12:47.269Z",
+  "matched_at": "2026-12-17T12:32:47.269Z",
   "notification_settings": {
     "backlog_size": 5,
-    "grace_period_ms": 300000
+    "grace_period_ms": 3600000
   },
   "notifications": [
     {
@@ -85,5 +85,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "SYSTEM - Шторм логов с источника (15000+ за 5 мин)",
-  "updated_at": "2026-12-13T09:59:37.232Z"
+  "updated_at": "2026-12-17T12:39:02.526Z"
 }

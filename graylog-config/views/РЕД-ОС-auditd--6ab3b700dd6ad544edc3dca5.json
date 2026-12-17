@@ -168,52 +168,6 @@
             "formatting_settings": null,
             "rollup": false,
             "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "51c8fffa-4a76-41b9-b999-11ada73259b2",
-          "query": {
-            "query_string": "audit_type:\"EXECVE\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
             "row_pivots": [
               {
                 "config": {
@@ -313,97 +267,23 @@
         },
         {
           "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "audit_type",
-              "ses",
-              "comm",
-              "pid",
-              "exe",
-              "msg"
-            ],
-            "show_message_row": true,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "caefbd25-5a45-4f70-841c-66ff91c1fe44",
-          "query": {
-            "query_string": "audit_type:(\"SERVICE_START\" OR \"SERVICE_STOP\")",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "audit_type",
-              "uid",
-              "auid",
-              "message"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "7f0382bd-a426-4209-b8b4-bb27c4dd14de",
-          "query": {
-            "query_string": "audit_type:(\"USER_START\" OR \"USER_END\" OR \"USER_LOGIN\")",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
+            "row_limit": 15,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 15
+                },
+                "fields": [
+                  "syslog_hostname"
+                ],
+                "type": "values"
+              }
+            ],
             "series": [
               {
                 "config": {
@@ -413,22 +293,28 @@
                 "function": "count()"
               }
             ],
-            "sort": [],
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "syslog_hostname",
+                "type": "pivot"
+              }
+            ],
             "units": {},
-            "visualization": "numeric",
+            "visualization": "bar",
             "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
+              "axis_config": {},
+              "axis_type": "linear",
+              "barmode": "group"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "9da72621-6218-4cce-a49e-f2173e9cc683",
+          "id": "4c58a687-3fb3-40da-b626-a54260f4e449",
           "query": {
-            "query_string": "audit_type:\"SYSCALL\"",
+            "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -513,6 +399,98 @@
           "description": null,
           "filter": null,
           "filters": [],
+          "id": "51c8fffa-4a76-41b9-b999-11ada73259b2",
+          "query": {
+            "query_string": "audit_type:\"EXECVE\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "9da72621-6218-4cce-a49e-f2173e9cc683",
+          "query": {
+            "query_string": "audit_type:\"SYSCALL\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
           "id": "59192d0a-a369-4f75-a6ae-b295ae78d40e",
           "query": {
             "query_string": "audit_type:(\"USER_START\" OR \"USER_END\")",
@@ -545,23 +523,56 @@
         },
         {
           "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "audit_type",
+              "ses",
+              "comm",
+              "pid",
+              "exe",
+              "msg"
+            ],
+            "show_message_row": true,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "caefbd25-5a45-4f70-841c-66ff91c1fe44",
+          "query": {
+            "query_string": "audit_type:(\"SERVICE_START\" OR \"SERVICE_STOP\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
-            "row_limit": 15,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 15
-                },
-                "fields": [
-                  "syslog_hostname"
-                ],
-                "type": "values"
-              }
-            ],
+            "row_limit": null,
+            "row_pivots": [],
             "series": [
               {
                 "config": {
@@ -571,26 +582,20 @@
                 "function": "count()"
               }
             ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "syslog_hostname",
-                "type": "pivot"
-              }
-            ],
+            "sort": [],
             "units": {},
-            "visualization": "bar",
+            "visualization": "numeric",
             "visualization_config": {
-              "axis_config": {},
-              "axis_type": "linear",
-              "barmode": "group"
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "4c58a687-3fb3-40da-b626-a54260f4e449",
+          "id": "99ef4af0-024d-426f-8e73-dc9b2c5a13d7",
           "query": {
             "query_string": "",
             "type": "elasticsearch"
@@ -604,6 +609,47 @@
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "audit_type",
+              "uid",
+              "auid",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "7f0382bd-a426-4209-b8b4-bb27c4dd14de",
+          "query": {
+            "query_string": "audit_type:(\"USER_START\" OR \"USER_END\" OR \"USER_LOGIN\")",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6aafbd5619d17c02a62559a4"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "messages"
         },
         {
           "config": {
@@ -658,52 +704,6 @@
           "filter": null,
           "filters": [],
           "id": "c292a33d-9293-4967-a6f2-7c04e12522b5",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "99ef4af0-024d-426f-8e73-dc9b2c5a13d7",
           "query": {
             "query_string": "",
             "type": "elasticsearch"

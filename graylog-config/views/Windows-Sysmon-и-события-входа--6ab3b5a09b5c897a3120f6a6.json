@@ -191,62 +191,13 @@
         },
         {
           "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "win_user",
-              "win_channel"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "c1efc169-5afe-4509-945c-c15e89090854",
-          "query": {
-            "query_string": "winlogbeat_winlog_event_id:\"4624\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
-            "row_limit": 15,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 15
-                },
-                "fields": [
-                  "win_channel"
-                ],
-                "type": "values"
-              }
-            ],
+            "row_limit": null,
+            "row_pivots": [],
             "series": [
               {
                 "config": {
@@ -258,218 +209,20 @@
             ],
             "sort": [],
             "units": {},
-            "visualization": "bar",
+            "visualization": "numeric",
             "visualization_config": {
-              "axis_config": {},
-              "axis_type": "logarithmic",
-              "barmode": "overlay"
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
             }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "77dc581e-a869-411b-adcd-410a3bbac0f8",
+          "id": "190a9487-06c0-423f-b969-5effb347ae7c",
           "query": {
             "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 300,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "55f0f8ab-9650-4c4f-a165-c755cfd62f73",
-          "query": {
-            "query_string": "win_event_id:\"13\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [
-              {
-                "config": {
-                  "interval": {
-                    "type": "timeunit",
-                    "unit": "minutes",
-                    "value": 15
-                  }
-                },
-                "fields": [
-                  "timestamp"
-                ],
-                "type": "time"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "line",
-            "visualization_config": {
-              "axis_config": {},
-              "axis_type": "linear",
-              "interpolation": "linear"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "3dff6b0b-05de-40ff-ad4d-626e92aaf6f3",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "02c112e2-7643-456f-a9be-44573250c1bf",
-          "query": {
-            "query_string": "win_event_id:\"7\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a3630b288b8df857cfde575"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "98a52766-c9fc-48df-8d99-f2b58fa8a3ed",
-          "query": {
-            "query_string": "win_event_id:\"4624\"",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -571,33 +324,51 @@
         },
         {
           "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "win_event_id",
-              "win_host",
-              "win_image",
-              "win_user",
-              "message"
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10,
+                  "skip_empty_values": true
+                },
+                "fields": [
+                  "winlogbeat_event_code"
+                ],
+                "type": "values"
+              }
             ],
-            "show_message_row": false,
-            "show_summary": false,
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
             "sort": [
               {
                 "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
+                "field": "count()",
+                "type": "series"
               }
             ],
-            "units": {}
+            "units": {},
+            "visualization": "pie",
+            "visualization_config": null
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "89905832-fcde-4185-a76f-ade36bea9483",
+          "id": "0053f03a-8ab7-41db-b135-5d8427216971",
           "query": {
-            "query_string": "win_event_id:\"13\" OR win_event_id:\"4624\"",
+            "query_string": "_exists_:win_event_id",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -608,7 +379,7 @@
             "from": 86400,
             "type": "relative"
           },
-          "type": "messages"
+          "type": "aggregation"
         },
         {
           "config": {
@@ -641,9 +412,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "190a9487-06c0-423f-b969-5effb347ae7c",
+          "id": "55f0f8ab-9650-4c4f-a165-c755cfd62f73",
           "query": {
-            "query_string": "",
+            "query_string": "win_event_id:\"13\"",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -655,6 +426,85 @@
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "win_host",
+              "win_image",
+              "win_registry_key",
+              "win_user"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "011f9901-a63c-455f-a451-03507d88199f",
+          "query": {
+            "query_string": "win_event_id:\"13\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "win_user",
+              "win_channel"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "c1efc169-5afe-4509-945c-c15e89090854",
+          "query": {
+            "query_string": "winlogbeat_winlog_event_id:\"4624\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "messages"
         },
         {
           "config": {
@@ -720,16 +570,63 @@
         },
         {
           "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "02c112e2-7643-456f-a9be-44573250c1bf",
+          "query": {
+            "query_string": "win_event_id:\"7\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
             "decorators": [],
             "fields": [
               "timestamp",
+              "win_event_id",
               "win_host",
               "win_image",
-              "win_registry_key",
-              "win_user"
+              "win_user",
+              "message"
             ],
-            "show_message_row": true,
-            "show_summary": true,
+            "show_message_row": false,
+            "show_summary": false,
             "sort": [
               {
                 "direction": "Descending",
@@ -743,9 +640,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "011f9901-a63c-455f-a451-03507d88199f",
+          "id": "89905832-fcde-4185-a76f-ade36bea9483",
           "query": {
-            "query_string": "win_event_id:\"13\"",
+            "query_string": "win_event_id:\"13\" OR win_event_id:\"4624\"",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -753,7 +650,7 @@
             "6a3630b288b8df857cfde575"
           ],
           "timerange": {
-            "from": 300,
+            "from": 86400,
             "type": "relative"
           },
           "type": "messages"
@@ -765,15 +662,14 @@
             "event_annotation": false,
             "formatting_settings": null,
             "rollup": false,
-            "row_limit": 10,
+            "row_limit": 15,
             "row_pivots": [
               {
                 "config": {
-                  "limit": 10,
-                  "skip_empty_values": true
+                  "limit": 15
                 },
                 "fields": [
-                  "winlogbeat_event_code"
+                  "win_channel"
                 ],
                 "type": "values"
               }
@@ -787,24 +683,128 @@
                 "function": "count()"
               }
             ],
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "count()",
-                "type": "series"
-              }
-            ],
+            "sort": [],
             "units": {},
-            "visualization": "pie",
-            "visualization_config": null
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "logarithmic",
+              "barmode": "overlay"
+            }
           },
           "context": null,
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "0053f03a-8ab7-41db-b135-5d8427216971",
+          "id": "77dc581e-a869-411b-adcd-410a3bbac0f8",
           "query": {
-            "query_string": "_exists_:win_event_id",
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "type": "timeunit",
+                    "unit": "minutes",
+                    "value": 15
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "line",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "linear",
+              "interpolation": "linear"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "3dff6b0b-05de-40ff-ad4d-626e92aaf6f3",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a3630b288b8df857cfde575"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "98a52766-c9fc-48df-8d99-f2b58fa8a3ed",
+          "query": {
+            "query_string": "win_event_id:\"4624\"",
             "type": "elasticsearch"
           },
           "stream_categories": [],

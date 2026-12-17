@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-12-16T17:07:39.226Z",
+  "description": null,
+  "errors": null,
+  "id": "6b22c55ba631cfe6bea7593c",
+  "modified_at": "2026-12-16T17:07:39.226Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"default: event_code type guard\"\nwhen\n  has_field(\"event_code\")\n  AND regex(\"^[0-9]+$\", to_string($message.event_code)).matches == false\nthen\n  set_field(\"audit_event_code\", to_string($message.event_code));\n  remove_field(\"event_code\");\nend",
+  "title": "default: event_code type guard"
+}

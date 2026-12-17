@@ -204,14 +204,65 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "28419dfb-4769-41bd-b7e8-898192677556",
+          "id": "d624932c-8806-40ac-8b5e-484f951ffba5",
           "query": {
-            "query_string": "priority:3",
+            "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],
           "streams": [
             "000000000000000000000002"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "card(source)"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "8d27ae2d-6df1-4650-bb43-500e9eeb4e8d",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a36313088b8df857cfde88f",
+            "6a37eff6e24d85dd10885bca",
+            "6a3630b288b8df857cfde575",
+            "6ace5fc8f4876d4ecb1a556b",
+            "6a362fa188b8df857cfdd94e",
+            "6aafbd5619d17c02a62559a4"
           ],
           "timerange": {
             "from": 86400,
@@ -382,14 +433,19 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "d624932c-8806-40ac-8b5e-484f951ffba5",
+          "id": "ca9c0411-c32c-4d79-b736-82260f82569d",
           "query": {
             "query_string": "",
             "type": "elasticsearch"
           },
           "stream_categories": [],
           "streams": [
-            "000000000000000000000002"
+            "6a36313088b8df857cfde88f",
+            "6a37eff6e24d85dd10885bca",
+            "6a3630b288b8df857cfde575",
+            "6ace5fc8f4876d4ecb1a556b",
+            "6a362fa188b8df857cfdd94e",
+            "6aafbd5619d17c02a62559a4"
           ],
           "timerange": {
             "from": 86400,
@@ -428,70 +484,14 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "ca9c0411-c32c-4d79-b736-82260f82569d",
+          "id": "28419dfb-4769-41bd-b7e8-898192677556",
           "query": {
-            "query_string": "",
+            "query_string": "priority:3",
             "type": "elasticsearch"
           },
           "stream_categories": [],
           "streams": [
-            "6a36313088b8df857cfde88f",
-            "6a37eff6e24d85dd10885bca",
-            "6a3630b288b8df857cfde575",
-            "6ace5fc8f4876d4ecb1a556b",
-            "6a362fa188b8df857cfdd94e",
-            "6aafbd5619d17c02a62559a4"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "card(source)"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "8d27ae2d-6df1-4650-bb43-500e9eeb4e8d",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a36313088b8df857cfde88f",
-            "6a37eff6e24d85dd10885bca",
-            "6a3630b288b8df857cfde575",
-            "6ace5fc8f4876d4ecb1a556b",
-            "6a362fa188b8df857cfdd94e",
-            "6aafbd5619d17c02a62559a4"
+            "000000000000000000000002"
           ],
           "timerange": {
             "from": 86400,
