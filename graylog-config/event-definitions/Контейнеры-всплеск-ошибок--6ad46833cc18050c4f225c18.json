@@ -23,7 +23,7 @@
     "group_by": [
       "container_name"
     ],
-    "query": "(loglevel:(error OR fatal) OR message:(error OR fatal OR panic OR exception OR traceback)) AND _exists_:container_name AND NOT container_name:(cadvisor OR fluent-bit OR promtail OR blackbox OR caddy) AND NOT message:\"SSL_write() failed\" AND NOT (container_name:dozzle AND message:\"context deadline exceeded\") AND NOT (container_name:netalertx AND message:\"forcefully terminated\")",
+    "query": "(loglevel:(error OR fatal) OR message:(error OR fatal OR panic OR exception OR traceback)) AND _exists_:container_name AND NOT container_name:(cadvisor OR fluent-bit OR promtail OR blackbox OR caddy) AND NOT message:\"SSL_write() failed\" AND NOT (container_name:dozzle AND message:\"context deadline exceeded\") AND NOT (container_name:netalertx AND message:\"forcefully terminated\") AND NOT (container_name:grafana AND message:\"Failed to write gzipped response\")",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [
@@ -44,7 +44,7 @@
   "field_spec": {},
   "id": "6ad46833cc18050c4f225c18",
   "key_spec": [],
-  "matched_at": "2026-12-17T12:54:15.243Z",
+  "matched_at": "2026-12-18T12:24:15.243Z",
   "notification_settings": {
     "backlog_size": 0,
     "grace_period_ms": 0
@@ -73,5 +73,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "Контейнеры: всплеск ошибок",
-  "updated_at": "2026-11-18T14:53:41.662Z"
+  "updated_at": "2026-12-18T12:44:12.489Z"
 }

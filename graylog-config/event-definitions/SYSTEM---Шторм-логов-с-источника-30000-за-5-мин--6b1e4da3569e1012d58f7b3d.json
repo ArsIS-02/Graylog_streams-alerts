@@ -11,7 +11,7 @@
         },
         "right": {
           "expr": "number",
-          "value": 15000.0
+          "value": 30000.0
         }
       }
     },
@@ -38,7 +38,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Источник присылает аномально много сообщений (>15000 за 5 минут). Признак шторма логов, который может переполнить буферы Graylog и остановить приём. Пример 13.12.2026: задача GovernedFeatureUsageProcessing на W11-Desktop порождала ~21 taskhostw.exe/с.",
+  "description": "Источник присылает аномально много сообщений (>15000 за 5 минут). Признак шторма логов, который может переполнить буферы Graylog и остановить приём. Пример 13.12.2026: задача GovernedFeatureUsageProcessing на W11-Desktop порождала ~21 taskhostw.exe/с.\n[2026-12-18] Порог поднят 15000→30000/5мин по решению Игоря (шум от работы агентов). Grace period 1 ч был уже настроен.",
   "field_spec": {
     "host": {
       "data_type": "string",
@@ -56,7 +56,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-17T12:32:47.269Z",
+  "matched_at": "2026-12-18T11:12:47.269Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 3600000
@@ -84,6 +84,6 @@
   ],
   "tactics_techniques": [],
   "tags": [],
-  "title": "SYSTEM - Шторм логов с источника (15000+ за 5 мин)",
-  "updated_at": "2026-12-17T12:39:02.526Z"
+  "title": "SYSTEM - Шторм логов с источника (30000+ за 5 мин)",
+  "updated_at": "2026-12-18T09:53:03.089Z"
 }

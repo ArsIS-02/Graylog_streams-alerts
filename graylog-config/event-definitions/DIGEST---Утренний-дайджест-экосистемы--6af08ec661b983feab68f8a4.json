@@ -1,6 +1,6 @@
 {
   "_scope": "DEFAULT",
-  "alert": true,
+  "alert": false,
   "config": {
     "conditions": {
       "expression": null
@@ -58,7 +58,7 @@
   },
   "id": "6af08ec661b983feab68f8a4",
   "key_spec": [],
-  "matched_at": "2026-12-17T03:47:02.986Z",
+  "matched_at": "2026-12-18T03:47:03.087Z",
   "notification_settings": {
     "backlog_size": 1,
     "grace_period_ms": 0
@@ -87,5 +87,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "DIGEST - Утренний дайджест экосистемы",
-  "updated_at": "2026-11-11T10:29:05.728Z"
+  "updated_at": "2026-12-18T09:52:32.838Z"
 }
