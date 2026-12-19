@@ -118,6 +118,44 @@
       "widgets": [
         {
           "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d4278c12-02e5-4b71-89d4-46c05a040456",
+          "query": {
+            "query_string": "message:\"context deadline exceeded\" AND container_name:promtail",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -157,6 +195,44 @@
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "1537012f-90de-4a26-8a0d-f89116c4c0c7",
+          "query": {
+            "query_string": "container_name:loki AND loglevel:error",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
         },
         {
           "config": {
@@ -347,82 +423,6 @@
             "type": "relative"
           },
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "message"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "d4278c12-02e5-4b71-89d4-46c05a040456",
-          "query": {
-            "query_string": "message:\"context deadline exceeded\" AND container_name:promtail",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6ad43d3fcc18050c4f1fa113"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "message"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "1537012f-90de-4a26-8a0d-f89116c4c0c7",
-          "query": {
-            "query_string": "container_name:loki AND loglevel:error",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6ad43d3fcc18050c4f1fa113"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
         },
         {
           "config": {

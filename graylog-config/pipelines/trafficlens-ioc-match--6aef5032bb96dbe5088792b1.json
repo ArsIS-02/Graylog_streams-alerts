@@ -5,15 +5,17 @@
   "errors": null,
   "has_deprecated_functions": null,
   "id": "6aef5032bb96dbe5088792b1",
-  "modified_at": "2026-11-07T16:22:10.133Z",
-  "source": "pipeline \"trafficlens: ioc match\"\nstage 1 match either\nrule \"trafficlens: ioc keenetic ban IP\"\nrule \"trafficlens: ioc linux login src_ip\"\nrule \"trafficlens: ioc windows src IP\"\nend",
+  "modified_at": "2026-12-19T14:25:39.476Z",
+  "source": "pipeline \"trafficlens: ioc match\"\nstage 1 match either\nrule \"trafficlens: ioc keenetic ban IP\"\nrule \"trafficlens: ioc linux login src_ip\"\nrule \"trafficlens: ioc windows src IP\"\nrule \"trafficlens: ioc sysmon network dst IP\"\nrule \"trafficlens: ioc sysmon DNS query\"\nend",
   "stages": [
     {
       "match": "EITHER",
       "rules": [
         "trafficlens: ioc keenetic ban IP",
         "trafficlens: ioc linux login src_ip",
-        "trafficlens: ioc windows src IP"
+        "trafficlens: ioc windows src IP",
+        "trafficlens: ioc sysmon network dst IP",
+        "trafficlens: ioc sysmon DNS query"
       ],
       "stage": 1
     }

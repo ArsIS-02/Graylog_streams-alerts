@@ -21,7 +21,7 @@
     "execute_every_ms": 3600000,
     "filters": [],
     "group_by": [],
-    "query": "container_name:\"netalertx\" AND __disabled__:1",
+    "query": "container_name:\"netalertx\"",
     "query_parameters": [],
     "search_within_ms": 3600000,
     "series": [
@@ -38,11 +38,11 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Контейнер netalertx не прислал ни одного сообщения за час — остановлен или завис. [16.12] Отключено: netalertx пишет логи в файл, а не в stdout — почасовая \"тишина\" ложная.",
+  "description": "Контейнер netalertx не прислал ни одного сообщения за час — остановлен, завис или потеряна доставка логов. 19.12.2026 доставка journald через fluent-bit восстановлена; временный __disabled__:1 убран.",
   "field_spec": {},
   "id": "6ad8a510ee89e53dab55fdb6",
   "key_spec": [],
-  "matched_at": "2026-12-18T15:18:34.567Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 0,
     "grace_period_ms": 86400000
@@ -71,5 +71,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "Контейнеры: тишина — netalertx",
-  "updated_at": "2026-12-18T09:52:34.283Z"
+  "updated_at": "2026-12-19T06:06:14.676Z"
 }

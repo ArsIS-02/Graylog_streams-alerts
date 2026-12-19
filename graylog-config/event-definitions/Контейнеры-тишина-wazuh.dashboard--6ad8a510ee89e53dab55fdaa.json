@@ -21,7 +21,7 @@
     "execute_every_ms": 3600000,
     "filters": [],
     "group_by": [],
-    "query": "container_name:\"wazuh.dashboard\"",
+    "query": "(container_name:\"single-node-wazuh.dashboard\" OR container_name:\"wazuh.dashboard\")",
     "query_parameters": [],
     "search_within_ms": 3600000,
     "series": [
@@ -38,11 +38,11 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Контейнер wazuh.dashboard не прислал ни одного сообщения за час — остановлен или завис.",
+  "description": "Контейнер Wazuh Dashboard не прислал ни одного сообщения за час — остановлен, завис или потеряна доставка логов. Учитываются актуальное имя single-node-wazuh.dashboard и прежнее wazuh.dashboard.",
   "field_spec": {},
   "id": "6ad8a510ee89e53dab55fdaa",
   "key_spec": [],
-  "matched_at": "2026-12-18T15:18:34.682Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 0,
     "grace_period_ms": 86400000
@@ -71,5 +71,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "Контейнеры: тишина — wazuh.dashboard",
-  "updated_at": "2026-12-18T09:52:34.615Z"
+  "updated_at": "2026-12-19T06:06:14.194Z"
 }

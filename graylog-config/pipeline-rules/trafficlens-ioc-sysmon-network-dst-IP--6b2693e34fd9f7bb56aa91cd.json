@@ -1,0 +1,12 @@
+{
+  "_scope": "DEFAULT",
+  "created_at": "2026-12-19T14:25:39.361Z",
+  "description": "Sysmon EventID 3: исходящее сетевое обращение к IP из базы IOC TrafficLens. Ставит tl_ioc_hit, tl_ioc_value, направление, процесс и сетевой контекст (глава 20).",
+  "errors": null,
+  "id": "6b2693e34fd9f7bb56aa91cd",
+  "modified_at": "2026-12-19T14:25:39.361Z",
+  "rule_builder": null,
+  "simulator_message": null,
+  "source": "rule \"trafficlens: ioc sysmon network dst IP\"\nwhen\n  has_field(\"winlogbeat_winlog_event_data_DestinationIp\")\n  AND has_field(\"winlogbeat_winlog_event_data_Initiated\")\n  AND to_string($message.winlogbeat_winlog_event_data_Initiated) == \"true\"\n  AND (to_string($message.winlogbeat_winlog_event_id) == \"3\" OR to_string($message.winlogbeat_event_code) == \"3\")\n  AND lookup_has_value(\"trafficlens-iocs\", to_string($message.winlogbeat_winlog_event_data_DestinationIp))\nthen\n  let ioc = to_string($message.winlogbeat_winlog_event_data_DestinationIp);\n  set_field(\"tl_ioc_hit\", true);\n  set_field(\"tl_ioc_type\", \"ip\");\n  set_field(\"tl_ioc_value\", ioc);\n  set_field(\"tl_ioc_ip\", ioc);\n  set_field(\"tl_ioc_info\", lookup_value(\"trafficlens-iocs\", ioc));\n  set_field(\"tl_ioc_observation\", \"network\");\n  set_field(\"tl_ioc_direction\", \"outbound\");\n  set_field(\"tl_ioc_process\", to_string($message.winlogbeat_winlog_event_data_Image));\n  set_field(\"tl_ioc_user\", to_string($message.winlogbeat_winlog_event_data_User));\n  set_field(\"tl_ioc_destination_port\", to_string($message.winlogbeat_winlog_event_data_DestinationPort));\n  set_field(\"tl_ioc_destination_hostname\", to_string($message.winlogbeat_winlog_event_data_DestinationHostname));\nend",
+  "title": "trafficlens: ioc sysmon network dst IP"
+}

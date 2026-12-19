@@ -1,0 +1,176 @@
+{
+  "_scope": "DEFAULT",
+  "alert": true,
+  "config": {
+    "conditions": {
+      "expression": {
+        "expr": ">=",
+        "left": {
+          "expr": "number-ref",
+          "ref": "count-"
+        },
+        "right": {
+          "expr": "number",
+          "value": 3.0
+        }
+      }
+    },
+    "cron_expression": null,
+    "cron_timezone": null,
+    "event_limit": 100,
+    "execute_every_ms": 300000,
+    "filters": [],
+    "group_by": [
+      "source",
+      "tl_ioc_value"
+    ],
+    "query": "tl_ioc_hit:true AND (tl_ioc_observation:network OR tl_ioc_observation:dns)",
+    "query_parameters": [],
+    "search_within_ms": 300000,
+    "series": [
+      {
+        "field": null,
+        "id": "count-",
+        "type": "count"
+      }
+    ],
+    "stream_categories": [],
+    "streams": [
+      "6a3630b288b8df857cfde575"
+    ],
+    "type": "aggregation-v1",
+    "use_cron_scheduling": false
+  },
+  "description": "Один Windows-хост три или более раз за пять минут обратился к одному IOC по сети или DNS. Группировка: source и tl_ioc_value.\nMITRE ATT&CK. Тактики: Command and Control. Техники: T1071 Application Layer Protocol. Уведомления не подключены: одиночные сетевой и DNS-детекты уже создают тикет и письмо, это правило добавляет контекст о повторяемости.",
+  "field_spec": {
+    "event": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.message}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "host": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.source}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ioc": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": true,
+          "template": "${source.tl_ioc_value}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ioc_info": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_ioc_info}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "ioc_type": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_ioc_type}",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_tactic": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "Command and Control",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_technique": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "T1071 Application Layer Protocol",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "mitre_techniques": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "T1071",
+          "type": "template-v1"
+        }
+      ]
+    },
+    "observation": {
+      "data_type": "string",
+      "providers": [
+        {
+          "exclude_empty_fields": true,
+          "require_values": false,
+          "template": "${source.tl_ioc_observation}",
+          "type": "template-v1"
+        }
+      ]
+    }
+  },
+  "id": "6b26941b4fd9f7bb56aa922b",
+  "key_spec": [
+    "host",
+    "ioc"
+  ],
+  "matched_at": null,
+  "notification_settings": {
+    "backlog_size": 5,
+    "grace_period_ms": 3600000
+  },
+  "notifications": [],
+  "priority": 3,
+  "scheduler": null,
+  "state": "ENABLED",
+  "storage": [
+    {
+      "streams": [
+        "000000000000000000000002"
+      ],
+      "type": "persist-to-streams-v1"
+    }
+  ],
+  "tactics_techniques": [],
+  "tags": [
+    "detection",
+    "trafficlens",
+    "high"
+  ],
+  "title": "TRAFFICLENS - Повторные обращения к IOC (3+ за 5 мин)",
+  "updated_at": "2026-12-19T14:26:36.350Z"
+}

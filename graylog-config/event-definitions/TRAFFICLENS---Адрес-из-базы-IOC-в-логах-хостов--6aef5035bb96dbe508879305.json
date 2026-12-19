@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "tl_ioc_hit:true",
+    "query": "tl_ioc_hit:true AND NOT (tl_ioc_observation:network OR tl_ioc_observation:dns)",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -141,5 +141,5 @@
     "high"
   ],
   "title": "TRAFFICLENS - Адрес из базы IOC в логах хостов",
-  "updated_at": "2026-11-11T13:28:31.524Z"
+  "updated_at": "2026-12-19T14:26:36.049Z"
 }

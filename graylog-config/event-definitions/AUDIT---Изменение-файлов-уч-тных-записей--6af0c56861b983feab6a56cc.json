@@ -11,7 +11,7 @@
     "execute_every_ms": 60000,
     "filters": [],
     "group_by": [],
-    "query": "audit AND PATH AND (\"/etc/passwd\" OR \"/etc/shadow\" OR \"/etc/group\" OR \"/etc/gshadow\") AND NOT source:RedOS-Workstation",
+    "query": "audit AND PATH AND (\"/etc/passwd\" OR \"/etc/shadow\" OR \"/etc/group\" OR \"/etc/gshadow\") AND NOT source:RedOS-Workstation AND NOT container_ro_file_t AND NOT full_message:\"/usr/bin/podman\"",
     "query_parameters": [],
     "search_within_ms": 60000,
     "series": [],
@@ -38,7 +38,7 @@
   },
   "id": "6af0c56861b983feab6a56cc",
   "key_spec": [],
-  "matched_at": "2026-12-17T13:07:30.691Z",
+  "matched_at": "2026-12-19T14:10:03.462Z",
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 0
@@ -67,5 +67,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "AUDIT - Изменение файлов учётных записей",
-  "updated_at": "2026-12-15T02:49:54.050Z"
+  "updated_at": "2026-12-19T15:44:57.207Z"
 }
