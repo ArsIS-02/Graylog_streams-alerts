@@ -7251,7 +7251,7 @@
           "type": "aggregation-v1",
           "query": {
             "@type": "string",
-            "@value": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\""
+            "@value": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\" AND NOT asep_file_path:\"*GoogleUpdater*\" AND NOT asep_file_path:\"*nomachine*\" AND NOT asep_file_path:\"/Library/LaunchDaemons/com.microsoft.autoupdate.helper.plist\" AND NOT asep_file_path:\"/Library/LaunchAgents/com.microsoft.update.agent.plist\""
           },
           "query_parameters": [],
           "filters": [],

@@ -21,7 +21,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\" AND NOT asep_file_path:\"*GoogleUpdater*\" AND NOT asep_file_path:\"*nomachine*\"",
+    "query": "mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:\"*com.homelab.bzt*\" AND NOT asep_file_path:\"*beszel-agent.plist\" AND NOT asep_file_path:\"*GoogleUpdater*\" AND NOT asep_file_path:\"*nomachine*\" AND NOT asep_file_path:\"/Library/LaunchDaemons/com.microsoft.autoupdate.helper.plist\" AND NOT asep_file_path:\"/Library/LaunchAgents/com.microsoft.update.agent.plist\"",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [
@@ -38,7 +38,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "LaunchAgent/LaunchDaemon или другой элемент автозагрузки создан менее суток назад (кроме служб com.homelab.bzt-*). Классический способ закрепления.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техники: T1543.004 Launch Daemon; T1543.001 Launch Agent.",
+  "description": "LaunchAgent/LaunchDaemon или другой элемент автозагрузки создан менее суток назад (кроме служб com.homelab.bzt-*). Классический способ закрепления.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техники: T1543.004 Launch Daemon; T1543.001 Launch Agent.\n[2026-12-19] Исключены подписанные Microsoft AutoUpdate helper/agent: повторная инвентаризация создавала шум.",
   "field_spec": {
     "created": {
       "data_type": "string",
@@ -134,7 +134,7 @@
     "host",
     "path"
   ],
-  "matched_at": "2026-12-18T15:49:07.323Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 604800000
@@ -168,5 +168,5 @@
     "medium"
   ],
   "title": "macOS - Bi.Zone: новый элемент автозагрузки",
-  "updated_at": "2026-12-16T05:53:38.625Z"
+  "updated_at": "2026-12-19T12:55:57.542Z"
 }

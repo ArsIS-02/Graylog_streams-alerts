@@ -195,7 +195,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "audit AND PATH AND cron",
+      "query": "audit AND PATH AND cron AND NOT (message:\"/var/lib/selinux/\" OR full_message:\"/var/lib/selinux/\")",
       "query_parameters": [],
       "filters": [],
       "streams": [

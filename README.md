@@ -254,6 +254,7 @@ bash rule-tester/deploy/install.sh        # первый запуск созда
 | Глава | О чём |
 |---|---|
 | [Troubleshooting](docs/troubleshooting.md) | Грабли и решения: ротация логов, дубли, лимит полей, extractor-ы, Fluent Bit, OpenSearch (память, автозапуск), Collectors |
+| [43. Promtail, Observium и снижение шума правил](docs/43-promtail-observium-noise-tuning.md) | SELinux-метка конфигурации Promtail, восстановление DNS Observium, точечные исключения Microsoft AutoUpdate и semanage, отделение загрузки политики SELinux от её отключения |
 
 ## 🎯 Покрытие детектов
 

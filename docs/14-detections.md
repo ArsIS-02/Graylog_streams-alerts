@@ -1247,7 +1247,7 @@ inventory_task_name:"LineInFileFound - Resolv Inventory" AND file_match:nameserv
 **macOS - Bi.Zone: новый элемент автозагрузки**
 
 ```
-mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:"*com.homelab.bzt*" AND NOT asep_file_path:"*beszel-agent.plist"
+mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:"*com.homelab.bzt*" AND NOT asep_file_path:"*beszel-agent.plist" AND NOT asep_file_path:"/Library/LaunchDaemons/com.microsoft.autoupdate.helper.plist" AND NOT asep_file_path:"/Library/LaunchAgents/com.microsoft.update.agent.plist"
 ```
 
 **macOS - Bi.Zone: опасная команда в истории оболочки**
@@ -1889,7 +1889,7 @@ audit AND PATH AND ("/etc/systemd/system" OR "config/systemd") AND (message:/.*(
 **AUDIT - Изменение расписаний cron**
 
 ```
-audit AND PATH AND cron
+audit AND PATH AND cron AND NOT (message:"/var/lib/selinux/" OR full_message:"/var/lib/selinux/")
 ```
 
 **CANARY - Касание ловушки**

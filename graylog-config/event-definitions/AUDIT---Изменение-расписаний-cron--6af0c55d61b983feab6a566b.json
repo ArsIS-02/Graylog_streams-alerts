@@ -11,7 +11,7 @@
     "execute_every_ms": 60000,
     "filters": [],
     "group_by": [],
-    "query": "audit AND PATH AND cron",
+    "query": "audit AND PATH AND cron AND NOT (message:\"/var/lib/selinux/\" OR full_message:\"/var/lib/selinux/\")",
     "query_parameters": [],
     "search_within_ms": 60000,
     "series": [],
@@ -22,7 +22,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Изменены файлы cron (/etc/cron.d, /etc/crontab, /var/spool/cron) — создание или правка задачи (persistence). Файл — в тексте события.\nMITRE ATT&CK. Тактика: Persistence / Execution. Техника: T1053.003 Scheduled Task/Job: Cron.",
+  "description": "Изменены файлы cron (/etc/cron.d, /etc/crontab, /var/spool/cron) — создание или правка задачи (persistence). Файл — в тексте события.\nMITRE ATT&CK. Тактика: Persistence / Execution. Техника: T1053.003 Scheduled Task/Job: Cron.\n[2026-12-19] Исключены пути /var/lib/selinux в message/full_message: временные файлы semanage не являются редактированием crontab.",
   "field_spec": {
     "event": {
       "data_type": "string",
@@ -38,7 +38,7 @@
   },
   "id": "6af0c55d61b983feab6a566b",
   "key_spec": [],
-  "matched_at": "2026-12-18T11:08:54.831Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 0
@@ -63,5 +63,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "AUDIT - Изменение расписаний cron",
-  "updated_at": "2026-11-25T15:18:53.788Z"
+  "updated_at": "2026-12-19T12:57:46.244Z"
 }
