@@ -173,7 +173,7 @@
     "host",
     "ioc"
   ],
-  "matched_at": null,
+  "matched_at": "2026-12-20T12:06:33.176Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 3600000

@@ -10,7 +10,7 @@
     "refresh_interval": 3600,
     "separator": ",",
     "type": "dsvhttp",
-    "url": "http://127.0.0.1:8095/export/iocs.csv?token=k6dRpBc3vT0CHx4boxUcNfwDlu9Hs4kH&types=ip,domain&header=0",
+    "url": "http://127.0.0.1:8095/export/iocs.csv?token=8pVejjr7gi2Zlcj-kMSKVP65UQ5TYWSbfilnoZ_8AYmG0FV0XVvGzfidHsBk4hJ-&types=ip,domain&header=0",
     "value_column": 3
   },
   "content_pack": null,

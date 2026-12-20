@@ -10,7 +10,7 @@
     "refresh_interval": 900,
     "separator": ",",
     "type": "dsvhttp",
-    "url": "http://127.0.0.1:8080/api/export/hosts.csv?token=jqEhyOs2mtAxE446P3XkpJKMHhnjhMBV&key=name&header=0",
+    "url": "http://127.0.0.1:8080/api/export/hosts.csv?token=R_zTs4q-N75Xtjgjwl-ncHbpLwMntNwlJYIu_8s2K5rTPzBpv8F5zP3cObtgvv8y&key=name&header=0",
     "value_column": 3
   },
   "content_pack": null,
