@@ -239,6 +239,11 @@ bash rule-tester/deploy/install.sh        # первый запуск созда
 | 36 | [SSH-харденинг: только ключи, без паролей и root](docs/36-ssh-hardening-key-only.md) | 8 хостов РЕД ОС за день: PermitRootLogin no, PasswordAuthentication no, машинные ключи с from= и no-pty, автоматика Mac с expect-паролей на BatchMode-ключи; p2p MacBook↔MacBook через WireGuard (AllowedIPs), уборка crash-loop старого стека на wazuh-homelab |
 | 37 | [Graylog: починка пустых индексов](docs/37-graylog-empty-indices-fix.md) | Документированное восстановление после пустых индексов Graylog |
 | 38 | [Jenkins как исполнительный контур SOC](docs/38-jenkins-automation.md) | Jenkins 2.580.3 на redosrp16: watchdog indexing failures → IRIS (9 с), GitOps-деплой homewiki (67 с), ночной canary GELF→Graylog→IRIS (38,7 с); дедупликация алертов state-файлами, credentials store; грабля posix_spawn после обновления JDK — лечится VFORK в systemd-override |
+| 39 | [Инцидент: чистка «сиротских» триггеров планировщика](docs/39-scheduler-triggers-incident.md) | Зависшие триггеры планировщика Graylog после правок правил: симптомы, чистка и профилактика |
+| 40 | [Ошибки индексирования по hex FILETIME](docs/40-windows-filetime-index-failures.md) | ProcessCreationTime приходил hex-строкой FILETIME в long-поле: mapping, конвертация и guard |
+| 41 | [Подавление шума HostDeck: учётка automation и доводка правил](docs/41-noise-tuning-hostdeck-automation.md) | Сервисная учётка для автоматики HostDeck, исключения шума и точность правил |
+| 42 | [Ошибки индексирования event_code (Wazuh audit)](docs/42-event-code-index-failures.md) | Текстовые значения Linux-audit (SYSCALL, USER_START) в поле event_code типа long; guard-пайплайн на все 16 потоков default index set |
+| 44 | [Штормовые правила: пороги по измеренной базе](docs/44-storm-thresholds-by-baseline.md) | Одно правило 30k шумело на ночном окне (164k/5 мин), а шторм W11 13.12 (6.2k/5 мин) был ниже серверного фона; три класса источников — тяжёлые 300k, средние 15k, тихие 5k — с обоснованием порогов замером |
 
 ### Дашборды
 

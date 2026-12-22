@@ -11,7 +11,7 @@
         },
         "right": {
           "expr": "number",
-          "value": 30000.0
+          "value": 5000.0
         }
       }
     },
@@ -23,7 +23,7 @@
     "group_by": [
       "source"
     ],
-    "query": "*",
+    "query": "NOT source:(redos-server.monitoring.test OR redos-server OR redosrp16.monitoring.test OR wazuh-homelab.monitoring.test OR homelab.monitoring.test OR homeserver.monitoring.test OR MacMiniM2 OR MacBook-Pro)",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [
@@ -38,7 +38,7 @@
     "type": "aggregation-v1",
     "use_cron_scheduling": false
   },
-  "description": "Источник присылает аномально много сообщений (>15000 за 5 минут). Признак шторма логов, который может переполнить буферы Graylog и остановить приём. Пример 13.12.2026: задача GovernedFeatureUsageProcessing на W11-Desktop порождала ~21 taskhostw.exe/с.\n[2026-12-18] Порог поднят 15000→30000/5мин по решению Игоря (шум от работы агентов). Grace period 1 ч был уже настроен.",
+  "description": "Тихие источники (W11, keenetic, wazuh, redos-workstation и пр.): база <1k/5мин; порог 5k ловит шторм класса W11 13.12 (6.2k/5мин).",
   "field_spec": {
     "host": {
       "data_type": "string",
@@ -52,11 +52,11 @@
       ]
     }
   },
-  "id": "6b1e4da3569e1012d58f7b3d",
+  "id": "6b29e7664fd9f7bb56aeae19",
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-21T06:32:47.269Z",
+  "matched_at": "2026-12-22T03:03:46.902Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 3600000
@@ -84,6 +84,6 @@
   ],
   "tactics_techniques": [],
   "tags": [],
-  "title": "SYSTEM - Шторм логов с источника (30000+ за 5 мин)",
-  "updated_at": "2026-12-18T09:53:03.089Z"
+  "title": "SYSTEM - Шторм логов с источника (тихие, 5000+ за 5 мин)",
+  "updated_at": "2026-12-22T02:58:46.898Z"
 }
