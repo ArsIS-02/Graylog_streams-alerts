@@ -1,48 +1,150 @@
 [SERVICE]
     Flush            5
     Log_Level        info
+    Parsers_File     /fluent-bit/etc/parsers.conf
     storage.path     /var/lib/fluent-bit/storage
 
-# Читаем journald. Path НЕ задаём: с явным путём fluent-bit теряет журнал
-# после каждой ротации (застревает на sealed-файле, лаг доставки 10+ минут).
-# Без Path sd_journal_open читает дефолтные каталоги и сам следит за ротацией.
-# Подробности: docs/35-fluent-bit-journald-path.md
 [INPUT]
     Name             systemd
     Tag              journal.*
-    # Path           /var/log/journal
+    # Path убран 18.11: fluent-bit терял journal после ротации файлов. Без Path sd_journal сам следит за ротацией.
+    # Path             /run/log/journal
     DB               /var/lib/fluent-bit/journal.db
     Read_From_Tail   On
     Strip_Underscores On
 
-# Оставляем только записи контейнеров (у них есть поле CONTAINER_NAME из драйвера journald Podman)
 [FILTER]
     Name             grep
     Match            journal.*
     Regex            CONTAINER_NAME .+
 
-# Выкидываем пустые сообщения — без них индекс чище
+# 18.12.2026: шум wazuh-db (~10 тыс./мин) не шлём в Graylog — ошибки остаются
+# в локальном journald. Разрывает петлю: journald -> wazuh-agent -> manager -> нагрузка на wazuh-db.
+# Снять фильтр после исправления первопричины в Wazuh 5.0.
 [FILTER]
     Name             grep
     Match            journal.*
-    Exclude          MESSAGE ^\s*$
+    Exclude          MESSAGE OS_SendSecureTCP\(\d+\): Broken pipe
 
-# Journald иногда подбрасывает поля с пустым именем, GELF-вход Graylog их не
-# переваривает. Lua-фильтр удаляет такие ключи (скрипт — clean.lua из этого каталога)
+# 18.12.2026: INFO-логи OpenSearch (wazuh.indexer: ISM/JobScheduler/PluginClient)
+# не шлём — чисто операционный шум ~5 тыс./мин. WARN/ERROR проходят.
 [FILTER]
-    Name             lua
+    Name             grep
     Match            journal.*
-    script           /var/lib/fluent-bit/clean.lua
-    call             drop_empty_keys
+    Exclude          MESSAGE \[INFO.*\[o\.o\.
 
-# Отправка в Graylog по GELF TCP. Замени <graylog> на адрес сервера Graylog.
-# Порт 12202 — input "GELF TCP", отдельный от GELF UDP (12201).
+# 18.12.2026: access-логи Portainer (опросы docker API) — тоже шум.
+[FILTER]
+    Name             grep
+    Match            journal.*
+    Exclude          MESSAGE ^@ - - .*"(GET|POST|PUT|DELETE|HEAD) /
+
+# 24.12.2026: health-check дашборда Wazuh (compose curl localhost:5601 и Zabbix-Lab-HTTPS-Check
+# через Caddy) — каждый запрос писался в journald и уезжал в Graylog. Реальные входы остаются.
+[FILTER]
+    Name             grep
+    Match            journal.*
+    Exclude          MESSAGE user-agent\":\"(curl|Zabbix-Lab-HTTPS-Check|Blackbox-Exporter)
+
+# 24.12.2026: спам драйвера Wi-Fi brcmfmac (set chanspec fail, ~28.6 тыс./сутки) — Wi-Fi на
+# redosrp16 не используется.
+[FILTER]
+    Name             grep
+    Match            journal.*
+    Exclude          MESSAGE brcmfmac: brcmf_set_channel
+
 [OUTPUT]
     Name                     gelf
     Match                    journal.*
-    Host                     <graylog>
+    Host                     redos-server.monitoring.test
     Port                     12202
     Mode                     tcp
     Gelf_Short_Message_Key   MESSAGE
     Gelf_Host_Key            HOSTNAME
     Gelf_Level_Key           PRIORITY
+
+# === Wazuh 5.0 events -> Graylog (переписано 16.12.2026 под WCS-схему) ===
+# 18.12.2026: секция восстановлена — файл интеграции появился 17.12 в 15:52,
+# монтирование в контейнер работает. по умолчанию tail читает новые файлы с конца,
+# так что не вычитываем накопленный бэклог (~16 ГБ, в основном мусор шторма ошибок 17.12),
+# начинаем с текущего момента.
+[INPUT]
+    Name              tail
+    Tag               wazuh.alerts
+    Path              /wazuh-alerts/wazuh-standard-lab-graylog-*.json
+    Read_from_Head    On
+    Parser            json
+    DB                /var/lib/fluent-bit/wazuh-alerts.db
+    Skip_Long_Lines   On
+    Refresh_Interval  5
+
+# Поднимаем вложенные объекты WCS (wazuh.agent.*, event.*) наверх
+[FILTER]
+    Name          nest
+    Match         wazuh.alerts
+    Operation     lift
+    Nested_under  wazuh
+    Add_prefix    wazuh_
+
+[FILTER]
+    Name          nest
+    Match         wazuh.alerts
+    Operation     lift
+    Nested_under  wazuh_agent
+    Add_prefix    agent_
+
+[FILTER]
+    Name          nest
+    Match         wazuh.alerts
+    Operation     lift
+    Nested_under  wazuh_integration
+    Add_prefix    integ_
+
+[FILTER]
+    Name          nest
+    Match         wazuh.alerts
+    Operation     lift
+    Nested_under  event
+    Add_prefix    event_
+
+[FILTER]
+    Name    modify
+    Match   wazuh.alerts
+    Add     tool wazuh
+    Add     message wazuh-event
+    Add     agent_name wazuh-manager
+    Copy    agent_name wazuh_agent
+    Rename  @timestamp wazuh_timestamp
+
+# 18.12.2026: не шлём в Graylog шум wazuh-db Broken pipe, пришедший через
+# wazuh-агента (агент собирает journald, включая stderr менеджера — петля).
+# Ставится после nest-фильтров, чтобы поле event_original уже существовало.
+[FILTER]
+    Name    grep
+    Match   wazuh.alerts
+    Exclude event_original OS_SendSecureTCP\(\d+\): Broken pipe
+
+# 24.12.2026: шум приходит и через wazuh-пайплайн (агент собирает journald,
+# менеджер пишет события в интеграционный файл). Режем те же классы:
+# - спам драйвера Wi-Fi brcmfmac (~28.6 тыс./сутки);
+# - хелсчеки дашборда (compose curl, Zabbix-Lab-HTTPS-Check, Blackbox-Exporter).
+# Реальные входы в дашборд (браузер) остаются.
+[FILTER]
+    Name    grep
+    Match   wazuh.alerts
+    Exclude event_original brcmfmac: brcmf_set_channel
+
+[FILTER]
+    Name    grep
+    Match   wazuh.alerts
+    Exclude event_original user-agent\":\"(curl|Zabbix-Lab-HTTPS-Check|Blackbox-Exporter)
+
+[OUTPUT]
+    Name                    gelf
+    Match                   wazuh.alerts
+    Host                    redos-server.monitoring.test
+    Port                    12208
+    Mode                    tcp
+    Gelf_Short_Message_Key  message
+    Gelf_Host_Key           agent_name
+    Gelf_Full_Message_Key   event_original
