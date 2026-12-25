@@ -1,132 +1,132 @@
 {
-  "_scope": "DEFAULT",
-  "alert": true,
-  "config": {
-    "conditions": {
-      "expression": null
+    "_scope": "DEFAULT",
+    "id": "6ad30abacc18050c4f1d7ddf",
+    "title": "LNX - \u041e\u0442\u043a\u0430\u0437 SELinux (AVC)",
+    "description": "SELinux-\u043e\u0442\u043a\u0430\u0437 \u0432 \u0440\u0435\u0436\u0438\u043c\u0435 enforcing. \u041e\u043f\u043e\u0432\u0435\u0449\u0435\u043d\u0438\u044f \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b \u0434\u043b\u044f \u043d\u043e\u0432\u044b\u0445 \u0438 \u043d\u0435\u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u043d\u044b\u0445 \u0441\u0438\u0433\u043d\u0430\u0442\u0443\u0440. \u041f\u043e baseline 13.12.2026 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b \u0448\u0442\u0430\u0442\u043d\u044b\u0435 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u044b \u0434\u043e\u043c\u0435\u043d\u043e\u0432 (rlimitinh/noatsecure/siginh/nnp_transition/nosuid_transition), \u0438\u0437\u0432\u0435\u0441\u0442\u043d\u044b\u0435 \u043e\u0442\u043a\u0430\u0437\u044b php-fpm/httpd, Zabbix, NetworkManager Dispatcher, SNMP \u043f\u0440\u0438 \u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0438\u0438 podman/veth \u0438 \u0448\u0435\u0441\u0442\u044c \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u044b\u0445 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u043d\u044b\u0445 \u0441\u0438\u0433\u043d\u0430\u0442\u0443\u0440. \u041e\u0442\u043a\u0430\u0437\u044b permissive \u0438 \u043f\u043e\u043f\u044b\u0442\u043a\u0438 \u043e\u0431\u0445\u043e\u0434\u0430 \u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0438\u0440\u0443\u044e\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u043c \u043f\u0440\u0430\u0432\u0438\u043b\u043e\u043c \u00abLNX - \u041e\u0431\u0445\u043e\u0434 \u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438 SELinux\u00bb. \u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0438\u0441\u0442\u043e\u0440\u0438\u0438: 843 \u2192 0 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u0437\u0430 7 \u0434\u043d\u0435\u0439; \u044d\u0442\u043e \u043e\u0442\u0444\u0438\u043b\u044c\u0442\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043e\u0442\u043a\u0430\u0437\u044b \u043b\u0435\u0433\u0438\u0442\u0438\u043c\u043d\u044b\u0445 \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u0432, \u0430 \u043d\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 AVC-\u043c\u043e\u043d\u0438\u0442\u043e\u0440\u0438\u043d\u0433\u0430.",
+    "updated_at": "2026-12-25T03:08:51.410Z",
+    "matched_at": "2026-12-24T13:14:13.348Z",
+    "priority": 1,
+    "alert": true,
+    "config": {
+        "type": "aggregation-v1",
+        "query": "audit_type:AVC AND permissive:0 AND NOT comm:ftdc AND NOT comm:\"flb-pipeline\" AND NOT comm:portainer AND NOT comm:modprobe AND NOT comm:kworker* AND NOT message:(rlimitinh OR noatsecure OR siginh OR nnp_transition OR nosuid_transition) AND NOT (message:net_admin AND comm:(systemd-tmpfile OR \"f2b/f.sshd\" OR systemd-user-ru)) AND NOT (comm:snmpd AND message:module_request AND message:(podman0 OR veth0)) AND NOT (source:homeserver AND comm:php-fpm83 AND message:app.conf) AND NOT (source:wazuh AND comm:agent AND message:podman.sock) AND NOT (source:redos-server AND comm:chown AND message:fifo_file) AND NOT (source:redos-server AND comm:head AND message:rabbitmq.conf) AND NOT (source:redos-server AND comm:cat AND message:probe) AND NOT (scontext:\"system_u:system_r:httpd_t:s0\" AND tcontext:\"system_u:system_r:httpd_t:s0\" AND message:net_admin) AND NOT (scontext:\"system_u:system_r:zabbix_agent_t:s0\" AND (tcontext:\"system_u:object_r:devlog_t:s0\" OR tcontext:\"system_u:object_r:rpm_exec_t:s0\")) AND NOT scontext:/system_u:system_r:NetworkManager_dispatcher.*/ AND NOT (comm:(php-fpm OR php-fpm83) AND tcontext:\"system_u:object_r:var_log_t:s0\") AND NOT (comm:rsyslogd AND message:name_bind AND message:\"src=1514\") AND NOT comm:systemd-userwor AND NOT comm:docker-entrypoi AND NOT comm:dpkg-preconfigu AND NOT comm:promtail AND NOT comm:fluent-bit",
+        "query_parameters": [],
+        "filters": [],
+        "streams": [
+            "6aafbd5619d17c02a62559a4"
+        ],
+        "stream_categories": [],
+        "group_by": [],
+        "series": [],
+        "conditions": {
+            "expression": null
+        },
+        "search_within_ms": 300000,
+        "execute_every_ms": 300000,
+        "use_cron_scheduling": false,
+        "cron_expression": null,
+        "cron_timezone": null,
+        "event_limit": 100
     },
-    "cron_expression": null,
-    "cron_timezone": null,
-    "event_limit": 100,
-    "execute_every_ms": 300000,
-    "filters": [],
-    "group_by": [],
-    "query": "audit_type:AVC AND permissive:0 AND NOT comm:ftdc AND NOT comm:\"flb-pipeline\" AND NOT comm:portainer AND NOT comm:modprobe AND NOT comm:kworker* AND NOT message:(rlimitinh OR noatsecure OR siginh OR nnp_transition OR nosuid_transition) AND NOT (message:net_admin AND comm:(systemd-tmpfile OR \"f2b/f.sshd\" OR systemd-user-ru)) AND NOT (comm:snmpd AND message:module_request AND message:(podman0 OR veth0)) AND NOT (source:homeserver AND comm:php-fpm83 AND message:app.conf) AND NOT (source:wazuh AND comm:agent AND message:podman.sock) AND NOT (source:redos-server AND comm:chown AND message:fifo_file) AND NOT (source:redos-server AND comm:head AND message:rabbitmq.conf) AND NOT (source:redos-server AND comm:cat AND message:probe) AND NOT (scontext:\"system_u:system_r:httpd_t:s0\" AND tcontext:\"system_u:system_r:httpd_t:s0\" AND message:net_admin) AND NOT (scontext:\"system_u:system_r:zabbix_agent_t:s0\" AND (tcontext:\"system_u:object_r:devlog_t:s0\" OR tcontext:\"system_u:object_r:rpm_exec_t:s0\")) AND NOT scontext:/system_u:system_r:NetworkManager_dispatcher.*/ AND NOT (comm:(php-fpm OR php-fpm83) AND tcontext:\"system_u:object_r:var_log_t:s0\") AND NOT (comm:rsyslogd AND message:name_bind AND message:\"src=1514\") AND NOT comm:systemd-userwor AND NOT comm:docker-entrypoi AND NOT comm:dpkg-preconfigu AND NOT comm:promtail",
-    "query_parameters": [],
-    "search_within_ms": 300000,
-    "series": [],
-    "stream_categories": [],
-    "streams": [
-      "6aafbd5619d17c02a62559a4"
+    "field_spec": {
+        "audit_key": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "${source.key}",
+                    "require_values": false,
+                    "exclude_empty_fields": true
+                }
+            ]
+        },
+        "audit_user": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "${source.auid_decoded}",
+                    "require_values": false,
+                    "exclude_empty_fields": true
+                }
+            ]
+        },
+        "comm": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "${source.comm}",
+                    "require_values": false,
+                    "exclude_empty_fields": true
+                }
+            ]
+        },
+        "exe": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "${source.exe}",
+                    "require_values": false,
+                    "exclude_empty_fields": true
+                }
+            ]
+        },
+        "host": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "${source.source}",
+                    "require_values": false,
+                    "exclude_empty_fields": true
+                }
+            ]
+        },
+        "user": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "${source.uid_decoded}",
+                    "require_values": false,
+                    "exclude_empty_fields": true
+                }
+            ]
+        }
+    },
+    "key_spec": [
+        "host"
     ],
-    "type": "aggregation-v1",
-    "use_cron_scheduling": false
-  },
-  "description": "SELinux-отказ в режиме enforcing. Оповещения сохранены для новых и нехарактерных сигнатур. По baseline 13.12.2026 исключены штатные переходы доменов (rlimitinh/noatsecure/siginh/nnp_transition/nosuid_transition), известные отказы php-fpm/httpd, Zabbix, NetworkManager Dispatcher, SNMP при обнаружении podman/veth и шесть подтверждённых контейнерных сигнатур. Отказы permissive и попытки обхода политики контролируются отдельным правилом «LNX - Обход политики SELinux». Проверка истории: 843 → 0 совпадений за 7 дней; это отфильтрованные отказы легитимных сервисов, а не отключение AVC-мониторинга.",
-  "field_spec": {
-    "audit_key": {
-      "data_type": "string",
-      "providers": [
-        {
-          "exclude_empty_fields": true,
-          "require_values": false,
-          "template": "${source.key}",
-          "type": "template-v1"
-        }
-      ]
+    "notification_settings": {
+        "grace_period_ms": 300000,
+        "backlog_size": 5
     },
-    "audit_user": {
-      "data_type": "string",
-      "providers": [
+    "notifications": [
         {
-          "exclude_empty_fields": true,
-          "require_values": false,
-          "template": "${source.auid_decoded}",
-          "type": "template-v1"
-        }
-      ]
-    },
-    "comm": {
-      "data_type": "string",
-      "providers": [
+            "notification_id": "6af1cf9b61b983feab6b8a3a",
+            "notification_parameters": null
+        },
         {
-          "exclude_empty_fields": true,
-          "require_values": false,
-          "template": "${source.comm}",
-          "type": "template-v1"
+            "notification_id": "6ace4abfa68bf21dfabba04d",
+            "notification_parameters": null
         }
-      ]
-    },
-    "exe": {
-      "data_type": "string",
-      "providers": [
+    ],
+    "storage": [
         {
-          "exclude_empty_fields": true,
-          "require_values": false,
-          "template": "${source.exe}",
-          "type": "template-v1"
+            "type": "persist-to-streams-v1",
+            "streams": [
+                "000000000000000000000002"
+            ]
         }
-      ]
-    },
-    "host": {
-      "data_type": "string",
-      "providers": [
-        {
-          "exclude_empty_fields": true,
-          "require_values": false,
-          "template": "${source.source}",
-          "type": "template-v1"
-        }
-      ]
-    },
-    "user": {
-      "data_type": "string",
-      "providers": [
-        {
-          "exclude_empty_fields": true,
-          "require_values": false,
-          "template": "${source.uid_decoded}",
-          "type": "template-v1"
-        }
-      ]
-    }
-  },
-  "id": "6ad30abacc18050c4f1d7ddf",
-  "key_spec": [
-    "host"
-  ],
-  "matched_at": "2026-12-24T13:14:13.348Z",
-  "notification_settings": {
-    "backlog_size": 5,
-    "grace_period_ms": 300000
-  },
-  "notifications": [
-    {
-      "notification_id": "6af1cf9b61b983feab6b8a3a",
-      "notification_parameters": null
-    },
-    {
-      "notification_id": "6ace4abfa68bf21dfabba04d",
-      "notification_parameters": null
-    }
-  ],
-  "priority": 1,
-  "scheduler": null,
-  "state": "ENABLED",
-  "storage": [
-    {
-      "streams": [
-        "000000000000000000000002"
-      ],
-      "type": "persist-to-streams-v1"
-    }
-  ],
-  "tactics_techniques": [],
-  "tags": [
-    "detection",
-    "linux",
-    "low"
-  ],
-  "title": "LNX - Отказ SELinux (AVC)",
-  "updated_at": "2026-12-19T15:44:56.918Z"
+    ],
+    "tags": [
+        "detection",
+        "linux",
+        "low"
+    ],
+    "scheduler": null,
+    "state": "ENABLED",
+    "tactics_techniques": []
 }

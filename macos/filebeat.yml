@@ -26,6 +26,16 @@ filebeat.inputs:
       - 'kernel panic'
       - 'diskarbitrationd'
       - 'AMPDeviceDiscovery'
+    exclude_lines:
+      # kernel BT/UWB periodic measurement errors (senderImagePath содержит USB)
+      - 'periodic measurement'
+      - 'measurement data'
+      - 'Processing measurement'
+      - 'RAW DATA: status='
+      # BLE-сканер sharingd — шум AirDrop/Continuity, ~75% объёма
+      - '"category":"SFBLEScanner"'
+      - '"category":"WirelessProximity"'
+      - '"category":"SDNearbyAgentCore"'
     processors:
       # 1. Переименовываем ключ timestamp в исходной JSON-строке,
       #    чтобы Graylog не принимал его за время сообщения

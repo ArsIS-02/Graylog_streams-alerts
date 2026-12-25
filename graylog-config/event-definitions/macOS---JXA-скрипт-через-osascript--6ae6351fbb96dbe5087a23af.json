@@ -1,121 +1,121 @@
 {
-  "_scope": "DEFAULT",
-  "alert": true,
-  "config": {
-    "conditions": {
-      "expression": null
+    "_scope": "DEFAULT",
+    "id": "6ae6351fbb96dbe5087a23af",
+    "title": "macOS - JXA-\u0441\u043a\u0440\u0438\u043f\u0442 \u0447\u0435\u0440\u0435\u0437 osascript",
+    "description": "\u0417\u0430\u043f\u0443\u0441\u043a osascript \u0441 JavaScript (JXA). \u0422\u0430\u043a\u0438\u0435 \u0441\u043a\u0440\u0438\u043f\u0442\u044b \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442 \u0434\u043b\u044f \u0441\u0431\u043e\u0440\u0430 \u0434\u0430\u043d\u043d\u044b\u0445 \u0438 \u0437\u0430\u043f\u0443\u0441\u043a\u0430 \u043a\u043e\u043c\u0430\u043d\u0434. \u0418\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b \u0438\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u0438\u0437\u0430\u0446\u0438\u044f Wi-Fi \u0447\u0435\u0440\u0435\u0437 CoreWLAN \u0438 \u043f\u043e\u0434\u0431\u043e\u0440 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u0434\u043b\u044f \u0444\u0430\u0439\u043b\u0430 (NSWorkspace).\nMITRE ATT&CK. \u0422\u0430\u043a\u0442\u0438\u043a\u0438: Execution. \u0422\u0435\u0445\u043d\u0438\u043a\u0438: T1059.002 AppleScript.\n19.11.2026: \u0438\u0441\u043a\u043b\u044e\u0447\u0451\u043d \u0430\u0433\u0435\u043d\u0442 Wazuh (cwd /Library/Ossec) \u2014 \u043e\u043d \u0441\u0430\u043c \u0447\u0438\u0442\u0430\u0435\u0442 loginwindow \u0447\u0435\u0440\u0435\u0437 JXA.",
+    "updated_at": "2026-12-25T02:53:02.793Z",
+    "matched_at": "2026-12-25T02:48:03.494Z",
+    "priority": 2,
+    "alert": true,
+    "config": {
+        "type": "aggregation-v1",
+        "query": "log_type:macos_osquery AND name:suspicious_processes AND columns_cmdline:/.*osascript.*-l[ ]JavaScript.*/ AND NOT columns_cmdline:(/.*CoreWLAN.*/ OR /.*URLForApplicationT.*/ OR /.*CGWindowListCopyWindowInfo.*NSRunningApplication.*NSBitmapImageFileTypePNG.*/ OR /.*iconDataURL.*NSWorkspace.*TIFFRepresentation.*base64EncodedStringWithOptions.*/ OR /.*MTLCreateSystemDefaultDevice.*/) AND NOT columns_cwd:\"/Library/Ossec\"",
+        "query_parameters": [],
+        "filters": [],
+        "streams": [
+            "6a362fa188b8df857cfdd94e"
+        ],
+        "stream_categories": [],
+        "group_by": [],
+        "series": [],
+        "conditions": {
+            "expression": null
+        },
+        "search_within_ms": 300000,
+        "execute_every_ms": 300000,
+        "use_cron_scheduling": false,
+        "cron_expression": null,
+        "cron_timezone": null,
+        "event_limit": 100
     },
-    "cron_expression": null,
-    "cron_timezone": null,
-    "event_limit": 100,
-    "execute_every_ms": 300000,
-    "filters": [],
-    "group_by": [],
-    "query": "log_type:macos_osquery AND name:suspicious_processes AND columns_cmdline:/.*osascript.*-l[ ]JavaScript.*/ AND NOT columns_cmdline:(/.*CoreWLAN.*/ OR /.*URLForApplicationT.*/ OR /.*CGWindowListCopyWindowInfo.*NSRunningApplication.*NSBitmapImageFileTypePNG.*/ OR /.*iconDataURL.*NSWorkspace.*TIFFRepresentation.*base64EncodedStringWithOptions.*/) AND NOT columns_cwd:\"/Library/Ossec\"",
-    "query_parameters": [],
-    "search_within_ms": 300000,
-    "series": [],
-    "stream_categories": [],
-    "streams": [
-      "6a362fa188b8df857cfdd94e"
+    "field_spec": {
+        "event": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "${source.message}",
+                    "require_values": false,
+                    "exclude_empty_fields": true
+                }
+            ]
+        },
+        "host": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "${source.source}",
+                    "require_values": false,
+                    "exclude_empty_fields": true
+                }
+            ]
+        },
+        "mitre_tactic": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "Execution",
+                    "require_values": false,
+                    "exclude_empty_fields": false
+                }
+            ]
+        },
+        "mitre_technique": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "T1059.002 AppleScript",
+                    "require_values": false,
+                    "exclude_empty_fields": false
+                }
+            ]
+        },
+        "mitre_techniques": {
+            "data_type": "string",
+            "providers": [
+                {
+                    "type": "template-v1",
+                    "template": "T1059.002",
+                    "require_values": false,
+                    "exclude_empty_fields": false
+                }
+            ]
+        }
+    },
+    "key_spec": [
+        "host"
     ],
-    "type": "aggregation-v1",
-    "use_cron_scheduling": false
-  },
-  "description": "Запуск osascript с JavaScript (JXA). Такие скрипты используют для сбора данных и запуска команд. Исключены инвентаризация Wi-Fi через CoreWLAN и подбор приложения для файла (NSWorkspace).\nMITRE ATT&CK. Тактики: Execution. Техники: T1059.002 AppleScript.\n19.11.2026: исключён агент Wazuh (cwd /Library/Ossec) — он сам читает loginwindow через JXA.",
-  "field_spec": {
-    "event": {
-      "data_type": "string",
-      "providers": [
-        {
-          "exclude_empty_fields": true,
-          "require_values": false,
-          "template": "${source.message}",
-          "type": "template-v1"
-        }
-      ]
+    "notification_settings": {
+        "grace_period_ms": 3600000,
+        "backlog_size": 5
     },
-    "host": {
-      "data_type": "string",
-      "providers": [
+    "notifications": [
         {
-          "exclude_empty_fields": true,
-          "require_values": false,
-          "template": "${source.source}",
-          "type": "template-v1"
-        }
-      ]
-    },
-    "mitre_tactic": {
-      "data_type": "string",
-      "providers": [
+            "notification_id": "6af1cf9b61b983feab6b8a3a",
+            "notification_parameters": null
+        },
         {
-          "exclude_empty_fields": false,
-          "require_values": false,
-          "template": "Execution",
-          "type": "template-v1"
+            "notification_id": "6ace4bf7a68bf21dfabbaa3b",
+            "notification_parameters": null
         }
-      ]
-    },
-    "mitre_technique": {
-      "data_type": "string",
-      "providers": [
+    ],
+    "storage": [
         {
-          "exclude_empty_fields": false,
-          "require_values": false,
-          "template": "T1059.002 AppleScript",
-          "type": "template-v1"
+            "type": "persist-to-streams-v1",
+            "streams": [
+                "000000000000000000000002"
+            ]
         }
-      ]
-    },
-    "mitre_techniques": {
-      "data_type": "string",
-      "providers": [
-        {
-          "exclude_empty_fields": false,
-          "require_values": false,
-          "template": "T1059.002",
-          "type": "template-v1"
-        }
-      ]
-    }
-  },
-  "id": "6ae6351fbb96dbe5087a23af",
-  "key_spec": [
-    "host"
-  ],
-  "matched_at": "2026-12-24T05:58:16.811Z",
-  "notification_settings": {
-    "backlog_size": 5,
-    "grace_period_ms": 3600000
-  },
-  "notifications": [
-    {
-      "notification_id": "6af1cf9b61b983feab6b8a3a",
-      "notification_parameters": null
-    },
-    {
-      "notification_id": "6ace4bf7a68bf21dfabbaa3b",
-      "notification_parameters": null
-    }
-  ],
-  "priority": 2,
-  "scheduler": null,
-  "state": "ENABLED",
-  "storage": [
-    {
-      "streams": [
-        "000000000000000000000002"
-      ],
-      "type": "persist-to-streams-v1"
-    }
-  ],
-  "tactics_techniques": [],
-  "tags": [
-    "detection",
-    "macos",
-    "medium"
-  ],
-  "title": "macOS - JXA-скрипт через osascript",
-  "updated_at": "2026-11-19T02:57:11.943Z"
+    ],
+    "tags": [
+        "detection",
+        "macos",
+        "medium"
+    ],
+    "scheduler": null,
+    "state": "ENABLED",
+    "tactics_techniques": []
 }
