@@ -40,17 +40,7 @@ unified log macOS, обычные файлы.
 
 ## Как устроено
 
-```
-[хост]                                        [Graylog 7.2.1, redos-server]
- graylog-collector (supervisor 0.6.0)
-   ├─ канал управления ── OpAMP/HTTPS :9000 ──► конфигурация флота
-   │     heartbeat 30 с, свой сертификат           (источники, предикаты, пути)
-   │
-   └─ канал данных ───── OTLP/HTTP :14401 ───► input "Collector Ingest (HTTP)"
-         приёмники:                                 │
-         journald | windowseventlog                 ├─ поток Default Stream
-         macos_unified_logging | file               └─ pipeline "Collector logs"
-```
+![Graylog Collector — два канала](diagram/collectors.png)
 
 Агент состоит из супервизора и встроенного OpenTelemetry-коллектора. Супервизор держит
 связь с сервером по протоколу **OpAMP**, получает конфигурацию и перезапускает приёмники.

@@ -19,21 +19,7 @@ TrafficLens видит сеть, Graylog видит хосты. По отдел�
 
 ## Как это устроено
 
-```
-TrafficLens (Podman, redos-server)
-  │
-  ├─ GELF UDP ──▶ вход «TrafficLens» GELF UDP :12205 ──▶ поток «TrafficLens» (tl_source = trafficlens)
-  │                                           ├─ TRAFFICLENS - Компрометация по итогам анализа трафика   ─┐
-  │                                           ├─ TRAFFICLENS - Обращение к индикатору компрометации      ─┤
-  │                                           ├─ TRAFFICLENS - Ретропроверка: прошлый трафик совпал с IOC ─┤ письмо «Mail.ru Alert IoC» 🦠
-  │                                           └─ TRAFFICLENS - Подозрительный трафик (без письма)         │
-  │                                                                                                      │
-  └─ HTTP /export/iocs.csv ◀── адаптер «DSV File from HTTP» (раз в час)                                  │
-                                  └─ Lookup Table trafficlens-iocs                                       │
-                                       └─ pipeline «trafficlens: ioc match», стадия 1                    │
-                                            kn_ban_ip / src_ip / IpAddress → tl_ioc_hit, tl_ioc_info     │
-                                            └─ TRAFFICLENS - Адрес из базы IOC в логах хостов ───────────┘
-```
+![TrafficLens → Graylog](diagram/trafficlens-alerts.png)
 
 ## Шаг 1. Вход GELF
 

@@ -8,17 +8,7 @@
 
 ## Как это устроено
 
-```
-Keenetic ──syslog──▶ Graylog (поток «Syslog Logs»)
-                      │
-                      ├─ pipeline-правило «keenetic: lockout ban IP»:
-                      │     kn_ban_ip, kn_lockout_action (ban/unban), kn_lockout_service
-                      │
-                      ├─ Geo-Location Processor (MaxMind GeoLite2 City):
-                      │     по kn_ban_ip добавляет координаты, страну, город
-                      │
-                      └─ дашборд «Keenetic: блокировки внешних адресов»
-```
+![Keenetic — блокировки внешних адресов](diagram/keenetic-geo-bans.png)
 
 Строка в журнале выглядит так:
 

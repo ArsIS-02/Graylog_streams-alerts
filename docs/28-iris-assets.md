@@ -12,14 +12,7 @@
 
 ## Архитектура
 
-```
-Graylog (event definition срабатывает)
-  └─ HTTP-уведомление → TicketBridge (:8099/hook, systemd user service)
-       ├─ collect_observables(event) — извлечение активов и IOC (3 уровня, см. ниже)
-  └─ POST /api/v2/alerts в IRIS (поля alert_assets, alert_iocs)
-       ├─ активы алерта: case_assets + alert_assets_association
-       └─ sightings → реестр Manage → Assets (managed_asset, source=observed)
-```
+![Активы и IOC в IRIS](diagram/iris-assets.png)
 
 Источники инвентаря:
 

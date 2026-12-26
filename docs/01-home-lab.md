@@ -41,13 +41,7 @@ Graylog состоит из нескольких компонентов:
 
 Схема лаборатории:
 
-```
-интернет → роутер → свитч → хосты (Windows / РЕД ОС / Raspberry Pi)
-                                │
-                                ▼
-                        сервер Graylog
-                     (MongoDB + OpenSearch)
-```
+![Схема сети домашней лаборатории](diagram/home-lab.png)
 
 ![Схема лаборатории](images/architecture.png)
 

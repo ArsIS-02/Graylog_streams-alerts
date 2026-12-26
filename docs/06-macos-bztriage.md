@@ -16,13 +16,7 @@
 (Filebeat/Logstash/Vector не нужны — меньше JVM/Python на хостах и меньше
 поверхность атаки).
 
-```text
-┌──────────────────┐   JSON Lines      ┌───────────────┐
-│ bz_triage        │ ──────────────>   │   Graylog     │
-│ + bzt-filter.pl  │  Raw TCP :<порт>  │  Raw/Plaintext│
-│ + nc             │                   │  + JSON       │
-└──────────────────┘                   │  Extractor    │
-```
+![Схема потока bz-triage → Graylog](diagram/bztriage-flow.png)
 
 ## Три агента на каждом хосте
 

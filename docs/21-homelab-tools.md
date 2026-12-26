@@ -21,19 +21,7 @@
 
 ## Как это устроено
 
-```
-ZaSlon   ──┐                                        ┌─ поток «ZaSlon»   (homelab_app = zaslon)   ─ 4 алерта
-HomeRepo ──┼─ GELF UDP ─▶ вход «Homelab tools» :12206 ┼─ поток «HomeRepo» (homelab_app = homerepo) ─ 4 алерта
-HostDeck ──┤                                        ├─ поток «HostDeck» (homelab_app = hostdeck) ─ 5 алертов
-LogAtlas ──┘ (по кнопке)                            └─ поток «LogAtlas» (homelab_app = logatlas) ─ 1 алерт
-                                                                           │
-                                                                     письмо «Mail.ru Alert Homelab tools» 🧰
-
-HostDeck /api/export/hosts.csv     ──▶ hostdeck-host-os, hostdeck-host-profile, hostdeck-ip-names ─┐
-HomeRepo /api/export/inventory.csv ──▶ homerepo-host-os, homerepo-ip-names                         ├─ pipeline «inventory: fallback»
-                                                                                                   │  host_os, host_profile, src_host,
-                                                                                                   │  если ручные справочники молчат
-```
+![Homelab tools → Graylog](diagram/homelab-tools.png)
 
 ## Где что работает в лаборатории
 

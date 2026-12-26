@@ -16,17 +16,7 @@
 
 ## Как устроено
 
-```
-[хост, Podman]                      [Graylog]
- journald (контейнеры)              input "Podman Logs" (GELF TCP, 12202)
-   │                                  │
-   └─► Fluent Bit (Quadlet) ──────────┘ поток "Containers" (CONTAINER_NAME есть)
-       grep CONTAINER_NAME              │
-       grep -v пустые MESSAGE           ├─ extractor JSON (только строки от { )
-       lua drop_empty_keys              ├─ extractor logfmt (строки level=)
-                                        ├─ extractor chown (строки changing ownership)
-                                        └─ pipeline "Container logs" (normalize)
-```
+![Логи контейнеров → Graylog](diagram/containers-flow.png)
 
 Почему Fluent Bit, а не Graylog Collector или rsyslog: один образ работает на обеих
 архитектурах, а поля journald (`CONTAINER_NAME`, `CONTAINER_ID`, `PRIORITY`) уходят в
