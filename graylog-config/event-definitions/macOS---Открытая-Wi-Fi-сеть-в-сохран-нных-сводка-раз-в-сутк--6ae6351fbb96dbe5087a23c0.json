@@ -24,7 +24,7 @@
       "source",
       "columns_network_name"
     ],
-    "query": "log_type:macos_osquery AND name:wifi_history AND columns_security_type:Open",
+    "query": "log_type:macos_osquery AND name:wifi_history AND columns_security_type:Open AND NOT columns_network_name:\"Sber-Guest\"",
     "query_parameters": [],
     "search_within_ms": 86400000,
     "series": [
@@ -104,7 +104,7 @@
     "host",
     "network"
   ],
-  "matched_at": "2026-12-23T18:36:15.437Z",
+  "matched_at": "2026-12-25T18:36:15.437Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 604800000
@@ -137,5 +137,5 @@
     "low"
   ],
   "title": "macOS - Открытая Wi-Fi сеть в сохранённых (сводка раз в сутки)",
-  "updated_at": "2026-11-11T13:28:24.655Z"
+  "updated_at": "2026-12-26T04:53:23.221Z"
 }

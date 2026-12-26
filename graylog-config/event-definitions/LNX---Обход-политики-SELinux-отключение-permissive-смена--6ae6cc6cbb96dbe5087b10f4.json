@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "((audit_type:PROCTITLE AND proctitle:/.*(setenforce[ ]+0|auditctl[ ]+-e[ ]+0|semanage[ ]+permissive|SELINUX=(disabled|permissive)).*/) OR audit_type:MAC_STATUS OR audit_type:USER_MAC_STATUS OR audit_type:SELINUX_ERR OR (audit_type:AVC AND permissive:1) OR (audit_type:AVC AND scontext:unconfined_t)) AND NOT exe:\"/usr/bin/dbus-broker\"",
+    "query": "((audit_type:PROCTITLE AND proctitle:/.*(setenforce[ ]+0|auditctl[ ]+-e[ ]+0|semanage[ ]+permissive|SELINUX=(disabled|permissive)).*/) OR audit_type:MAC_STATUS OR audit_type:USER_MAC_STATUS OR audit_type:SELINUX_ERR OR (audit_type:AVC AND permissive:1) OR (audit_type:AVC AND scontext:unconfined_t)) AND NOT exe:\"/usr/bin/dbus-broker\" AND NOT op:security_bounded_transition",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -84,7 +84,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-24T23:23:17.824Z",
+  "matched_at": "2026-12-25T23:23:17.399Z",
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 3600000
@@ -119,5 +119,5 @@
     "defense-evasion"
   ],
   "title": "LNX - Обход политики SELinux (отключение, permissive, смена политики)",
-  "updated_at": "2026-12-19T12:56:05.864Z"
+  "updated_at": "2026-12-26T07:23:44.527Z"
 }
