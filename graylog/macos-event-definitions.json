@@ -2390,7 +2390,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "name:es_process_events AND columns_cmdline:/.*launchctl (load|bootstrap|submit).*/ AND NOT columns_cmdline:/.*(com\\.apple\\.|hostdeck|org\\.graylog|co\\.elastic|beszel|homebrew|com\\.homelab|logatlas).*/ AND NOT columns_cmdline:/.*com\\.microsoft\\.(autoupdate|update\\.agent|office\\.licensingV[23]\\.helper).*/",
+      "query": "name:es_process_events AND columns_cmdline:/.*launchctl (load|bootstrap|submit).*/ AND NOT columns_cmdline:/.*(com\\.apple\\.|hostdeck|org\\.graylog|co\\.elastic|beszel|homebrew|com\\.homelab|logatlas|sh\\.triage-agent|sh\\.opennotebook|sh\\.cyberanalyst|sh\\.brew\\.).*/ AND NOT columns_cmdline:/.*com\\.microsoft\\.(autoupdate|update\\.agent|office\\.licensingV[23]\\.helper).*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
       "query_parameters": [],
       "filters": [],
       "streams": [
