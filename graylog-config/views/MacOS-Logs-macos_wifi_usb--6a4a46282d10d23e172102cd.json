@@ -55,6 +55,38 @@
       "widgets": [
         {
           "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "log_file_path",
+              "log_type",
+              "message"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "59c92227-11e5-4b2d-94b9-117ef8f7c991",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
+        {
+          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -112,38 +144,6 @@
           "streams": [],
           "timerange": null,
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "log_file_path",
-              "log_type",
-              "message"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "59c92227-11e5-4b2d-94b9-117ef8f7c991",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": null,
-          "type": "messages"
         }
       ]
     }

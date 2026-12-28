@@ -142,58 +142,6 @@
       "widgets": [
         {
           "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [
-              {
-                "direction": "Ascending",
-                "field": "count()",
-                "type": "series"
-              }
-            ],
-            "units": {},
-            "visualization": "numeric",
-            "visualization_config": {
-              "color_preference": "TREND_ONLY",
-              "trend": false,
-              "trend_preference": "NEUTRAL"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "ee34f6bb-b0d4-4b2f-bff4-39240ead4856",
-          "query": {
-            "query_string": "macos_level:\"Error\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a362fa188b8df857cfdd94e"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
             "text": "🍎 **Overview (Обзор)**\n━━━━━━━━━━━━━━━━━━━━━━━"
           },
           "context": null,
@@ -206,104 +154,6 @@
           "streams": [],
           "timerange": null,
           "type": "text"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "subsystem",
-              "eventMessage"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "307cd9c6-aae7-4386-b7da-d18dc1b24d85",
-          "query": {
-            "query_string": "macos_level:\"Fault\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a362fa188b8df857cfdd94e"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": null,
-            "row_pivots": [
-              {
-                "config": {
-                  "interval": {
-                    "scaling": 1.0,
-                    "type": "auto"
-                  }
-                },
-                "fields": [
-                  "timestamp"
-                ],
-                "type": "time"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "line",
-            "visualization_config": {
-              "axis_config": {},
-              "axis_type": "linear",
-              "interpolation": "linear"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "e1288c60-8d4d-4c4a-ae0c-55cc1dcdb459",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a362fa188b8df857cfdd94e"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
         },
         {
           "config": {
@@ -411,101 +261,6 @@
         },
         {
           "config": {
-            "text": "   🍎 **Security Deep Dive (Детали безопасности)**\n   ━━━━━━━━━━━━━━━━━━━━━━"
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "1c67d7c5-ea7c-4208-ab60-b35f1c5efcb4",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": null,
-          "type": "text"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "log_type",
-              "macos_eventType",
-              "macos_eventMessage",
-              "subsystem"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "f84cf3fd-52e0-49ae-8e61-33576b159d8e",
-          "query": {
-            "query_string": "macos_level:Error",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a362fa188b8df857cfdd94e"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "subsystem",
-              "eventMessage"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "e4db1f66-953d-47fb-8b74-abc9641983e0",
-          "query": {
-            "query_string": "macos_subsystem:\"com.apple.TCC\" OR macos_eventMessage:\"privacy\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6a362fa188b8df857cfdd94e"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -607,6 +362,251 @@
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [
+              {
+                "config": {
+                  "interval": {
+                    "scaling": 1.0,
+                    "type": "auto"
+                  }
+                },
+                "fields": [
+                  "timestamp"
+                ],
+                "type": "time"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "line",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "linear",
+              "interpolation": "linear"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e1288c60-8d4d-4c4a-ae0c-55cc1dcdb459",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "text": "   🍎 **Security Deep Dive (Детали безопасности)**\n   ━━━━━━━━━━━━━━━━━━━━━━"
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "1c67d7c5-ea7c-4208-ab60-b35f1c5efcb4",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "text"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "subsystem",
+              "eventMessage"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "307cd9c6-aae7-4386-b7da-d18dc1b24d85",
+          "query": {
+            "query_string": "macos_level:\"Fault\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": null,
+            "row_pivots": [],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [
+              {
+                "direction": "Ascending",
+                "field": "count()",
+                "type": "series"
+              }
+            ],
+            "units": {},
+            "visualization": "numeric",
+            "visualization_config": {
+              "color_preference": "TREND_ONLY",
+              "trend": false,
+              "trend_preference": "NEUTRAL"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "ee34f6bb-b0d4-4b2f-bff4-39240ead4856",
+          "query": {
+            "query_string": "macos_level:\"Error\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "log_type",
+              "macos_eventType",
+              "macos_eventMessage",
+              "subsystem"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "f84cf3fd-52e0-49ae-8e61-33576b159d8e",
+          "query": {
+            "query_string": "macos_level:Error",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "subsystem",
+              "eventMessage"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e4db1f66-953d-47fb-8b74-abc9641983e0",
+          "query": {
+            "query_string": "macos_subsystem:\"com.apple.TCC\" OR macos_eventMessage:\"privacy\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6a362fa188b8df857cfdd94e"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
         }
       ]
     },
@@ -744,13 +744,70 @@
       "widgets": [
         {
           "config": {
+            "column_limit": null,
+            "column_pivots": [],
+            "event_annotation": false,
+            "formatting_settings": null,
+            "rollup": false,
+            "row_limit": 10,
+            "row_pivots": [
+              {
+                "config": {
+                  "limit": 10
+                },
+                "fields": [
+                  "mac_bz_host"
+                ],
+                "type": "values"
+              }
+            ],
+            "series": [
+              {
+                "config": {
+                  "name": null,
+                  "thresholds": []
+                },
+                "function": "count()"
+              }
+            ],
+            "sort": [],
+            "units": {},
+            "visualization": "bar",
+            "visualization_config": {
+              "axis_config": {},
+              "axis_type": "linear",
+              "barmode": "group"
+            }
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "c2af22e5-d326-4c02-81ea-ea8180fde347",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ace5fc8f4876d4ecb1a556b"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "aggregation"
+        },
+        {
+          "config": {
             "decorators": [],
             "fields": [
               "timestamp",
               "mac_bz_host",
-              "mac_bz_user",
-              "usr_tgt_groups",
-              "mac_bz_rule"
+              "usr_tgt_name",
+              "proc_file_path",
+              "proc_file_name",
+              "proc_file_sha256"
             ],
             "show_message_row": false,
             "show_summary": false,
@@ -767,9 +824,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "d4ff501f-dc7a-4abf-86f7-c22e8b475fe8",
+          "id": "afd7d844-60a4-4bd2-803f-98a5ffb8de22",
           "query": {
-            "query_string": "usr_tgt_groups:80(admin)",
+            "query_string": "proc_file_signed:false",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -777,7 +834,7 @@
             "6ace5fc8f4876d4ecb1a556b"
           ],
           "timerange": {
-            "from": 86400,
+            "from": 3600,
             "type": "relative"
           },
           "type": "messages"
@@ -879,194 +936,16 @@
         },
         {
           "config": {
-            "column_limit": null,
-            "column_pivots": [],
-            "event_annotation": false,
-            "formatting_settings": null,
-            "rollup": false,
-            "row_limit": 10,
-            "row_pivots": [
-              {
-                "config": {
-                  "limit": 10
-                },
-                "fields": [
-                  "mac_bz_host"
-                ],
-                "type": "values"
-              }
-            ],
-            "series": [
-              {
-                "config": {
-                  "name": null,
-                  "thresholds": []
-                },
-                "function": "count()"
-              }
-            ],
-            "sort": [],
-            "units": {},
-            "visualization": "bar",
-            "visualization_config": {
-              "axis_config": {},
-              "axis_type": "linear",
-              "barmode": "group"
-            }
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "c2af22e5-d326-4c02-81ea-ea8180fde347",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6ace5fc8f4876d4ecb1a556b"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "aggregation"
-        },
-        {
-          "config": {
             "decorators": [],
             "fields": [
               "timestamp",
-              "mac_bz_host",
-              "usr_tgt_name",
-              "proc_file_path",
-              "proc_file_name",
-              "proc_file_sha256"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "afd7d844-60a4-4bd2-803f-98a5ffb8de22",
-          "query": {
-            "query_string": "proc_file_signed:false",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6ace5fc8f4876d4ecb1a556b"
-          ],
-          "timerange": {
-            "from": 3600,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "mac_bz_host",
               "source",
-              "dev_serial",
-              "mac_bz_os",
-              "mac_bz_sensor_version"
-            ],
-            "show_message_row": true,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "2187cf1e-ae16-45bd-bd14-9db873a68d32",
-          "query": {
-            "query_string": "mac_bz_event_type:HostInfo",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6ace5fc8f4876d4ecb1a556b"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "mac_bz_host",
-              "mac_bz_event_type",
-              "mac_bz_rule",
-              "mac_bz_os"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "72430d63-0a10-408d-b010-b063cd0142fc",
-          "query": {
-            "query_string": "",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6ace5fc8f4876d4ecb1a556b"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
               "mac_bz_host",
               "mac_bz_user",
-              "usr_tgt_groups",
-              "mac_bz_rule"
+              "mac_bz_cmdline"
             ],
-            "show_message_row": false,
-            "show_summary": false,
+            "show_message_row": true,
+            "show_summary": true,
             "sort": [
               {
                 "direction": "Descending",
@@ -1080,9 +959,9 @@
           "description": null,
           "filter": null,
           "filters": [],
-          "id": "b16e8991-dd57-4578-8521-c4f8a251fc6b",
+          "id": "92d66367-b206-4616-af1b-a3d663b1ee8a",
           "query": {
-            "query_string": "event_type:LogonInfo OR mac_bz_event_type:LogonInfo",
+            "query_string": "mac_bz_cmdline:(curl OR wget OR base64 OR python OR osascript OR \"hidden\")",
             "type": "elasticsearch"
           },
           "stream_categories": [],
@@ -1090,7 +969,7 @@
             "6ace5fc8f4876d4ecb1a556b"
           ],
           "timerange": {
-            "from": 300,
+            "from": 86400,
             "type": "relative"
           },
           "type": "messages"
@@ -1146,6 +1025,167 @@
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "mac_bz_host",
+              "mac_bz_user",
+              "usr_tgt_groups",
+              "mac_bz_rule"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "b16e8991-dd57-4578-8521-c4f8a251fc6b",
+          "query": {
+            "query_string": "event_type:LogonInfo OR mac_bz_event_type:LogonInfo",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ace5fc8f4876d4ecb1a556b"
+          ],
+          "timerange": {
+            "from": 300,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "mac_bz_host",
+              "mac_bz_event_type",
+              "mac_bz_rule",
+              "mac_bz_os"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "72430d63-0a10-408d-b010-b063cd0142fc",
+          "query": {
+            "query_string": "",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ace5fc8f4876d4ecb1a556b"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "mac_bz_host",
+              "source",
+              "dev_serial",
+              "mac_bz_os",
+              "mac_bz_sensor_version"
+            ],
+            "show_message_row": true,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "2187cf1e-ae16-45bd-bd14-9db873a68d32",
+          "query": {
+            "query_string": "mac_bz_event_type:HostInfo",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ace5fc8f4876d4ecb1a556b"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "mac_bz_host",
+              "mac_bz_user",
+              "usr_tgt_groups",
+              "mac_bz_rule"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "d4ff501f-dc7a-4abf-86f7-c22e8b475fe8",
+          "query": {
+            "query_string": "usr_tgt_groups:80(admin)",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ace5fc8f4876d4ecb1a556b"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
         },
         {
           "config": {
@@ -1205,46 +1245,6 @@
             "type": "relative"
           },
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "mac_bz_host",
-              "mac_bz_user",
-              "mac_bz_cmdline"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "92d66367-b206-4616-af1b-a3d663b1ee8a",
-          "query": {
-            "query_string": "mac_bz_cmdline:(curl OR wget OR base64 OR python OR osascript OR \"hidden\")",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6ace5fc8f4876d4ecb1a556b"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
         }
       ]
     }
