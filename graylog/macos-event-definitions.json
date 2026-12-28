@@ -1773,7 +1773,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "name:es_process_events AND message:(\"dump-keychain\" OR \"find-generic-password\" OR \"find-internet-password\" OR \"export-keychain\")",
+      "query": "name:es_process_events AND message:(\"dump-keychain\" OR \"find-generic-password\" OR \"find-internet-password\" OR \"export-keychain\") AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/ AND NOT columns_cmdline:/.*find-(generic|internet)-password -s gh:github\\.com.*/",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -1909,7 +1909,7 @@
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:\"/usr/bin/security\" AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*[wg]).*/",
+      "query": "log_type:macos_osquery AND name:es_process_events AND columns_path:\"/usr/bin/security\" AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*[wg]).*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/ AND NOT columns_cmdline:/.*find-(generic|internet)-password -s gh:github\\.com.*/",
       "query_parameters": [],
       "filters": [],
       "streams": [
