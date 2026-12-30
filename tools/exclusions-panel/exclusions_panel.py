@@ -27,6 +27,9 @@ v3: конструктор критериев — выбор источника 
 import base64
 import datetime
 import functools
+import base64
+import hashlib
+import hmac
 import json
 import os
 import re
@@ -76,6 +79,68 @@ def load_env():
 
 CFG = load_env()
 app.secret_key = CFG.get("PANEL_SECRET") or secrets.token_hex(32)
+
+# ------------------------------------------------------------------ SSO (общий вход лаборатории)
+# Cookie lab_sso выдаётся любым дружественным сервисом после локального входа
+# и принимается всеми: exclusions, rule-tester, graylog-backup, sigmaconverter.
+# Формат: base64url(json{"u","exp"}).base64url(HMAC-SHA256(LAB_SSO_SECRET, body)).
+LAB_SSO_SECRET = CFG.get("LAB_SSO_SECRET") or os.environ.get("LAB_SSO_SECRET", "")
+LAB_SSO_TTL = 12 * 3600
+LAB_SSO_DOMAIN = ".apps.monitoring.test"
+
+
+def _b64u(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode()
+
+
+def _b64ud(text: str) -> bytes:
+    return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
+
+
+def sso_issue(user: str) -> str:
+    body = _b64u(json.dumps({"u": user, "exp": int(time.time()) + LAB_SSO_TTL},
+                            separators=(",", ":")).encode())
+    sig = _b64u(hmac.new(LAB_SSO_SECRET.encode(), body.encode(), hashlib.sha256).digest())
+    return f"{body}.{sig}"
+
+
+def sso_verify(token):
+    """Имя пользователя из валидной lab_sso или None."""
+    if not LAB_SSO_SECRET or not token:
+        return None
+    try:
+        body, sig = token.split(".", 1)
+    except (ValueError, AttributeError):
+        return None
+    expected = _b64u(hmac.new(LAB_SSO_SECRET.encode(), body.encode(), hashlib.sha256).digest())
+    if not hmac.compare_digest(sig, expected):
+        return None
+    try:
+        payload = json.loads(_b64ud(body))
+    except (ValueError, TypeError):
+        return None
+    try:
+        if int(payload.get("exp", 0)) < time.time():
+            return None
+    except (TypeError, ValueError):
+        return None
+    user = payload.get("u")
+    return str(user) if user else None
+
+
+def _sso_set_cookie(resp, user):
+    resp.set_cookie(
+        "lab_sso", sso_issue(user), domain=LAB_SSO_DOMAIN, max_age=LAB_SSO_TTL,
+        httponly=True, secure=True, samesite="Lax")
+    return resp
+
+
+@app.before_request
+def sso_gate():
+    if not session.get("auth"):
+        user = sso_verify(request.cookies.get("lab_sso"))
+        if user:
+            session["auth"] = True
 
 
 def login_required(view):
@@ -366,9 +431,12 @@ def build_rows(items, store):
     return rows
 
 
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2f6fed"/><path d="M14 20h36M14 32h24M14 44h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="42" r="11" fill="none" stroke="#fff" stroke-width="5"/><path d="M38.5 49.5L53.5 34.5" stroke="#f9e2af" stroke-width="5" stroke-linecap="round"/></svg>"""
+
 PAGE = """<!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Исключения детектов — SOC</title>
 <style>
 :root{--bg:#11111b;--panel:#1e1e2e;--panel2:#181825;--line:#313244;
@@ -916,7 +984,10 @@ def login():
             nxt = request.form.get("next") or "/"
             if not nxt.startswith("/"):
                 nxt = "/"
-            return redirect(nxt)
+            resp = redirect(nxt)
+            if LAB_SSO_SECRET:
+                _sso_set_cookie(resp, user)
+            return resp
         return render_template_string(
             PAGE, err="Неверный логин или пароль", defs=[], current=None,
             sel="", q="", filter="all", total=0, filtered=0, ops=OPS, ok="",
@@ -932,7 +1003,16 @@ def login():
 @app.route("/logout")
 def logout():
     session.clear()
-    return redirect("/login")
+    resp = redirect("/login")
+    resp.delete_cookie("lab_sso", domain=LAB_SSO_DOMAIN, path="/")
+    return resp
+
+
+@app.route("/favicon.svg")
+def favicon():
+    return app.response_class(
+        FAVICON_SVG, mimetype="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"})
 
 
 def _back(msg, is_err=False, sel=""):
