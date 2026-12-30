@@ -16,6 +16,7 @@
   RT_PORT                      порт (по умолчанию 8080)
 """
 import csv
+import base64
 import hashlib
 import hmac
 import html
@@ -63,6 +64,63 @@ SETTING_ENV = {"graylog_url": "GRAYLOG_URL", "graylog_token": "GRAYLOG_TOKEN", "
                "insecure": "RT_INSECURE", "ca_file": "RT_CA_FILE", "retention_days": "RT_RETENTION_DAYS"}
 OK_STATUS = ("ПРОШЛО", "СОБЫТИЕ ЕСТЬ", "ЧИСТО", "ИЗМЕРЕНО", "НЕ ПРИМЕНИМО")
 ADMIN_LOGIN = "admin"  # логин один для всех ролей — роль определяется паролем (RT_PASSWORD/RT_RUNNER_PASSWORD/RT_VIEWER_PASSWORD)
+
+# ------------------------------------------------------------------ SSO (общий вход лаборатории)
+# Cookie lab_sso выдаётся любым дружественным сервисом после локального входа
+# и принимается всеми: exclusions, rule-tester, graylog-backup, sigmaconverter.
+# Формат: base64url(json{"u","exp"}).base64url(HMAC-SHA256(LAB_SSO_SECRET, body)).
+LAB_SSO_SECRET = os.environ.get("LAB_SSO_SECRET", "")
+LAB_SSO_TTL = 12 * 3600
+LAB_SSO_COOKIE = ("lab_sso=%s; Domain=.apps.monitoring.test; Path=/; "
+                  "HttpOnly; Secure; SameSite=Lax; Max-Age=%d")
+LAB_SSO_CLEAR = "lab_sso=; Domain=.apps.monitoring.test; Path=/; Max-Age=0"
+
+
+def _b64u(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode()
+
+
+def _b64ud(text: str) -> bytes:
+    return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
+
+
+def sso_issue(user: str) -> str:
+    body = _b64u(json.dumps({"u": user, "exp": int(time.time()) + LAB_SSO_TTL},
+                            separators=(",", ":")).encode())
+    sig = _b64u(hmac.new(LAB_SSO_SECRET.encode(), body.encode(), hashlib.sha256).digest())
+    return f"{body}.{sig}"
+
+
+def sso_verify(token: str):
+    """Вернуть имя пользователя из валидной lab_sso или None."""
+    if not LAB_SSO_SECRET:
+        return None
+    try:
+        body, sig = token.split(".", 1)
+    except (ValueError, AttributeError):
+        return None
+    expected = _b64u(hmac.new(LAB_SSO_SECRET.encode(), body.encode(), hashlib.sha256).digest())
+    if not hmac.compare_digest(sig, expected):
+        return None
+    try:
+        payload = json.loads(_b64ud(body))
+    except (ValueError, TypeError):
+        return None
+    try:
+        if int(payload.get("exp", 0)) < time.time():
+            return None
+    except (TypeError, ValueError):
+        return None
+    user = payload.get("u")
+    return str(user) if user else None
+
+
+def sso_user(cookie_header: str):
+    for part in (cookie_header or "").split(";"):
+        k, _, v = part.strip().partition("=")
+        if k == "lab_sso":
+            return sso_verify(v)
+    return None
 RUNNER_ALLOWED = ("/api/run", "/api/live/refresh")  # роль «запуск»: может запускать проверки, настроек не меняет
 
 
@@ -790,7 +848,11 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy",
                          "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:")
         for k, v in (headers or {}).items():
-            self.send_header(k, v)
+            if isinstance(v, (list, tuple)):
+                for item in v:
+                    self.send_header(k, item)
+            else:
+                self.send_header(k, v)
         self.end_headers()
         self.wfile.write(b)
 
@@ -803,6 +865,9 @@ class H(BaseHTTPRequestHandler):
                     SESSIONS.pop(v, None)
                     return None
                 return s["role"]
+        # общий вход лаборатории: валидная lab_sso → роль администратора
+        if sso_user(self.headers.get("Cookie")):
+            return "admin"
         return None
 
     def body(self):
@@ -997,13 +1062,16 @@ class H(BaseHTTPRequestHandler):
             tok = secrets.token_urlsafe(32)
             SESSIONS[tok] = {"role": role, "t": time.time()}
             audit(role, self.ip(), "вход")
-            return self.reply({"ok": True, "role": role}, headers={
-                "Set-Cookie": "rt_session=%s; HttpOnly; SameSite=Strict; Path=/" % tok})
+            cookies = ["rt_session=%s; HttpOnly; SameSite=Strict; Path=/" % tok]
+            if LAB_SSO_SECRET:
+                cookies.append(LAB_SSO_COOKIE % (sso_issue(ADMIN_LOGIN), LAB_SSO_TTL))
+            return self.reply({"ok": True, "role": role}, headers={"Set-Cookie": cookies})
         role = self.role()
         if not role:
             return self.reply({"error": "нужен вход"}, 401)
         if path == "/api/logout":
-            return self.reply({"ok": True}, headers={"Set-Cookie": "rt_session=; Max-Age=0; Path=/"})
+            return self.reply({"ok": True}, headers={"Set-Cookie": [
+                "rt_session=; Max-Age=0; Path=/", LAB_SSO_CLEAR]})
         if path == "/api/samples/check":
             return self.reply(check_sample(str(b.get("rule", "")), str(b.get("kind", "positive")), b.get("doc")))
         if role == "viewer":
