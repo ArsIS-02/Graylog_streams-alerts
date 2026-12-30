@@ -71,7 +71,7 @@
   },
   "id": "6af0bfd261b983feab6a3a09",
   "key_spec": [],
-  "matched_at": "2026-12-20T17:56:19.869Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 0
@@ -100,5 +100,5 @@
   "tactics_techniques": [],
   "tags": [],
   "title": "CANARY - Касание ловушки",
-  "updated_at": "2026-11-11T13:27:49.230Z"
+  "updated_at": "2026-12-30T07:30:09.671Z"
 }
