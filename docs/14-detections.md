@@ -1,22 +1,22 @@
 # Каталог детектов Graylog
 
-> Все правила (event definitions) лаборатории в одном месте: какой лог проверяется, по какому условию, как коррелируются события, к какой тактике и технике MITRE ATT&CK относятся. Всего **268** правил: активны **264**, отключены **4** (сохранены для истории). Из них **204** привязаны к технике ATT&CK v20 (118 разных техник). Остальные описывают здоровье сервисов и тишину в логах: атак они не ловят.
+> Все правила (event definitions) лаборатории в одном месте: какой лог проверяется, по какому условию, как коррелируются события, к какой тактике и технике MITRE ATT&CK относятся. Всего **278** правил: активны **277**, отключены **1** (сохранены для истории). Из них **209** привязаны к технике ATT&CK v20 (124 разных техник). Остальные описывают здоровье сервисов и тишину в логах: атак они не ловят.
 
-Встроенное определение `System notification events` (`system-notifications-v1`) в каталог не входит: это не пользовательское правило детектирования. Поэтому при 269 определениях в API здесь 268 пользовательских правил.
+Встроенное определение `System notification events` (`system-notifications-v1`) в каталог не входит: это не пользовательское правило детектирования. Поэтому при 279 определениях в API здесь 278 пользовательских правил.
 
 Страница собирается скриптом из выгрузки Graylog и руками не правится: [как обновить](#как-обновить-каталог). Запросы очищены: IP, MAC, отпечатки ключей и белые списки заменены на `<IP>`, `<MAC>`, `<белый список>`. Готовые определения для импорта лежат в `graylog/*-event-definitions.json`, соответствие техникам подробно описано в [graylog/mitre](../graylog/mitre/README.md).
 
 ## Содержание
 
 - [Покрытие: тактики × платформы](#покрытие-тактики--платформы)
-- [Windows](#windows) — 59
-- [Linux](#linux) — 50
+- [Windows](#windows) — 60
+- [Linux](#linux) — 54
 - [macOS (osquery и unified log)](#macos-osquery-и-unified-log) — 50
 - [macOS (BI.ZONE Triage)](#macos-bizone-triage) — 9
 - [Keenetic](#keenetic) — 9
-- [FreeIPA и здоровье сервисов](#freeipa-и-здоровье-сервисов) — 28
+- [FreeIPA и здоровье сервисов](#freeipa-и-здоровье-сервисов) — 29
 - [Контейнеры](#контейнеры) — 18
-- [Экосистема и служебные правила](#экосистема-и-служебные-правила) — 45
+- [Экосистема и служебные правила](#экосистема-и-служебные-правила) — 49
 - [Как читать таблицы](#как-читать-таблицы)
 - [Как обновить каталог](#как-обновить-каталог)
 
@@ -28,25 +28,25 @@
 |---|---|---|---|---|---|---|---|---|
 | Reconnaissance (Разведка) |  |  |  | 1 |  |  |  | **1** |
 | Initial Access (Первоначальный доступ) | 2 | 3 | 3 | 1 | 2 | 1 | 2 | **14** |
-| Execution (Выполнение) | 6 | 4 | 7 |  |  |  | 1 | **18** |
-| Persistence (Закрепление) | 14 | 9 | 12 | 1 | 3 |  | 2 | **41** |
+| Execution (Выполнение) | 7 | 4 | 7 |  |  |  | 1 | **19** |
+| Persistence (Закрепление) | 14 | 10 | 12 | 1 | 3 |  | 2 | **42** |
 | Privilege Escalation (Повышение привилегий) | 2 | 7 | 6 |  | 2 |  |  | **17** |
-| Defense Evasion (Обход защиты) | 1 |  |  |  |  |  | 1 | **2** |
-| Stealth (Скрытность) | 4 | 4 | 4 |  |  |  |  | **12** |
-| Defense Impairment (Подавление защиты) | 6 | 6 | 6 | 1 | 2 |  | 3 | **24** |
-| Credential Access (Доступ к учётным данным) | 11 | 4 | 8 | 3 | 5 | 1 | 3 | **35** |
-| Discovery (Исследование среды) | 2 | 2 | 1 |  | 1 |  |  | **6** |
+| Defense Evasion (Обход защиты) | 1 |  |  |  |  |  |  | **1** |
+| Stealth (Скрытность) | 4 | 4 | 3 |  |  |  |  | **11** |
+| Defense Impairment (Подавление защиты) | 6 | 7 | 7 | 1 | 2 |  | 4 | **27** |
+| Credential Access (Доступ к учётным данным) | 11 | 5 | 8 | 3 | 5 | 1 | 3 | **36** |
+| Discovery (Исследование среды) | 2 | 3 | 1 |  | 1 |  |  | **7** |
 | Lateral Movement (Перемещение) | 3 | 1 | 2 | 1 |  |  |  | **7** |
 | Collection (Сбор данных) | 1 | 1 | 2 |  |  |  |  | **4** |
 | Command and Control (управление, C2) | 3 | 3 | 2 |  |  |  | 3 | **11** |
 | Exfiltration (Вывод данных) | 1 | 2 | 2 |  |  |  |  | **5** |
 | Impact (Воздействие) | 2 | 3 | 2 |  |  |  |  | **7** |
-| Без техники (служебные) | 1 | 1 | 2 | 1 | 13 | 16 | 30 | **64** |
-| **Всего** | **59** | **50** | **59** | **9** | **28** | **18** | **45** | **268** |
+| Без техники (служебные) | 1 | 1 | 2 | 1 | 14 | 16 | 34 | **69** |
+| **Всего** | **60** | **54** | **59** | **9** | **29** | **18** | **49** | **278** |
 
 ## Windows
 
-Sysmon, Security, PowerShell, Defender; поток WindowsLogs. Правил: 59. Сортировка: сначала высокий приоритет.
+Sysmon, Security, PowerShell, Defender; поток WindowsLogs. Правил: 60. Сортировка: сначала высокий приоритет.
 
 | Правило | Приоритет | Источник логов | Что проверяет | Корреляция | Тактика | Техника |
 |---|---|---|---|---|---|---|
@@ -84,6 +84,7 @@ Sysmon, Security, PowerShell, Defender; поток WindowsLogs. Правил: 59
 | Создание/удаление локального пользователя (net user) | высокий | WindowsLogs<br>EventID 1 | Создан или удалён локальный пользователь командой net user /add или /delete (Sysmon Event 1). | каждое событие | Persistence | `T1136.001` Local Account |
 | Удаление теневых копий | высокий | WindowsLogs<br>EventID 1 | Удаление теневых копий или отключение восстановления (vssadmin, wmic shadowcopy, bcdedit). Типичный шаг шифровальщика. | каждое событие | Impact | `T1490` Inhibit System Recovery |
 | DNS-запрос к туннелям и файлообменникам | средний | WindowsLogs<br>канал Microsoft-Windows-Sysmon/Operational, EventID 22 | Sysmon 22: запрос к ngrok, pastebin, transfer.sh, trycloudflare, duckdns, anonfiles, serveo. Через них обходят периметр и забирают данные. | каждое событие | Command and Control | `T1572` Protocol Tunneling<br>`T1102` |
+| Encoded PowerShell (T1059.001) | средний | WindowsLogs<br>EventID 1 | PowerShell/pwsh с флагом кодированной команды (-enc/-e/-encodedcommand). MITRE ATT&CK: T1059.001, T1027. Закрывает гэп 05.12.2026: правила SOCFortress на ruleName не срабатывают, т.к.… | каждое событие | Execution | `T1059.001` Command and Scripting Interpreter: PowerShell<br>`T1027` |
 | LOLBins (certutil, mshta, bitsadmin, regsvr32) | средний | WindowsLogs<br>EventID 1 | Системные утилиты в роли загрузчика: certutil -urlcache, mshta, bitsadmin, regsvr32 /i:http (Squiblydoo). | каждое событие | Stealth | `T1218` System Binary Proxy Execution<br>`T1218.005`, `T1218.010`, `T1105` |
 | Автозагрузка через ключ реестра Run | средний | WindowsLogs<br>EventID 13 | Запись в ключ CurrentVersion\Run (Sysmon 13) не известным приложением. Классический способ закрепления. | каждое событие | Persistence | `T1547.001` Registry Run Keys / Startup Folder |
 | Блокировка учётной записи (4740) | средний | WindowsLogs<br>канал Security, EventID 4740 | Учётная запись заблокирована после череды ошибок входа. Возможен подбор пароля. | каждое событие; повтор не чаще раза в 1 ч | Credential Access | `T1110` Brute Force |
@@ -316,6 +317,12 @@ win_event_id:1 AND ((message:"vssadmin" AND message:"delete") OR (message:"shado
 win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:22 AND winlogbeat_winlog_event_data_QueryName:/.*(ngrok|pastebin|transfer\.sh|trycloudflare|duckdns|anonfiles|serveo).*/
 ```
 
+**Windows - Encoded PowerShell (T1059.001)**
+
+```
+win_event_id:1 AND message:(powershell OR pwsh) AND message:(enc OR ec OR encodedcommand)
+```
+
 **Windows - LOLBins (certutil, mshta, bitsadmin, regsvr32)**
 
 ```
@@ -367,7 +374,7 @@ win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:1 AND win_im
 **Windows - Новая служба**
 
 ```
-win_event_id:(7045 OR 4697) AND NOT winlogbeat_winlog_event_data_ServiceName:Kaspersky*
+win_event_id:(7045 OR 4697) AND NOT winlogbeat_winlog_event_data_ServiceName:Kaspersky* AND NOT (winlogbeat_winlog_event_data_ServiceName:AscFileFilter AND winlogbeat_winlog_event_data_ImagePath:/C:\\Program Files [(]x86[)]\\IObit\\Advanced SystemCare\\drivers\\win10_amd64\\AscFileFilter[.]sys/) AND NOT (winlogbeat_winlog_event_data_ServiceName:AscRegistryFilter AND winlogbeat_winlog_event_data_ImagePath:/C:\\Program Files [(]x86[)]\\IObit\\Advanced SystemCare\\drivers\\win10_amd64\\AscRegistryFilter[.]sys/)
 ```
 
 **Windows - Остановка Sysmon, winlogbeat, Defender или журнала событий**
@@ -391,13 +398,13 @@ win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:22 AND (winl
 **Windows - Поиск паролей в файлах (findstr, Select-String)**
 
 ```
-win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:1 AND win_command_line:/.*(findstr.*[ ]\/[a-zA-Z]*[sS]|[Rr]ecurse.*[Ss]elect-[Ss]tring).*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*/ AND NOT win_command_line:/.*secedit.*/
+win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:1 AND win_command_line:/.*(findstr.*[ ]\/[a-zA-Z]*[sS]|[Rr]ecurse.*[Ss]elect-[Ss]tring).*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*/ AND NOT win_command_line:/.*secedit.*/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe" \/c .*/
 ```
 
 **Windows - Разведка в домене (nltest, dsquery, AdFind, SharpHound)**
 
 ```
-win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:1 AND (win_image:/.*([nN][lL][tT][eE][sS][tT]|[dD][sS][qQ][uU][eE][rR][yY]|[aA][dD][fF][iI][nN][dD]|[sS][hH][aA][rR][pP][hH][oO][uU][nN][dD]|[bB][lL][oO][oO][dD][hH][oO][uU][nN][dD]|[lL][dD][iI][fF][dD][eE]|[cC][sS][vV][dD][eE]).*/ OR win_command_line:/.*(domain_trusts|dclist|[Gg]et-[Aa][Dd][A-Za-z]+).*/)
+win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:1 AND (win_image:/.*([nN][lL][tT][eE][sS][tT]|[dD][sS][qQ][uU][eE][rR][yY]|[aA][dD][fF][iI][nN][dD]|[sS][hH][aA][rR][pP][hH][oO][uU][nN][dD]|[bB][lL][oO][oO][dD][hH][oO][uU][nN][dD]|[lL][dD][iI][fF][dD][eE]|[cC][sS][vV][dD][eE]).*/ OR win_command_line:/.*(domain_trusts|dclist|[Gg]et-[Aa][Dd][A-Za-z]+).*/) AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe" \/c .*/
 ```
 
 **Windows - Сброс пароля учётной записи (4724)**
@@ -451,7 +458,7 @@ win_channel:"Microsoft-Windows-Windows Defender/Operational" AND win_event_id:20
 **Windows - Архивация не из проводника (7z, WinRAR, Compress-Archive)**
 
 ```
-win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:1 AND ((win_image:/.*(7[zZ]|7[zZ][aA]|7[zZ][gG]|[wW][iI][nN][rR][aA][rR]|[rR][aA][rR]|[zZ][iI][pP])[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*explorer[.]exe/ AND NOT win_image:/.*[Tt]emp.*/) OR win_command_line:/.*([Cc]ompress-[Aa]rchive|tar([.]exe)?[ ]+-[a-zA-Z]*c[a-zA-Z]*[ ]).*/)
+win_channel:"Microsoft-Windows-Sysmon/Operational" AND win_event_id:1 AND ((win_image:/.*(7[zZ]|7[zZ][aA]|7[zZ][gG]|[wW][iI][nN][rR][aA][rR]|[rR][aA][rR]|[zZ][iI][pP])[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*explorer[.]exe/ AND NOT win_image:/.*[Tt]emp.*/) OR win_command_line:/.*([Cc]ompress-[Aa]rchive|tar([.]exe)?[ ]+-[a-zA-Z]*c[a-zA-Z]*[ ]).*/) AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe" \/c .*/
 ```
 
 **Windows - Вход по RDP**
@@ -470,7 +477,7 @@ win_event_id:1 AND message:("whoami.exe" OR "nltest.exe" OR "net.exe" OR "net1.e
 
 ## Linux
 
-auditd на RED OS; поток RedOS auditd Logs. Правил: 50. Сортировка: сначала высокий приоритет.
+auditd на RED OS; поток RedOS auditd Logs. Правил: 54. Сортировка: сначала высокий приоритет.
 
 | Правило | Приоритет | Источник логов | Что проверяет | Корреляция | Тактика | Техника |
 |---|---|---|---|---|---|---|
@@ -487,29 +494,33 @@ auditd на RED OS; поток RedOS auditd Logs. Правил: 50. Сортир
 | Обратная оболочка (/dev/tcp) | высокий | RedOS auditd Logs<br>auditd EXECVE | В командной строке использован /dev/tcp — типичный приём reverse shell в bash. | каждое событие | Execution | `T1059.004` Unix Shell |
 | Обратная оболочка (bash -i, nc -e, socat exec) | высокий | RedOS auditd Logs<br>auditd PROCTITLE | В командной строке типичные приёмы обратной оболочки. Проверки порта вида echo > /dev/tcp/хост/порт не считаются. | каждое событие; повтор не чаще раза в 1 ч | Execution | `T1059.004` Unix Shell<br>`T1071` |
 | Обратная оболочка (python, perl, nc, socat, mkfifo) | высокий | RedOS auditd Logs<br>auditd PROCTITLE | Командная строка с типовыми обратными оболочками: python -c с socket, perl -e с socket, nc -e, mkfifo, socat с exec:, bash -i с перенаправлением. Дополняет алерт на /dev/tcp. | каждое событие | Execution | `T1059.004` Unix Shell<br>`T1571` |
+| Обход политики SELinux (отключение, permissive, смена политики) | высокий | RedOS auditd Logs<br>auditd PROCTITLE, auditd MAC_STATUS, auditd USER_MAC_STATUS, auditd MAC_POLICY_LOAD | Детект обхода/ослабления SELinux и аудита: команды setenforce 0 / auditctl -e 0 / semanage permissive / SELINUX=disabled (PROCTITLE); смена режима enforcing (MAC_STATUS); загрузка… | каждое событие; повтор не чаще раза в 1 ч | Defense Impairment | `T1685` Disable or Modify Tools |
 | Опасный запуск контейнера (--privileged, -v /:/, docker.sock) | высокий | RedOS auditd Logs<br>auditd PROCTITLE | Контейнер запущен с полным доступом к хосту: привилегированный режим, корень хоста, сокет docker, пространство процессов хоста. | каждое событие; повтор не чаще раза в 1 ч | Privilege Escalation | `T1611` Escape to Host |
-| Отключение SELinux или аудита (setenforce 0, auditctl -e 0) | высокий | RedOS auditd Logs<br>auditd PROCTITLE | SELinux переведён в разрешающий режим или отключён аудит ядра. | каждое событие; повтор не чаще раза в 1 ч | Defense Impairment | `T1685` Disable or Modify Tools |
 | Отключение аудита или удаление правил auditd | высокий | RedOS auditd Logs<br>auditd CONFIG_CHANGE | Удалено правило auditd или аудит отключён (audit_enabled=0). Атакующий может ослеплять мониторинг. | каждое событие | Defense Impairment | `T1685.004` Disable or Modify Linux Audit System Log |
 | Подбор пароля sudo или su (5+ ошибок за 5 мин) | высокий | RedOS auditd Logs<br>auditd USER_AUTH | Пять и более неудачных вводов пароля для sudo или su на одном хосте за 5 минут. | число событий ≥ 5 за 5 мин, группировка по source | Credential Access | `T1110` Brute Force |
 | Подбор пароля и успешный вход по SSH (6+ событий за 15 мин) | высокий | RedOS auditd Logs<br>auditd USER_LOGIN | На одном хосте за 15 минут 6 и более событий входа по SSH, среди которых есть и неудачные, и успешные. Похоже на подбор пароля, закончившийся входом. | составное условие && за 15 мин, группировка по source | Credential Access | `T1110` Brute Force<br>`T1078` |
 | Привилегированный контейнер или docker.sock | высокий | RedOS auditd Logs<br>auditd EXECVE | Запуск docker или podman с флагом --privileged или с монтированием docker.sock. Это путь к root на хосте. | каждое событие | Privilege Escalation | `T1611` Escape to Host<br>`T1610` |
+| Серия разных discovery-команд на хосте (4+ за 5 мин) | высокий | RedOS auditd Logs<br>auditd EXECVE | Не менее четырёх разных непосредственно запущенных discovery-команд на одном хосте за пять минут: id, whoami, groups, ip, hostname, ss, netstat, ps, getent, find или ls. Группировка по… | разных значений a0 ≥ 4 за 5 мин, группировка по source | Discovery | `T1016` System Network Configuration Discovery<br>`T1057`, `T1069`, `T1083` |
 | Успешный вход root по SSH | высокий | RedOS auditd Logs<br>auditd USER_LOGIN | Успешный вход по SSH под root. Прямой вход под root обычно отключают, повод проверить. | каждое событие; повтор не чаще раза в 1 ч | Lateral Movement | `T1021.004` SSH<br>`T1078.003` |
 | Установка setuid или setgid | высокий | RedOS auditd Logs<br>auditd SYSCALL, ключ perm_modification | chmod, fchmod, fchmodat с битом setuid (04000) или setgid (02000). Исключены systemd-tmpfiles, rpm и dnf: их установки штатно выставляют такие права. | каждое событие | Privilege Escalation | `T1548.001` Setuid and Setgid |
 | Участник добавлен в группу wheel, sudo, root, adm или docker | высокий | RedOS auditd Logs<br>auditd USER_MGMT | Пользователь добавлен в привилегированную группу. Группа docker равна root. Служебный beszel исключён. | каждое событие; повтор не чаще раза в 1 ч | Privilege Escalation | `T1098` Account Manipulation |
 | SSH-туннель (-R, -L, -D) | средний | RedOS auditd Logs<br>auditd PROCTITLE | Запуск ssh с пробросом портов (-R, -L, -D). Так выводят внутренние сервисы наружу или строят прокси. | каждое событие | Command and Control | `T1572` Protocol Tunneling<br>`T1090` |
 | Вход по SSH ночью (00:00-06:00) | средний | RedOS auditd Logs | Успешный вход по SSH ночью (с 00:00 до 06:00 по Екатеринбургу). Правило проверяется только в ночные часы. Часы подгоните под свой распорядок. | каждое событие; повтор не чаще раза в 1 ч | Initial Access | `T1078` Valid Accounts<br>`T1021.004` |
+| Доступ к файлам паролей и application credentials (командная строка) | средний | RedOS auditd Logs<br>auditd EXECVE | EXECVE с командами чтения, копирования или архивации /etc/shadow, /etc/gshadow и файлов application credentials (.git-credentials, .netrc, .pgpass, AWS, GitHub CLI, Docker). Учитываются… | каждое событие | Credential Access | `T1003.008` /etc/passwd and /etc/shadow<br>`T1697` |
 | Загрузка или выгрузка модуля ядра (insmod, modprobe, rmmod) | средний | RedOS auditd Logs<br>auditd EXECVE | Загружен или выгружен модуль ядра. Так ставят руткиты. | каждое событие; повтор не чаще раза в 1 ч | Persistence | `T1547.006` Kernel Modules and Extensions |
 | Загрузка модуля ядра | средний | RedOS auditd Logs<br>auditd SYSCALL, ключ kernel_modules, kernel_modules_config | Загрузка или смена конфигурации модулей ядра (init_module, finit_module, modprobe). Вредоносные модули (руткиты) загружаются так же; штатные загрузки драйверов (udev) тоже попадают сюда,… | каждое событие | Persistence | `T1547.006` Kernel Modules and Extensions |
 | Закрепление через cron | средний | RedOS auditd Logs<br>auditd SYSCALL, ключ cron_persistence | Запись в каталоги и файлы cron (crontab, /etc/cron.*, /var/spool/cron). | каждое событие | Persistence | `T1053.003` Cron |
 | Закрепление через systemctl enable | средний | RedOS auditd Logs<br>auditd EXECVE | Служба добавлена в автозапуск командой systemctl enable. Проверьте, что это ожидаемая служба. | каждое событие | Persistence | `T1543.002` Systemd Service |
 | Запуск утилит удалённого доступа и туннелей | средний | RedOS auditd Logs<br>auditd EXECVE | Запущена утилита удалённого доступа или туннелирования (ngrok, cloudflared, AnyDesk, TeamViewer, RustDesk, chisel, tailscale, zerotier, frpc, plink). | каждое событие; повтор не чаще раза в 1 ч | Command and Control | `T1219` Remote Access Tools<br>`T1572` |
-| Изменение прав доступа (chmod) | средний | RedOS auditd Logs<br>auditd SYSCALL | Изменение прав доступа через chmod (кроме uid 1001). В исходных сообщениях: режим, файл и пользователь. | число событий > 0 за 5 мин, группировка по source | Defense Impairment | `T1222.002` Linux and Mac Permissions |
+| Изменение прав доступа (chmod) | средний | RedOS auditd Logs<br>auditd SYSCALL, ключ perm_modification | Опасное ослабление прав через chmod/fchmod/fchmodat: в новом режиме установлен бит записи для others (world-writable). Обычные chmod 0600/0640/0644/0700/0750/0755 и другие режимы без… | число событий > 0 за 5 мин, группировка по source | Defense Impairment | `T1222.002` Linux and Mac Permissions |
 | Исполнение из памяти (memfd_create) | средний | RedOS auditd Logs<br>auditd SYSCALL, ключ anon_file_create | Создан анонимный файл в памяти (memfd_create). Так работают fileless-загрузчики; легитимно — некоторые AppImage. | каждое событие | Stealth | `T1620` Reflective Code Loading |
 | Неудачная попытка sudo | средний | RedOS auditd Logs | Неудачная аутентификация sudo: неверный пароль или отказ PAM/SSSD. Возможен подбор пароля или ошибка пользователя. | число событий > 0 за 5 мин, группировка по source | Privilege Escalation | `T1548.003` Sudo and Sudo Caching |
+| Ослабление SOC и автономной защиты | средний | RedOS auditd Logs<br>auditd EXECVE | Остановка, отключение, маскировка или удаление компонентов Graylog, OpenSearch, MongoDB, Wazuh, osquery и filebeat через systemctl или podman, включая запуск через sudo. Обычные status и… | каждое событие | Defense Impairment | `T1685` Disable or Modify Tools |
 | Остановка auditd, rsyslog, wazuh, filebeat, sshd или firewalld | средний | RedOS auditd Logs<br>auditd SERVICE_STOP | Остановлена служба аудита, логирования, защиты или SSH. Исключён постоянно перезапускающийся юнит filebeat-wazuh на хосте wazuh (около тысячи остановок в месяц). | каждое событие; повтор не чаще раза в 1 ч | Defense Impairment | `T1685` Disable or Modify Tools |
 | Остановка службы (systemctl stop) | средний | RedOS auditd Logs<br>auditd EXECVE | Остановка системной службы через systemctl stop. Имя службы: аргумент a2 в исходных сообщениях. | число событий > 0 за 5 мин, группировка по source | Impact | `T1489` Service Stop |
 | Очистка истории команд (history -c, unset HISTFILE) | средний | RedOS auditd Logs<br>auditd PROCTITLE | Очищена или отключена история командной строки. Так заметают следы. | каждое событие; повтор не чаще раза в 1 ч | Stealth | `T1070.003` Clear Command History |
 | Передача файлов наружу (scp, sftp, rsync) из терминала | средний | RedOS auditd Logs<br>auditd SYSCALL | Пользователь запустил scp, sftp или rsync в интерактивной сессии. Служебные запуски без терминала не учитываются. | каждое событие | Exfiltration | `T1048` Exfiltration Over Alternative Protocol |
+| Подозрительное закрепление через shell startup files | средний | RedOS auditd Logs<br>auditd EXECVE | Команда shell, редактора или интерпретатора одновременно упоминает startup-файл (.bashrc, .zshrc, .profile, /etc/profile и аналоги) и загрузку/выполнение кода (curl, wget, base64, nc,… | каждое событие | Persistence | `T1546.004` Unix Shell Configuration Modification |
 | Подозрительные утилиты (base64, nc, socat, scp) | средний | RedOS auditd Logs<br>auditd SYSCALL, ключ susp_activity | Запуск утилит, часто используемых для передачи и кодирования данных: base64, nc, socat, scp. | каждое событие | Command and Control | `T1105` Ingress Tool Transfer<br>`T1140` |
 | Поиск паролей в файлах (grep -r, find) | средний | RedOS auditd Logs<br>auditd EXECVE | Рекурсивный поиск слов password, secret, id_rsa, api_key и подобных по файлам (grep -r, find, rg). | каждое событие; повтор не чаще раза в 1 ч | Credential Access | `T1552.001` Credentials In Files |
 | Сканеры сети (nmap, masscan, arp-scan) | средний | RedOS auditd Logs<br>auditd EXECVE | Запущен сканер сети (nmap, masscan, arp-scan, netdiscover, nbtscan, fping, zmap). | каждое событие; повтор не чаще раза в 1 ч | Discovery | `T1046` Network Service Discovery<br>`T1018` |
@@ -520,7 +531,7 @@ auditd на RED OS; поток RedOS auditd Logs. Правил: 50. Сортир
 | Изменение правил firewall (iptables, nft) | низкий | RedOS auditd Logs<br>auditd SYSCALL, ключ sbin_susp | Запуск iptables/nft. Обычно Docker или firewalld, но так же отключают защиту. | каждое событие | Defense Impairment | `T1686` Disable or Modify System Firewall |
 | Изменение сетевых настроек и /etc/hosts | низкий | RedOS auditd Logs<br>auditd SYSCALL, ключ network_modifications | Правка сетевых файлов (hosts, resolv.conf и аналогов) не NetworkManager и не рантаймом контейнеров. Так подменяют DNS или перенаправляют трафик. | каждое событие | Impact | `T1565.001` Stored Data Manipulation |
 | Использование sudo | низкий | RedOS auditd Logs<br>auditd EXECVE | Выполнение команды через sudo (кроме uid 1001). Команда собирается из аргументов a0 a1 a2 a3 в исходных сообщениях. | число событий > 0 за 5 мин, группировка по source | Privilege Escalation | `T1548.003` Sudo and Sudo Caching |
-| Отказ SELinux (AVC) | низкий | RedOS auditd Logs<br>auditd AVC | SELinux запретил действие процессу. Может указывать на попытку обхода политики или на ошибку настройки. | каждое событие | — | — |
+| Отказ SELinux (AVC) | низкий | RedOS auditd Logs<br>auditd AVC | SELinux-отказ в режиме enforcing. Оповещения сохранены для новых и нехарактерных сигнатур. По baseline 13.12.2026 исключены штатные переходы доменов… | каждое событие | — | — |
 | Правка crontab (crontab -e) | низкий | RedOS auditd Logs<br>auditd PROCTITLE | Пользователь открыл редактирование своего crontab. Закрепление через планировщик. | каждое событие; повтор не чаще раза в 1 ч | Persistence | `T1053.003` Cron |
 | Разведка (id, whoami) | низкий | RedOS auditd Logs<br>auditd SYSCALL, ключ recon | Запуск команд разведки системы. Сами по себе безобидны, важны в связке с другими событиями. | каждое событие | Discovery | `T1033` System Owner/User Discovery |
 | Ручная смена системного времени | низкий | RedOS auditd Logs<br>auditd PROCTITLE | Время вручную изменено. Сбивает корреляцию событий. | каждое событие; повтор не чаще раза в 1 ч | Stealth | `T1070` Indicator Removal |
@@ -566,7 +577,7 @@ audit_type:EXECVE AND (a0:/\/(tmp|dev\/shm|var\/tmp)\/.*/ OR (a0:/(.*\/)?(sh|bas
 **LNX - Затирание следов (shred, history, truncate логов)**
 
 ```
-audit_type:EXECVE AND (a0:("shred" OR "/usr/bin/shred") OR message:".bash_history" OR (a0:("truncate" OR "/usr/bin/truncate") AND message:"/var/log"))
+audit_type:EXECVE AND (a0:("shred" OR "/usr/bin/shred") OR message:".bash_history" OR (a0:("truncate" OR "/usr/bin/truncate") AND message:"/var/log")) AND NOT log_type:macos_osquery
 ```
 
 **LNX - Изменение /etc/passwd, shadow, group**
@@ -605,16 +616,16 @@ audit_type:PROCTITLE AND proctitle:/.*(bash[ ]+-i.*\/dev\/tcp|\/dev\/tcp\/.*0\>\
 audit_type:PROCTITLE AND proctitle:/.*(python[0-9.]* -c .*socket.*(dup2|pty[.]spawn|subprocess)|perl -e .*socket.*(exec|open|system)|nc(at)? .* -e |mkfifo |socat .*exec:|bash -i .*\>\&).*/
 ```
 
+**LNX - Обход политики SELinux (отключение, permissive, смена политики)**
+
+```
+((audit_type:PROCTITLE AND proctitle:/.*(setenforce[ ]+0|auditctl[ ]+-e[ ]+0|semanage[ ]+permissive|SELINUX=(disabled|permissive)).*/) OR audit_type:MAC_STATUS OR audit_type:USER_MAC_STATUS OR audit_type:MAC_POLICY_LOAD OR audit_type:USER_MAC_POLICY_LOAD OR audit_type:SELINUX_ERR OR (audit_type:AVC AND permissive:1) OR (audit_type:AVC AND scontext:unconfined_t)) AND NOT exe:"/usr/bin/dbus-broker"
+```
+
 **LNX - Опасный запуск контейнера (--privileged, -v /:/, docker.sock)**
 
 ```
 audit_type:PROCTITLE AND proctitle:/.*docker[ ]+(run|create)[ ].*(--privileged|-v[ ]+\/:|--pid=host|docker[.]sock|--cap-add[ =]+(SYS_ADMIN|ALL)).*/
-```
-
-**LNX - Отключение SELinux или аудита (setenforce 0, auditctl -e 0)**
-
-```
-audit_type:PROCTITLE AND proctitle:/.*(setenforce[ ]+0|auditctl[ ]+-e[ ]+0|semanage[ ]+permissive|SELINUX=(disabled|permissive)).*/
 ```
 
 **LNX - Отключение аудита или удаление правил auditd**
@@ -639,6 +650,12 @@ audit_type:USER_LOGIN AND exe:"/usr/libexec/openssh/sshd-session"
 
 ```
 audit_type:EXECVE AND a0:(docker OR podman) AND message:(privileged OR "docker.sock")
+```
+
+**LNX - Серия разных discovery-команд на хосте (4+ за 5 мин)**
+
+```
+audit_type:EXECVE AND a0:/(.*\/)?(id|whoami|groups|ip|hostname|ss|netstat|ps|getent|find|ls)/ AND NOT auid:4294967295
 ```
 
 **LNX - Успешный вход root по SSH**
@@ -671,16 +688,22 @@ audit_type:PROCTITLE AND proctitle:/(.*[ \/])?ssh( .*)? -[RLD] ?[^ ]+.*/
 message:"sshd" AND message:"Accepted"
 ```
 
+**LNX - Доступ к файлам паролей и application credentials (командная строка)**
+
+```
+audit_type:EXECVE AND (a0:/(.*\/)?(cat|less|more|head|tail|cp|scp|rsync|base64|tar|zip|7z|unshadow)/ OR (a0:sudo AND message:(cat OR less OR more OR head OR tail OR cp OR scp OR rsync OR base64 OR tar OR zip OR 7z OR unshadow))) AND message:("/etc/shadow" OR "/etc/gshadow" OR ".git-credentials" OR ".netrc" OR ".pgpass" OR ".aws/credentials" OR ".config/gh/hosts.yml" OR ".docker/config.json") AND NOT auid:4294967295
+```
+
 **LNX - Загрузка или выгрузка модуля ядра (insmod, modprobe, rmmod)**
 
 ```
-audit_type:EXECVE AND a0:(insmod OR modprobe OR rmmod)
+audit_type:EXECVE AND a0:(insmod OR modprobe OR rmmod) AND NOT auid:4294967295 AND NOT log_type:macos_osquery
 ```
 
 **LNX - Загрузка модуля ядра**
 
 ```
-audit_type:SYSCALL AND key:(kernel_modules OR kernel_modules_config) AND NOT (source:wazuh-homelab AND message:modprobe AND (auid:4294967295 OR message:"auid=4294967295"))
+audit_type:SYSCALL AND key:(kernel_modules OR kernel_modules_config) AND NOT (source:wazuh-homelab AND message:modprobe AND (auid:4294967295 OR message:"auid=4294967295")) AND NOT (syscall:175 AND success:yes AND comm:modprobe AND exe:"/usr/bin/kmod" AND subj:"system_u:system_r:kmod_t:s0")
 ```
 
 **LNX - Закрепление через cron**
@@ -704,19 +727,25 @@ audit_type:EXECVE AND a0:(ngrok OR cloudflared OR anydesk OR teamviewer OR rustd
 **LNX - Изменение прав доступа (chmod)**
 
 ```
-audit_type:SYSCALL AND comm:chmod AND success:yes AND -uid:"1001"
+audit_type:SYSCALL AND comm:chmod AND success:yes AND key:perm_modification AND ((syscall:(53 OR 268) AND a2:/.*[2367abef]/) OR (syscall:(52 OR 90 OR 91) AND a1:/.*[2367abef]/)) AND NOT auid:4294967295 AND NOT log_type:macos_osquery
 ```
 
 **LNX - Исполнение из памяти (memfd_create)**
 
 ```
-key:anon_file_create AND audit_type:SYSCALL AND NOT exe:(<белый список>) AND NOT outline
+key:anon_file_create AND audit_type:SYSCALL AND NOT exe:(<белый список>) AND NOT outline AND NOT auid:4294967295
 ```
 
 **LNX - Неудачная попытка sudo**
 
 ```
 message:"sudo" AND (message:"authentication failure" OR message:"incorrect password" OR (message:"pam_sss" AND message:"failure"))
+```
+
+**LNX - Ослабление SOC и автономной защиты**
+
+```
+audit_type:EXECVE AND ((a0:/(.*\/)?systemctl/ AND a1:(stop OR disable OR mask)) OR (a0:sudo AND message:systemctl AND message:(stop OR disable OR mask)) OR (a0:/(.*\/)?podman/ AND a1:(stop OR kill OR rm)) OR (a0:sudo AND message:podman AND message:(stop OR kill OR rm))) AND message:(graylog OR opensearch OR mongod OR mongodb OR wazuh OR osquery OR filebeat) AND NOT auid:4294967295
 ```
 
 **LNX - Остановка auditd, rsyslog, wazuh, filebeat, sshd или firewalld**
@@ -734,7 +763,7 @@ audit_type:EXECVE AND a0:"systemctl" AND a1:"stop"
 **LNX - Очистка истории команд (history -c, unset HISTFILE)**
 
 ```
-audit_type:PROCTITLE AND proctitle:/.*(history[ ]+-c|unset[ ]+HISTFILE|HISTFILE=\/dev\/null|rm[ ].*bash_history|HISTSIZE=0).*/
+audit_type:PROCTITLE AND proctitle:/.*(history[ ]+-c|unset[ ]+HISTFILE|HISTFILE=\/dev\/null|rm[ ].*bash_history|HISTSIZE=0).*/ AND NOT log_type:macos_osquery
 ```
 
 **LNX - Передача файлов наружу (scp, sftp, rsync) из терминала**
@@ -743,10 +772,16 @@ audit_type:PROCTITLE AND proctitle:/.*(history[ ]+-c|unset[ ]+HISTFILE|HISTFILE=
 audit_type:SYSCALL AND exe:("/usr/bin/scp" OR "/usr/bin/sftp" OR "/usr/bin/rsync") AND NOT auid:4294967295 AND NOT tty:"(none)"
 ```
 
+**LNX - Подозрительное закрепление через shell startup files**
+
+```
+audit_type:EXECVE AND a0:/(.*\/)?(sh|bash|zsh|sed|tee|vi|vim|nano|ed|python|python3|perl|ruby|base64)/ AND message:(.bashrc OR .zshrc OR .profile OR /etc/profile OR /etc/bashrc OR /etc/zshrc) AND message:(curl OR wget OR base64 OR nc OR socat OR LD_PRELOAD OR DYLD_INSERT_LIBRARIES) AND NOT auid:4294967295
+```
+
 **LNX - Подозрительные утилиты (base64, nc, socat, scp)**
 
 ```
-key:susp_activity AND audit_type:SYSCALL AND NOT exe:("/usr/bin/netstat" OR "/usr/bin/curl" OR "/usr/bin/ssh")
+key:susp_activity AND audit_type:SYSCALL AND NOT exe:("/usr/bin/netstat" OR "/usr/bin/curl" OR "/usr/bin/ssh") AND NOT log_type:macos_osquery
 ```
 
 **LNX - Поиск паролей в файлах (grep -r, find)**
@@ -770,7 +805,7 @@ audit_type:ADD_USER AND NOT acct:(beszel OR node_exporter OR "graylog-collector"
 **LNX - Установка бита setuid или setgid (chmod u+s)**
 
 ```
-audit_type:EXECVE AND a0:chmod AND a1:("u+s" OR "g+s" OR 4755 OR 2755 OR 4777 OR 6755 OR 4750 OR 4711)
+audit_type:EXECVE AND a0:chmod AND a1:("u+s" OR "g+s" OR 4755 OR 2755 OR 4777 OR 6755 OR 4750 OR 4711) AND NOT log_type:macos_osquery
 ```
 
 **LNX - Утилиты выгрузки в облако (rclone, MEGAcmd)**
@@ -788,7 +823,7 @@ key:Data_Compressed AND audit_type:SYSCALL AND NOT exe:("/usr/bin/gzip" OR "/usr
 **LNX - Изменение правил firewall (iptables, nft)**
 
 ```
-key:sbin_susp AND audit_type:SYSCALL
+key:sbin_susp AND audit_type:SYSCALL AND NOT auid:4294967295
 ```
 
 **LNX - Изменение сетевых настроек и /etc/hosts**
@@ -800,13 +835,13 @@ key:network_modifications AND audit_type:SYSCALL AND NOT exe:("/usr/sbin/Network
 **LNX - Использование sudo**
 
 ```
-audit_type:EXECVE AND a0:"sudo" AND NOT uid:"1001" AND NOT a2="/usr/local/libexec/zaslon/agent"
+audit_type:EXECVE AND a0:"sudo" AND NOT uid:"1001" AND NOT a2="/usr/local/libexec/zaslon/agent" AND NOT ((source:homelab AND uid:1002) OR (source:<хост> AND uid:1003) OR (source:server AND uid:1003) OR (source:redos-raspi AND uid:1003) OR (source:<хост> AND uid:1004) OR (source:homeserver AND uid:1005) OR (source:wazuh AND uid:1005) OR (source:wazuh-homelab AND uid:1005))
 ```
 
 **LNX - Отказ SELinux (AVC)**
 
 ```
-audit_type:AVC AND NOT comm:ftdc AND NOT comm:"flb-pipeline" AND NOT comm:portainer
+audit_type:AVC AND permissive:0 AND NOT comm:ftdc AND NOT comm:"flb-pipeline" AND NOT comm:portainer AND NOT comm:modprobe AND NOT comm:kworker* AND NOT message:(rlimitinh OR noatsecure OR siginh OR nnp_transition OR nosuid_transition) AND NOT (message:net_admin AND comm:(systemd-tmpfile OR "f2b/f.sshd" OR systemd-user-ru)) AND NOT (comm:snmpd AND message:module_request AND message:(podman0 OR veth0)) AND NOT (source:homeserver AND comm:php-fpm83 AND message:app.conf) AND NOT (source:wazuh AND comm:agent AND message:podman.sock) AND NOT (source:<хост> AND comm:chown AND message:fifo_file) AND NOT (source:<хост> AND comm:head AND message:rabbitmq.conf) AND NOT (source:<хост> AND comm:cat AND message:probe) AND NOT (scontext:"system_u:system_r:httpd_t:s0" AND tcontext:"system_u:system_r:httpd_t:s0" AND message:net_admin) AND NOT (scontext:"system_u:system_r:zabbix_agent_t:s0" AND (tcontext:"system_u:object_r:devlog_t:s0" OR tcontext:"system_u:object_r:rpm_exec_t:s0")) AND NOT scontext:/system_u:system_r:NetworkManager_dispatcher.*/ AND NOT (comm:(php-fpm OR php-fpm83) AND tcontext:"system_u:object_r:var_log_t:s0") AND NOT (comm:rsyslogd AND message:name_bind AND message:"src=1514")
 ```
 
 **LNX - Правка crontab (crontab -e)**
@@ -818,7 +853,7 @@ audit_type:PROCTITLE AND proctitle:/.*crontab[ ]+-e.*/
 **LNX - Разведка (id, whoami)**
 
 ```
-key:recon AND audit_type:SYSCALL AND NOT exe:("/usr/bin/uname" OR "/usr/bin/hostname" OR "/usr/lib/systemd/systemd-hostnamed" OR "/usr/bin/id")
+key:recon AND audit_type:SYSCALL AND NOT exe:("/usr/bin/uname" OR "/usr/bin/hostname" OR "/usr/lib/systemd/systemd-hostnamed" OR "/usr/bin/id") AND NOT exe:("/var/ossec/bin/wazuh-syscheckd" OR "/usr/sbin/aide")
 ```
 
 **LNX - Ручная смена системного времени**
@@ -837,7 +872,7 @@ osquery Endpoint Security и unified log; поток MacOS Logs. Правил: 5
 |---|---|---|---|---|---|---|
 | Включение удалённого доступа (SSH, Screen Sharing, ARD) | высокий | MacOS Logs<br>osquery es_process_events | Включён удалённый вход по SSH, общий экран или Remote Desktop. Простые launchctl print и URL-кодированный текст диагностических поисковых запросов не учитываются. | каждое событие; повтор не чаще раза в 1 ч | Lateral Movement | `T1021.004` SSH<br>`T1021.005` |
 | Вмешательство в TCC | высокий | MacOS Logs<br>osquery es_process_events | Сброс разрешений приватности (tccutil) или прямой доступ к базе TCC.db. | каждое событие | Privilege Escalation | `T1548.006` TCC Manipulation |
-| Выгрузка паролей из Keychain | высокий | MacOS Logs<br>osquery es_process_events | Команда security читает пароли из Keychain (dump-keychain, find-generic-password, find-internet-password). Типично для стилеров. | ОТКЛЮЧЕНО; каждое событие | Credential Access | `T1555.001` Keychain |
+| Выгрузка паролей из Keychain | высокий | MacOS Logs<br>osquery es_process_events | Команда security читает пароли из Keychain (dump-keychain, find-generic-password, find-internet-password). Типично для стилеров. | каждое событие | Credential Access | `T1555.001` Keychain |
 | Выгрузка паролей из Keychain (security dump-keychain) | высокий | MacOS Logs<br>osquery es_process_events | Реальный процесс /usr/bin/security выгружает связку ключей или печатает пароль из неё: dump-keychain либо find-generic-password/find-internet-password с флагом -w или -g. Упоминания… | каждое событие; повтор не чаще раза в 1 ч | Credential Access | `T1555.001` Keychain |
 | Изменение /etc/sudoers | высокий | MacOS Logs<br>osquery file_events | Изменён файл /etc/sudoers, задающий права суперпользователя. Возможна эскалация привилегий. | число событий > 0 за 5 мин, группировка по source | Privilege Escalation | `T1548.003` Sudo and Sudo Caching |
 | Изменение базы авторизации (authorizationdb) | высокий | MacOS Logs<br>osquery es_process_events | security authorizationdb: правка прав на системные действия. Позволяет выполнять привилегированные операции без пароля. | каждое событие | Privilege Escalation | `T1548` Abuse Elevation Control Mechanism |
@@ -847,7 +882,7 @@ osquery Endpoint Security и unified log; поток MacOS Logs. Правил: 5
 | Отключение SIP (csrutil disable) | высокий | MacOS Logs<br>osquery es_process_events | Запрошено отключение защиты целостности системы (SIP). | каждое событие; повтор не чаще раза в 1 ч | Defense Impairment | `T1685` Disable or Modify Tools |
 | Отключение SIP или Gatekeeper | высокий | MacOS Logs<br>osquery es_process_events | Попытка отключить SIP (csrutil disable) или Gatekeeper (spctl --master-disable). Резко снижает защищённость системы. | каждое событие | Defense Impairment | `T1685` Disable or Modify Tools |
 | Отключение межсетевого экрана (socketfilterfw, pfctl) | высокий | MacOS Logs<br>osquery es_process_events | socketfilterfw с --set… off либо pfctl с ключами -d, -F, -f, -e. Включение режима stealth (on) не срабатывает. | каждое событие | Defense Impairment | `T1686` Disable or Modify System Firewall |
-| Очистка журналов | высокий | MacOS Logs<br>osquery es_process_events | log erase, log config, rm в /var/log или diagnostics, killall syslogd, truncate логов. Так заметают следы. | каждое событие | Stealth | `T1070.002` Clear Linux or Mac System Logs<br>`T1070` |
+| Очистка журналов | высокий | MacOS Logs<br>osquery es_process_events | log erase, log config, rm в /var/log или diagnostics, killall syslogd, truncate логов. Так заметают следы. | каждое событие | Defense Impairment | `T1685.006` Clear Linux or Mac System Logs |
 | Подключено мобильное устройство (не Apple) | высокий | MacOS Logs<br>журнал macos_wifi_usb | По USB подключено мобильное устройство не Apple (isApple N). Возможна попытка первоначального доступа. | каждое событие | Initial Access | `T1200` Hardware Additions |
 | Подмена библиотек (DYLD_INSERT_LIBRARIES) | высокий | MacOS Logs<br>osquery es_process_events | DYLD_INSERT_LIBRARIES в окружении или командной строке процесса: внедрение динамической библиотеки. | каждое событие | Persistence | `T1574.006` Dynamic Linker Hijacking |
 | Подозрительный процесс открыл TCP-порт | высокий | MacOS Logs<br>osquery listening_ports | nc/ncat/python, включая версионные python3.x, bash/sh начал слушать нестандартный порт. Возможен бэкдор или reverse shell. | каждое событие | Command and Control | `T1571` Non-Standard Port |
@@ -860,13 +895,13 @@ osquery Endpoint Security и unified log; поток MacOS Logs. Правил: 5
 | Фишинговый запрос пароля через osascript | высокий | MacOS Logs<br>osquery es_process_events | osascript показывает диалог со скрытым вводом — так вредоносы выманивают пароль пользователя. | каждое событие | Collection | `T1056.002` GUI Input Capture |
 | JXA-скрипт через osascript | средний | MacOS Logs | Запуск osascript с JavaScript (JXA). Такие скрипты используют для сбора данных и запуска команд. Исключены инвентаризация Wi-Fi через CoreWLAN и подбор приложения для файла (NSWorkspace). | каждое событие; повтор не чаще раза в 1 ч | Execution | `T1059.002` AppleScript |
 | Активность AirDrop | средний | MacOS Logs<br>журнал macos_unified | Передача или приём через AirDrop (sharingd). Возможна утечка данных. | число событий ≥ 1 за 5 мин, группировка по source | — | — |
-| Включение удалённого входа или Screen Sharing | средний | MacOS Logs<br>osquery es_process_events | systemsetup -setremotelogin, kickstart ARD или setremoteappleevents — открытие удалённого доступа к Маку. | каждое событие | Lateral Movement | `T1021.004` SSH<br>`T1021.005` |
+| Включение удалённого входа или Screen Sharing | средний | MacOS Logs<br>osquery es_process_events | НЕТРАЛИЗОВАНО 19.11.2026. Запрос матчил любое слово kickstart в сообщении — ложные срабатывания на launchctl kickstart -k (обычный перезапуск сервисов). API не даёт отключить… | каждое событие | Lateral Movement | `T1021.004` SSH<br>`T1021.005` |
 | Добавление корневого сертификата | средний | MacOS Logs<br>osquery es_process_events | security add-trusted-cert, trust-settings-import или add-certificates: сертификат становится доверенным в системе. Так подготавливают перехват TLS. | каждое событие | Stealth | `T1553.004` Install Root Certificate |
 | Загрузка launchd-задания (load, bootstrap, submit) | средний | MacOS Logs<br>osquery es_process_events | launchctl load, bootstrap или submit для заданий вне исключений (Apple, hostdeck, Graylog, Elastic, beszel, Homebrew, homelab, logatlas). Так запускают закреплённые задания. | каждое событие | Execution | `T1569.001` Launchctl<br>`T1543.004` |
 | Загрузка расширения ядра | средний | MacOS Logs<br>osquery es_process_events | Загрузка kext через kextload или kmutil load. | каждое событие | Persistence | `T1547.006` Kernel Modules and Extensions |
 | Загрузка расширения ядра или системного расширения | средний | MacOS Logs<br>osquery es_process_events | Загружено расширение ядра или системное расширение. Служба logkextloadsd не считается. | каждое событие; повтор не чаще раза в 1 ч | Persistence | `T1547.006` Kernel Modules and Extensions |
 | Запуск программы из /tmp или /Users/Shared | средний | MacOS Logs<br>osquery es_process_events | Исполняемый файл запущен из временного или общего каталога (кроме Bi.Zone Triage). Типично для загрузчиков. | каждое событие | Execution | `T1059` Command and Scripting Interpreter |
-| Запуск утилит удалённого доступа и туннелей | средний | MacOS Logs<br>osquery es_process_events | В командной строке процесса есть утилита удалённого доступа или туннелирования (ngrok, cloudflared, AnyDesk, TeamViewer, RustDesk, chisel, tailscale, zerotier, frpc). | каждое событие; повтор не чаще раза в 1 ч | Command and Control | `T1219` Remote Access Tools<br>`T1572` |
+| Запуск утилит удалённого доступа и туннелей | средний | MacOS Logs<br>osquery es_process_events | [матч по columns_path (путь к бинарнику туннеля), а не по подстроке в cmdline] В командной строке процесса есть утилита удалённого доступа или туннелирования (ngrok, cloudflared,… | каждое событие; повтор не чаще раза в 1 ч | Command and Control | `T1219` Remote Access Tools<br>`T1572` |
 | Неудачная попытка sudo (неверный пароль) | средний | MacOS Logs<br>журнал macos_unified | При выполнении sudo введён неверный пароль. Возможен подбор пароля. | число событий > 0 за 5 мин, группировка по source | Privilege Escalation | `T1548.003` Sudo and Sudo Caching |
 | Остановка агентов сбора логов и защиты (launchctl) | средний | MacOS Logs<br>osquery es_process_events | launchctl остановил или отключил агент сбора логов или защиты (osquery, filebeat, Graylog collector, Bi.Zone, Velociraptor, HostDeck, firewall). Плановое обслуживание тоже срабатывает,… | каждое событие; повтор не чаще раза в 1 ч | Defense Impairment | `T1685` Disable or Modify Tools |
 | Передача данных наружу (scp, rsync, nc, socat) | средний | MacOS Logs<br>osquery es_process_events | scp или rsync на user@host с точкой в имени, а также nc, ncat, socat без -l, если адрес не из частных сетей и не в <домен>. | каждое событие | Exfiltration | `T1048` Exfiltration Over Alternative Protocol |
@@ -874,11 +909,11 @@ osquery Endpoint Security и unified log; поток MacOS Logs. Правил: 5
 | Подключено Apple-устройство (iPhone/iPad/iPod) | средний | MacOS Logs<br>журнал macos_wifi_usb | По USB подключено и распознано Apple-устройство (wifi.log, hostNotificationUSBDeviceInserted). | каждое событие | Initial Access | `T1200` Hardware Additions |
 | Подключён USB-накопитель | средний | MacOS Logs<br>журнал macos_unified | Ядро распознало USB-накопитель (IOUSBMassStorageDriver): флешку или внешний диск. | число событий > 0 за 5 мин, группировка по source | Initial Access | `T1200` Hardware Additions<br>`T1052.001` |
 | Поиск паролей в файлах (grep -r по / и ~) | средний | MacOS Logs<br>osquery es_process_events | Рекурсивный поиск слов password, secret, token, id_rsa по домашней папке или всему диску (grep -r, rg, find). Запуски через ssh с BatchMode (автоматизация) и поиск внутри рабочих… | каждое событие; повтор не чаще раза в 1 ч | Credential Access | `T1552.001` Credentials In Files |
-| Сканеры сети (nmap, masscan, arp-scan) | средний | MacOS Logs<br>osquery es_process_events | В командной строке процесса есть сканер сети (nmap, masscan, arp-scan, netdiscover, nbtscan, fping, zmap). | каждое событие; повтор не чаще раза в 1 ч | Discovery | `T1046` Network Service Discovery<br>`T1018` |
+| Сканеры сети (nmap, masscan, arp-scan) | средний | MacOS Logs<br>osquery es_process_events | Путь исполняемого файла процесса совпадает со сканером сети (матч по columns_path, а не по подстроке в cmdline — исключает ложные срабатывания на текст скриптов и выводы osquery). nmap,… | каждое событие; повтор не чаще раза в 1 ч | Discovery | `T1046` Network Service Discovery<br>`T1018` |
 | Смена DNS или прокси (networksetup) | средний | MacOS Logs<br>osquery es_process_events | Изменены DNS-серверы или прокси. Так перехватывают трафик. | каждое событие; повтор не чаще раза в 1 ч | Credential Access | `T1557` Adversary-in-the-Middle |
 | Снятие карантина вне Applications или отключение Gatekeeper | средний | MacOS Logs<br>osquery es_process_events | Отключён Gatekeeper или снят атрибут карантина с файла вне /Applications. Установка приложений в /Applications и hostdeck-agent исключены. | каждое событие; повтор не чаще раза в 1 ч | Stealth | `T1553.001` Gatekeeper Bypass |
 | Создание пользователя или изменение групп | средний | MacOS Logs<br>osquery es_process_events | dscl, sysadminctl или dseditgroup создают пользователя или меняют членство в группах (в т.ч. admin). | каждое событие | Persistence | `T1136.001` Local Account<br>`T1098` |
-| Утилиты выгрузки в облако (rclone, MEGAsync) | средний | MacOS Logs<br>osquery es_process_events | В командной строке процесса есть утилита выгрузки в облако (rclone, MEGAsync, MEGAcmd). | каждое событие; повтор не чаще раза в 1 ч | Exfiltration | `T1567.002` Exfiltration to Cloud Storage<br>`T1048` |
+| Утилиты выгрузки в облако (rclone, MEGAsync) | средний | MacOS Logs<br>osquery es_process_events | [матч по columns_path (путь к бинарнику rclone/MEGA), а не по подстроке в cmdline] В командной строке процесса есть утилита выгрузки в облако (rclone, MEGAsync, MEGAcmd). | каждое событие; повтор не чаще раза в 1 ч | Exfiltration | `T1567.002` Exfiltration to Cloud Storage<br>`T1048` |
 | Элемент входа через sfltool или osascript | средний | MacOS Logs<br>osquery es_process_events | Добавление Login Items командами sfltool или osascript (System Events, login item). Закрепление без plist; дополняет алерт на LaunchAgents. | каждое событие | Persistence | `T1547.015` Login Items |
 | Выполнение команды через sudo | низкий | MacOS Logs<br>osquery sudo_commands | Выполнение команды с повышенными привилегиями через sudo (не от root). | число событий > 0 за 5 мин, группировка по source | Privilege Escalation | `T1548.003` Sudo and Sudo Caching |
 | Добавление элемента входа (sfltool, osascript login item) | низкий | MacOS Logs<br>osquery es_process_events | Добавлен элемент автозапуска при входе. | каждое событие; повтор не чаще раза в 1 ч | Persistence | `T1547.015` Login Items |
@@ -891,25 +926,25 @@ osquery Endpoint Security и unified log; поток MacOS Logs. Правил: 5
 **macOS - Включение удалённого доступа (SSH, Screen Sharing, ARD)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(systemsetup.*-setremotelogin[ ]+on|kickstart[ ]+.*-activate|launchctl[ ]+(load|enable|bootstrap|kickstart).*(com[.]apple[.]screensharing|com[.]openssh[.]sshd)).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(systemsetup.*-setremotelogin[ ]+on|kickstart[ ]+.*-activate|launchctl[ ]+(load|enable|bootstrap|kickstart).*(com[.]apple[.]screensharing|com[.]openssh[.]sshd)).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Вмешательство в TCC**
 
 ```
-name:es_process_events AND message:("tccutil" OR "TCC.db")
+name:es_process_events AND message:("tccutil" OR "TCC.db") AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Выгрузка паролей из Keychain**
 
 ```
-name:es_process_events AND message:("dump-keychain" OR "find-generic-password" OR "find-internet-password" OR "export-keychain")
+name:es_process_events AND message:("dump-keychain" OR "find-generic-password" OR "find-internet-password" OR "export-keychain") AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Выгрузка паролей из Keychain (security dump-keychain)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_path:"/usr/bin/security" AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*[wg]).*/
+log_type:macos_osquery AND name:es_process_events AND columns_path:"/usr/bin/security" AND columns_cmdline:/.*security[ ]+(dump-keychain|find-(generic|internet)-password[ ].*-[a-z]*[wg]).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Изменение /etc/sudoers**
@@ -921,13 +956,13 @@ name:file_events AND columns_category:sudoers AND (action:added OR columns_actio
 **macOS - Изменение базы авторизации (authorizationdb)**
 
 ```
-name:es_process_events AND columns_cmdline:/.*authorizationdb[ \t]+write.*/
+name:es_process_events AND columns_cmdline:/.*authorizationdb[ \t]+write.*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Копирование данных браузера**
 
 ```
-name:es_process_events AND columns_cmdline:/.*(sqlite3|cp|cat|strings|python([0-9]+(\.[0-9]+)?)?|tar|zip) .*(Login Data|Cookies\.binarycookies|key4\.db|logins\.json|Local State).*/
+name:es_process_events AND columns_cmdline:/.*(sqlite3|cp|cat|strings|python([0-9]+(\.[0-9]+)?)?|tar|zip) .*(Login Data|Cookies\.binarycookies|key4\.db|logins\.json|Local State).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Новый/изменённый plist в автозагрузке**
@@ -957,13 +992,13 @@ name:es_process_events AND ((message:"spctl" AND message:("master-disable" OR "g
 **macOS - Отключение межсетевого экрана (socketfilterfw, pfctl)**
 
 ```
-name:es_process_events AND (columns_cmdline:/.*socketfilterfw --set(globalstate|stealthmode|blockall|allowsigned|allowsignedapp) off.*/ OR columns_cmdline:/(.*[ \/])?pfctl( .*)? -(d|F|f|e)( .*)?/)
+name:es_process_events AND (columns_cmdline:/.*socketfilterfw --set(globalstate|stealthmode|blockall|allowsigned|allowsignedapp) off.*/ OR columns_cmdline:/(.*[ \/])?pfctl( .*)? -(d|F|f|e)( .*)?/) AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Очистка журналов**
 
 ```
-name:es_process_events AND columns_cmdline:/.*(log erase|log config|rm .*(\/var\/log|diagnostics)|killall syslogd|truncate .*\/var\/log).*/
+name:es_process_events AND columns_cmdline:/.*(log erase|log config|rm .*(\/var\/log|diagnostics)|killall syslogd|truncate .*\/var\/log).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Подключено мобильное устройство (не Apple)**
@@ -975,7 +1010,7 @@ log_type:macos_wifi_usb AND message:(hostNotificationUSBDeviceInserted AND "isAp
 **macOS - Подмена библиотек (DYLD_INSERT_LIBRARIES)**
 
 ```
-name:es_process_events AND (columns_env:/.*DYLD_INSERT_LIBRARIES.*/ OR columns_cmdline:/.*DYLD_INSERT_LIBRARIES.*/)
+name:es_process_events AND (columns_env:/.*DYLD_INSERT_LIBRARIES.*/ OR columns_cmdline:/.*DYLD_INSERT_LIBRARIES.*/) AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Подозрительный процесс открыл TCP-порт**
@@ -987,49 +1022,49 @@ name:listening_ports AND (columns_name:/(nc|ncat|netcat|python([0-9]+(\.[0-9]+)?
 **macOS - Скачивание и запуск (curl | sh)**
 
 ```
-name:es_process_events AND (columns_cmdline:/.*(curl|wget).*\| *(sudo )?(ba|z|da)?sh( .*)?/ OR columns_cmdline:/.*sh -c [\\"]*\$\((curl|wget) .*/)
+name:es_process_events AND (columns_cmdline:/.*(curl|wget).*\| *(sudo )?(ba|z|da)?sh( .*)?/ OR columns_cmdline:/.*sh -c [\\"]*\$\((curl|wget) .*/) AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Создана учётная запись (dscl, sysadminctl)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(dscl[ ]+[^ ]+[ ]+-create[ ]+\/Users|sysadminctl.*-addUser|Hide500Users).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(dscl[ ]+[^ ]+[ ]+-create[ ]+\/Users|sysadminctl.*-addUser|Hide500Users).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Уничтожение резервных копий или дисков (tmutil, diskutil)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(tmutil[ ]+(delete|disable|deletelocalsnapshots)|diskutil[ ]+(eraseDisk|eraseVolume|secureErase|apfs[ ]+deleteVolume)).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(tmutil[ ]+(delete|disable|deletelocalsnapshots)|diskutil[ ]+(eraseDisk|eraseVolume|secureErase|apfs[ ]+deleteVolume)).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Установка доверенного корневого сертификата**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*security[ ]+(add-trusted-cert|trust-settings-import).*/ AND NOT columns_cmdline:/.*caddy-root.*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*security[ ]+(add-trusted-cert|trust-settings-import).*/ AND NOT columns_cmdline:/.*caddy-root.*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Установка или удаление профиля конфигурации**
 
 ```
-name:es_process_events AND columns_cmdline:/(.*[ \/])?profiles( .*)? (install|remove|-I|-R)( .*)?/
+name:es_process_events AND columns_cmdline:/(.*[ \/])?profiles( .*)? (install|remove|-I|-R)( .*)?/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Установка конфигурационного профиля (profiles install)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*profiles[ ]+(install|-I).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*profiles[ ]+(install|-I).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Фишинговый запрос пароля через osascript**
 
 ```
-name:es_process_events AND message:"osascript" AND message:("display dialog" OR "hidden answer")
+name:es_process_events AND message:"osascript" AND message:("display dialog" OR "hidden answer") AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - JXA-скрипт через osascript**
 
 ```
-log_type:macos_osquery AND name:suspicious_processes AND columns_cmdline:/.*osascript.*-l[ ]JavaScript.*/ AND NOT columns_cmdline:(/.*CoreWLAN.*/ OR /.*URLForApplicationT.*/ OR /.*CGWindowListCopyWindowInfo.*NSRunningApplication.*NSBitmapImageFileTypePNG.*/ OR /.*iconDataURL.*NSWorkspace.*TIFFRepresentation.*base64EncodedStringWithOptions.*/)
+log_type:macos_osquery AND name:suspicious_processes AND columns_cmdline:/.*osascript.*-l[ ]JavaScript.*/ AND NOT columns_cmdline:(/.*CoreWLAN.*/ OR /.*URLForApplicationT.*/ OR /.*CGWindowListCopyWindowInfo.*NSRunningApplication.*NSBitmapImageFileTypePNG.*/ OR /.*iconDataURL.*NSWorkspace.*TIFFRepresentation.*base64EncodedStringWithOptions.*/) AND NOT columns_cwd:"/Library/Ossec"
 ```
 
 **macOS - Активность AirDrop**
@@ -1041,43 +1076,43 @@ log_type:macos_unified AND processImagePath:"/usr/libexec/sharingd" AND (eventMe
 **macOS - Включение удалённого входа или Screen Sharing**
 
 ```
-name:es_process_events AND message:("setremotelogin" OR "kickstart" OR "setremoteappleevents")
+name:es_process_events AND message:"__disabled_duplicate__see_6ae6cc6fbb96dbe5087b119b" AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Добавление корневого сертификата**
 
 ```
-name:es_process_events AND columns_cmdline:/.*(add-trusted-cert|trust-settings-import|add-certificates).*/
+name:es_process_events AND columns_cmdline:/.*(add-trusted-cert|trust-settings-import|add-certificates).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Загрузка launchd-задания (load, bootstrap, submit)**
 
 ```
-name:es_process_events AND columns_cmdline:/.*launchctl (load|bootstrap|submit).*/ AND NOT columns_cmdline:/.*(com\.apple\.|hostdeck|org\.graylog|co\.elastic|beszel|homebrew|com\.homelab|logatlas).*/ AND NOT columns_cmdline:/.*com\.microsoft\.(autoupdate|update\.agent|office\.licensingV[23]\.helper).*/
+name:es_process_events AND columns_cmdline:/.*launchctl (load|bootstrap|submit).*/ AND NOT columns_cmdline:/.*(com\.apple\.|hostdeck|org\.graylog|co\.elastic|beszel|homebrew|com\.homelab|logatlas).*/ AND NOT columns_cmdline:/.*com\.microsoft\.(autoupdate|update\.agent|office\.licensingV[23]\.helper).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Загрузка расширения ядра**
 
 ```
-name:es_process_events AND (message:"kextload" OR (columns_path:"/usr/bin/kmutil" AND message:"load"))
+name:es_process_events AND (message:"kextload" OR (columns_path:"/usr/bin/kmutil" AND message:"load")) AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Загрузка расширения ядра или системного расширения**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(kextload[ ]|kmutil[ ]+load|systemextensionsctl[ ]+(install|developer)).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(kextload[ ]|kmutil[ ]+load|systemextensionsctl[ ]+(install|developer)).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Запуск программы из /tmp или /Users/Shared**
 
 ```
-name:es_process_events AND columns_path:(\/tmp\/* OR \/private\/tmp\/* OR \/Users\/Shared\/* OR \/private\/var\/tmp\/*) AND NOT columns_path:(\/private\/tmp\/bzt.* OR \/private\/tmp\/bz_triage_tmp_*)
+name:es_process_events AND columns_path:(\/tmp\/* OR \/private\/tmp\/* OR \/Users\/Shared\/* OR \/private\/var\/tmp\/*) AND NOT columns_path:(\/private\/tmp\/bzt.* OR \/private\/tmp\/bz_triage_tmp_*) AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Запуск утилит удалённого доступа и туннелей**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\/([nN][gG][rR][oO][kK]|[cC][lL][oO][uU][dD][fF][lL][aA][rR][eE][dD]|[aA][nN][yY][dD][eE][sS][kK]|[tT][eE][aA][mM][vV][iI][eE][wW][eE][rR]|[rR][uU][sS][tT][dD][eE][sS][kK]|[cC][hH][iI][sS][eE][lL]|[tT][aA][iI][lL][sS][cC][aA][lL][eE][dD]?|[zZ][eE][rR][oO][tT][iI][eE][rR][^\/]*|[fF][rR][pP][cC])/
+log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\/([nN][gG][rR][oO][kK]|[cC][lL][oO][uU][dD][fF][lL][aA][rR][eE][dD]|[aA][nN][yY][dD][eE][sS][kK]|[tT][eE][aA][mM][vV][iI][eE][wW][eE][rR]|[rR][uU][sS][tT][dD][eE][sS][kK]|[cC][hH][iI][sS][eE][lL]|[tT][aA][iI][lL][sS][cC][aA][lL][eE][dD]?|[zZ][eE][rR][oO][tT][iI][eE][rR][^\/]*|[fF][rR][pP][cC])/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Неудачная попытка sudo (неверный пароль)**
@@ -1089,19 +1124,19 @@ log_type:macos_unified AND processImagePath:"/usr/bin/sudo" AND message:"incorre
 **macOS - Остановка агентов сбора логов и защиты (launchctl)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*launchctl[ ]+(bootout|unload|remove|disable|kill).*(osquery|filebeat|graylog|bizone|bi[.]zone|velociraptor|hostdeck|socketfilterfw|endpointsecurity).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*launchctl[ ]+(bootout|unload|remove|disable|kill).*(osquery|filebeat|graylog|bizone|bi[.]zone|velociraptor|hostdeck|socketfilterfw|endpointsecurity).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Передача данных наружу (scp, rsync, nc, socat)**
 
 ```
-name:es_process_events AND columns_path:/.*\/(scp|rsync|nc|ncat|socat)/ AND ((columns_cmdline:/(.*[ \/])?(scp|rsync)( .*)? [^ ]*@[^ ]*[.][^ ]*:.*/) OR (columns_cmdline:/(.*[ \/])?(nc|ncat|socat)( .*)?/ AND NOT columns_cmdline:/.* -l .*/)) AND NOT columns_cmdline:/.*(--server|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|localhost|127\.0\.0\.1|<домен>).*/
+name:es_process_events AND columns_path:/.*\/(scp|rsync|nc|ncat|socat)/ AND ((columns_cmdline:/(.*[ \/])?(scp|rsync)( .*)? [^ ]*@[^ ]*[.][^ ]*:.*/) OR (columns_cmdline:/(.*[ \/])?(nc|ncat|socat)( .*)?/ AND NOT columns_cmdline:/.* -l .*/)) AND NOT columns_cmdline:/.*(--server|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|localhost|127\.0\.0\.1|<домен>).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Поддельное окно ввода пароля (osascript hidden answer)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*osascript.*hidden[ ]+answer.*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*osascript.*hidden[ ]+answer.*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Подключено Apple-устройство (iPhone/iPad/iPod)**
@@ -1119,19 +1154,19 @@ log_type:macos_unified AND processImagePath:\/kernel AND senderImagePath:"\/Syst
 **macOS - Поиск паролей в файлах (grep -r по / и ~)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\/(grep|egrep|rg|find|locate|mdfind)/ AND columns_cmdline:/.*(grep|rg|find)[ ]+(-[a-zA-Z]*[rR][a-zA-Z]*[ ]+)+.*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*[ ](\/|~|[$]HOME|\/Users[^ ]*)/ AND NOT columns_cmdline:/.*BatchMode.*/
+log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\/(grep|egrep|rg|find|locate|mdfind)/ AND columns_cmdline:/.*(grep|rg|find)[ ]+(-[a-zA-Z]*[rR][a-zA-Z]*[ ]+)+.*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*[ ](\/|~|[$]HOME|\/Users[^ ]*)/ AND NOT columns_cmdline:/.*BatchMode.*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Сканеры сети (nmap, masscan, arp-scan)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\/([nN][mM][aA][pP]|[mM][aA][sS][sS][cC][aA][nN]|[aA][rR][pP]-[sS][cC][aA][nN]|[nN][eE][tT][dD][iI][sS][cC][oO][vV][eE][rR]|[nN][bB][tT][sS][cC][aA][nN]|[fF][pP][iI][nN][gG]|[zZ][mM][aA][pP])/
+log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\/([nN][mM][aA][pP]|[mM][aA][sS][sS][cC][aA][nN]|[aA][rR][pP]-[sS][cC][aA][nN]|[nN][eE][tT][dD][iI][sS][cC][oO][vV][eE][rR]|[nN][bB][tT][sS][cC][aA][nN]|[fF][pP][iI][nN][gG]|[zZ][mM][aA][pP])/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Смена DNS или прокси (networksetup)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*networksetup.*-set(dnsservers|webproxy|securewebproxy|autoproxyurl|socksfirewallproxy).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*networksetup.*-set(dnsservers|webproxy|securewebproxy|autoproxyurl|socksfirewallproxy).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Снятие карантина вне Applications или отключение Gatekeeper**
@@ -1143,19 +1178,19 @@ log_type:macos_osquery AND name:es_process_events AND columns_path:("\/usr\/bin\
 **macOS - Создание пользователя или изменение групп**
 
 ```
-name:es_process_events AND columns_path:("/usr/bin/dscl" OR "/usr/sbin/sysadminctl" OR "/usr/sbin/dseditgroup") AND message:("-create" OR "-append" OR "-addUser" OR "-edit")
+name:es_process_events AND columns_path:("/usr/bin/dscl" OR "/usr/sbin/sysadminctl" OR "/usr/sbin/dseditgroup") AND message:("-create" OR "-append" OR "-addUser" OR "-edit") AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Утилиты выгрузки в облако (rclone, MEGAsync)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\/([rR][cC][lL][oO][nN][eE]|[mM][eE][gG][aA][sS][yY][nN][cC]|[mM][eE][gG][aA][cC][mM][dD])/
+log_type:macos_osquery AND name:es_process_events AND columns_path:/.*\/([rR][cC][lL][oO][nN][eE]|[mM][eE][gG][aA][sS][yY][nN][cC]|[mM][eE][gG][aA][cC][mM][dD])/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Элемент входа через sfltool или osascript**
 
 ```
-name:es_process_events AND columns_cmdline:/.*(sfltool|osascript.*login item|System Events.*login item).*/
+name:es_process_events AND columns_cmdline:/.*(sfltool|osascript.*login item|System Events.*login item).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Выполнение команды через sudo**
@@ -1167,7 +1202,7 @@ name:sudo_commands AND -columns_uid:0
 **macOS - Добавление элемента входа (sfltool, osascript login item)**
 
 ```
-log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(sfltool[ ]+add|osascript.*make[ ]+login[ ]+item).*/
+log_type:macos_osquery AND name:es_process_events AND columns_cmdline:/.*(sfltool[ ]+add|osascript.*make[ ]+login[ ]+item).*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 **macOS - Запись экрана на MacBook (replayd)**
@@ -1185,7 +1220,7 @@ log_type:macos_osquery AND name:wifi_history AND columns_security_type:Open
 **macOS - Снятие карантина с приложения**
 
 ```
-name:es_process_events AND columns_path:"/usr/bin/xattr" AND message:"com.apple.quarantine"
+name:es_process_events AND columns_path:"/usr/bin/xattr" AND message:"com.apple.quarantine" AND NOT columns_cmdline:/.*KimiCU[.]app.*/ AND NOT columns_cmdline:/.*Documents\/kimi\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\.exp.*/
 ```
 
 </details>
@@ -1196,13 +1231,13 @@ name:es_process_events AND columns_path:"/usr/bin/xattr" AND message:"com.apple.
 
 | Правило | Приоритет | Источник логов | Что проверяет | Корреляция | Тактика | Техника |
 |---|---|---|---|---|---|---|
-| Bi.Zone: неизвестный SSH-ключ в authorized_keys | высокий | BiZone_macOS<br>BI.ZONE SSHKeyInfo | В authorized_keys появился ключ, отпечатка которого нет в белом списке (14 ключей на 17.10.2026). Возможен бэкдор-доступ по SSH. | каждое событие; повтор не чаще раза в 7 сут | Persistence | `T1098.004` SSH Authorized Keys |
+| Bi.Zone: неизвестный SSH-ключ в authorized_keys | высокий | BiZone_macOS<br>BI.ZONE SSHKeyInfo | В authorized_keys появился ключ, отпечатка которого нет в белом списке (15 ключей на 19.11.2026). Возможен бэкдор-доступ по SSH. | каждое событие; повтор не чаще раза в 7 сут | Persistence | `T1098.004` SSH Authorized Keys |
 | Bi.Zone: новое правило в sudoers | высокий | BiZone_macOS<br>BI.ZONE SudoersInfo | В sudoers появилось правило не из белого списка (root, %admin, logatlas-collect). Возможна эскалация привилегий. | каждое событие; повтор не чаще раза в 7 сут | Privilege Escalation | `T1548.003` Sudo and Sudo Caching |
 | Bi.Zone: новый пользователь | высокий | BiZone_macOS<br>BI.ZONE UserInfo | В системе появился пользователь с uid ≥ 500, которого нет в белом списке (igor, logatlas-collect, nobody). | каждое событие; повтор не чаще раза в 7 сут | Persistence | `T1136.001` Local Account |
 | Bi.Zone: подозрительная запись в hosts | высокий | BiZone_macOS<br>BI.ZONE NetworkHostsFileInfo | В /etc/hosts появилась запись не из белого списка. Так перенаправляют обновления, антивирус или банк на чужой адрес. | каждое событие; повтор не чаще раза в 7 сут | Impact | `T1565.001` Stored Data Manipulation |
 | Bi.Zone: процесс из /tmp или /Users/Shared | высокий | BiZone_macOS<br>BI.ZONE ProcessInfo | Работает процесс, исполняемый файл которого лежит во временном или общем каталоге (кроме Bi.Zone Triage). Типично для загрузчиков. | каждое событие; повтор не чаще раза в 7 сут | Execution | `T1059` Command and Scripting Interpreter |
 | Bi.Zone: смена DNS-серверов | высокий | BiZone_macOS | В resolv.conf появился DNS-сервер не из белого списка. Возможна подмена DNS (перехват трафика, фишинг). | каждое событие; повтор не чаще раза в 7 сут | — | — |
-| Bi.Zone: новый элемент автозагрузки | средний | BiZone_macOS<br>BI.ZONE AsepInfo | LaunchAgent/LaunchDaemon или другой элемент автозагрузки создан менее суток назад (кроме служб com.homelab.bzt-*). Классический способ закрепления. | каждое событие; повтор не чаще раза в 7 сут | Persistence | `T1543.004` Launch Daemon<br>`T1543.001` |
+| Bi.Zone: новый элемент автозагрузки | средний | BiZone_macOS<br>BI.ZONE AsepInfo | LaunchAgent/LaunchDaemon или другой элемент автозагрузки создан менее суток назад (кроме служб com.homelab.bzt-*). Классический способ закрепления. | число событий > 0 за 5 мин; повтор не чаще раза в 7 сут | Persistence | `T1543.004` Launch Daemon<br>`T1543.001` |
 | Bi.Zone: опасная команда в истории оболочки | средний | BiZone_macOS<br>BI.ZONE ConsoleCommandInfo | В истории zsh/bash появилась новая опасная команда: curl \| sh, base64 -d, nc -l, csrutil/spctl disable, dump-keychain, dscl -create, /dev/tcp, снятие карантина, launchctl load. Команды,… | каждое событие; повтор не чаще раза в 30 сут | Execution | `T1059.004` Unix Shell |
 | Bi.Zone: неудачные входы по SSH | низкий | BiZone_macOS<br>BI.ZONE LogonHistoryFailure | В журнале sshd есть ошибки аутентификации (по снимку Bi.Zone). Повтор не чаще раза в сутки на хост. | каждое событие; повтор не чаще раза в 1 сут | Credential Access | `T1110` Brute Force |
 
@@ -1247,13 +1282,13 @@ inventory_task_name:"LineInFileFound - Resolv Inventory" AND file_match:nameserv
 **macOS - Bi.Zone: новый элемент автозагрузки**
 
 ```
-mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:"*com.homelab.bzt*" AND NOT asep_file_path:"*beszel-agent.plist" AND NOT asep_file_path:"/Library/LaunchDaemons/com.microsoft.autoupdate.helper.plist" AND NOT asep_file_path:"/Library/LaunchAgents/com.microsoft.update.agent.plist"
+mac_bz_event_type:AsepInfo AND asep_file_age:[0 TO 86400] AND NOT asep_file_path:"*com.homelab.bzt*" AND NOT asep_file_path:"*beszel-agent.plist"
 ```
 
 **macOS - Bi.Zone: опасная команда в истории оболочки**
 
 ```
-mac_bz_event_type:ConsoleCommandInfo AND ((message:"csrutil" AND message:"disable") OR (message:"spctl" AND message:"disable") OR (message:"base64" AND message:("-d" OR "--decode" OR "-D")) OR (message:"curl" AND message:("sh" OR "bash")) OR (message:"nc" AND message:"-l") OR message:"ncat" OR message:"dump-keychain" OR message:"find-generic-password" OR (message:"dscl" AND message:"-create") OR message:"/dev/tcp" OR (message:"xattr" AND message:"quarantine") OR (message:"launchctl" AND message:("load" OR "bootstrap"))) AND NOT cmdline:("sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-activity.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-persistence.plist\\" OR "sudo launchctl load -w /System/Library/LaunchDaemons/org.net-snmp.snmpd.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.wazuh.agent.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-${p}.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/co.elastic.filebeat.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/co.elastic.filebeat.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.velocidex.velociraptor.client.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.velocidex.velociraptor.client.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.user.logstream.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-baseline.plist\\" OR "nc -l 19095 > /tmp/bz_cap.out 2>/tmp/bz_cap.err &\\" OR "nc -l 19095 > /tmp/bz_capture.out 2>/tmp/bz_capture.err &\\" OR "nc -l 5555 > /tmp/bzt_test/stream.bin" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.homelab.bzt-stream.plist 2>/dev/null \\\\" OR "sudo launchctl load /Library/LaunchDaemons/co.elastic.filebeat.plist" OR "sudo launchctl load /Library/LaunchDaemons/io.osquery.agent.plist" OR "timeout 3 bash -c 'cat < /dev/null > /dev/tcp/<IP>/9095' && echo OPEN || echo BLOCKED" OR "|| sudo launchctl load -w /Library/LaunchDaemons/com.homelab.bzt-stream.plist" OR "curl -fsSL http://<домен>:8484/setup/host.sh | sudo bash" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.velocidex.velociraptor.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/io.osquery.agent.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.example.bzt-collector.plist\\" OR "sudo nc -l 9999 > /tmp/bzt-test.out &" OR "launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-fast.plist" OR "launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-slow.plist" OR "nc -l 9998 > /tmp/test-nc.out" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.example.bzt-collector.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.user.logstream.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.bzt.stream.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.graylog.logstream.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.user.logstream.plist\\" OR "sudo launchctl load /Library/LaunchDaemons/org.syslog-ng.plist" OR "sudo nc -l 9998 > /tmp/test1.out &\\" OR "sudo nc -l 9999 > /tmp/test2.out &\\" OR "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"" OR "launchctl bootstrap" OR "nc -l 9096 > /tmp/bzt_manual.log" OR "nc -l 9999 > /tmp/local_received.json\\" OR "openssl base64 -d -A < /tmp/la-fix.b64 > /tmp/la-fix.bundle" OR "openssl base64 -d -A < /tmp/la.b64 > /tmp/logatlas-release.bundle" OR "openssl base64 -d -A < /tmp/zs-fix.b64 > /tmp/zs-fix.bundle" OR "openssl base64 -d -A < /tmp/zs.b64 > /tmp/zaslon-release.bundle" OR "sh -c \"$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)\"" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-activity.plist 2>/dev/null\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-baseline.plist 2>/dev/null\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-fast.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-persistence.plist 2>/dev/null\\" OR "sudo launchctl load -w /Library/LaunchDaemons/co.elastic.filebeat.plist\\" OR "sudo launchctl load /Library/LaunchDaemons/com.example.bzt-collector.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.velocidex.velociraptor.client.plist\\" OR "curl -fsSL http://<домен>:8484/setup/host.sh | sudo bash" OR "grep -E \"bash|zsh|sudo|curl|python|ssh\" strings.txt | head -30\\" OR "nc -l 9095 > /tmp/bzt_listen.log" OR "strings memory.raw | grep -E \"bash|zsh|sudo|curl\" > commands.txt\\" OR "sudo launchctl bootstrap system --force /Library/LaunchDaemons/co.elastic.filebeat.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.example.bzt-collector.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.user.streamapps.plist\\" OR "sudo launchctl load /Library/LaunchDaemons/com.user.logstream.plist" OR "sudo launchctl load /Library/LaunchDaemons/io.osquery.agent.plist\\" OR "sudo launchctl load /System/Library/LaunchDaemons/com.apple.syslogd.plist 2>/dev/null" OR "sudo launchctl load com.velocidex.velociraptor.client") AND NOT message:("<домен>" OR "downloads.graylog.org")
+mac_bz_event_type:ConsoleCommandInfo AND ((message:"csrutil" AND message:"disable") OR (message:"spctl" AND message:"disable") OR (message:"base64" AND message:("-d" OR "--decode" OR "-D")) OR (message:"curl" AND message:("sh" OR "bash")) OR (message:"nc" AND message:"-l") OR message:"ncat" OR message:"dump-keychain" OR message:"find-generic-password" OR (message:"dscl" AND message:"-create") OR message:"/dev/tcp" OR (message:"xattr" AND message:"quarantine") OR (message:"launchctl" AND message:("load" OR "bootstrap"))) AND NOT cmdline:("sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-activity.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-persistence.plist\\" OR "sudo launchctl load -w /System/Library/LaunchDaemons/org.net-snmp.snmpd.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.wazuh.agent.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-${p}.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/co.elastic.filebeat.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/co.elastic.filebeat.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.velocidex.velociraptor.client.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.velocidex.velociraptor.client.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.user.logstream.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-baseline.plist\\" OR "nc -l 19095 > /tmp/bz_cap.out 2>/tmp/bz_cap.err &\\" OR "nc -l 19095 > /tmp/bz_capture.out 2>/tmp/bz_capture.err &\\" OR "nc -l 5555 > /tmp/bzt_test/stream.bin" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.homelab.bzt-stream.plist 2>/dev/null \\\\" OR "sudo launchctl load /Library/LaunchDaemons/co.elastic.filebeat.plist" OR "sudo launchctl load /Library/LaunchDaemons/io.osquery.agent.plist" OR "timeout 3 bash -c 'cat < /dev/null > /dev/tcp/<IP>/9095' && echo OPEN || echo BLOCKED" OR "|| sudo launchctl load -w /Library/LaunchDaemons/com.homelab.bzt-stream.plist" OR "curl -fsSL http://<домен>:8484/setup/host.sh | sudo bash" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.velocidex.velociraptor.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/io.osquery.agent.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.example.bzt-collector.plist\\" OR "sudo nc -l 9999 > /tmp/bzt-test.out &" OR "launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-fast.plist" OR "launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-slow.plist" OR "nc -l 9998 > /tmp/test-nc.out" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.example.bzt-collector.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.user.logstream.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.bzt.stream.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.graylog.logstream.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.user.logstream.plist\\" OR "sudo launchctl load /Library/LaunchDaemons/org.syslog-ng.plist" OR "sudo nc -l 9998 > /tmp/test1.out &\\" OR "sudo nc -l 9999 > /tmp/test2.out &\\" OR "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"" OR "launchctl bootstrap" OR "nc -l 9096 > /tmp/bzt_manual.log" OR "nc -l 9999 > /tmp/local_received.json\\" OR "openssl base64 -d -A < /tmp/la-fix.b64 > /tmp/la-fix.bundle" OR "openssl base64 -d -A < /tmp/la.b64 > /tmp/logatlas-release.bundle" OR "openssl base64 -d -A < /tmp/zs-fix.b64 > /tmp/zs-fix.bundle" OR "openssl base64 -d -A < /tmp/zs.b64 > /tmp/zaslon-release.bundle" OR "sh -c \"$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)\"" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-activity.plist 2>/dev/null\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-baseline.plist 2>/dev/null\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-fast.plist\\" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/ru.bi.zone.bzt-persistence.plist 2>/dev/null\\" OR "sudo launchctl load -w /Library/LaunchDaemons/co.elastic.filebeat.plist\\" OR "sudo launchctl load /Library/LaunchDaemons/com.example.bzt-collector.plist" OR "sudo launchctl load /Library/LaunchDaemons/com.velocidex.velociraptor.client.plist\\" OR "curl -fsSL http://<домен>:8484/setup/host.sh | sudo bash" OR "grep -E \"bash|zsh|sudo|curl|python|ssh\" strings.txt | head -30\\" OR "nc -l 9095 > /tmp/bzt_listen.log" OR "strings memory.raw | grep -E \"bash|zsh|sudo|curl\" > commands.txt\\" OR "sudo launchctl bootstrap system --force /Library/LaunchDaemons/co.elastic.filebeat.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.example.bzt-collector.plist" OR "sudo launchctl bootstrap system /Library/LaunchDaemons/com.user.streamapps.plist\\" OR "sudo launchctl load /Library/LaunchDaemons/com.user.logstream.plist" OR "sudo launchctl load /Library/LaunchDaemons/io.osquery.agent.plist\\" OR "sudo launchctl load /System/Library/LaunchDaemons/com.apple.syslogd.plist 2>/dev/null" OR "sudo launchctl load com.velocidex.velociraptor.client") AND NOT message:("<домен>" OR "downloads.graylog.org") AND NOT cmdline:(<белый список>)
 ```
 
 **macOS - Bi.Zone: неудачные входы по SSH**
@@ -1270,7 +1305,7 @@ syslog роутера; поток Syslog Logs. Правил: 9. Сортиров
 
 | Правило | Приоритет | Источник логов | Что проверяет | Корреляция | Тактика | Техника |
 |---|---|---|---|---|---|---|
-| Вход в админку роутера (SSH) | высокий | Syslog Logs<br>событие Keenetic SSH_Connection, SSH_Success | SSH-подключение к роутеру Keenetic с IP, не входящего в белый список (сервер мониторинга <IP> и <IP>). | каждое событие | Lateral Movement | `T1021.004` SSH |
+| Вход в админку роутера (SSH) | высокий | Syslog Logs<br>событие Keenetic SSH_Connection, SSH_Success | SSH-подключение к роутеру Keenetic с IP, не входящего в белый список (сервер Graylog). | каждое событие | Lateral Movement | `T1021.004` SSH |
 | Отказ во входе на роутер | высокий | Syslog Logs<br>событие Keenetic Auth_Denied | Отказ аутентификации на роутере (Auth_Denied). Исключены сообщения о запрете SFTP после успешного CLI-входа: это ограничение протокола, а не ошибка входа. | каждое событие | Credential Access | `T1110` Brute Force |
 | ARP-конфликт на новом адресе | средний | Syslog Logs<br>событие Keenetic ARP_Conflict | Конфликт ARP (два MAC на одном IP) на адресе, которого нет среди постоянных пар. Исключены <IP>, .54, .118, .38, .117, .146, .145: у них за месяц десятки тысяч конфликтов из-за двух… | каждое событие | Credential Access | `T1557.002` ARP Cache Poisoning |
 | Блокировка адреса за попытки входа в веб-интерфейс | средний | Syslog Logs | Роутер заблокировал удалённый адрес за подбор или сканирование веб-интерфейса (Netfilter Lockout, ban remote host). Адреса из интернета означают, что веб-интерфейс доступен снаружи. | каждое событие | Credential Access | `T1110` Brute Force |
@@ -1278,7 +1313,7 @@ syslog роутера; поток Syslog Logs. Правил: 9. Сортиров
 | Сканирование веб-интерфейса из интернета | средний | Syslog Logs | Запросы к веб-интерфейсу роутера несуществующих или служебных файлов (.env, readme.html и т. п.): типичное сканирование уязвимостей. | каждое событие | Reconnaissance | `T1595.002` Vulnerability Scanning<br>`T1190` |
 | Сохранена конфигурация роутера | средний | Syslog Logs | Конфигурация роутера сохранена (StartupConfig: configuration saved). Событие редкое: сверьте, что это ваша правка. | каждое событие | Defense Impairment | `T1686` Disable or Modify System Firewall |
 | Обрыв PPPoE-соединения с провайдером | низкий | Syslog Logs | Роутер потерял PPPoE-соединение с провайдером (pppd: Connection terminated или Modem hangup). Интернет пропал или роутер переподключился. | каждое событие; повтор не чаще раза в 1 ч | — | — |
-| Отказы WireGuard без восстановления (30 мин) | низкий | Syslog Logs<br>событие Keenetic Wireguard_Failed, событие Keenetic Wireguard_Success | Не менее 5 неудачных WireGuard-handshake в пятиминутном интервале, оцениваемом после 30-минутной паузы на восстановление. Успешный handshake того же peer за последние 35 минут подавляет… | составное условие && за 35 мин, группировка по source, kn_peer_id | Persistence | `T1133` External Remote Services |
+| Отказы WireGuard без восстановления (30 мин) | низкий | Syslog Logs<br>событие Keenetic Wireguard_Failed, событие Keenetic Wireguard_Success | Неудачные WireGuard-handshake без восстановления. Оценивается пятиминутный интервал, завершившийся 30 минут назад: для срабатывания нужно не менее 5 отказов и отсутствие успешного… | составное условие && за 35 мин, группировка по source, kn_peer_id | Persistence | `T1133` External Remote Services |
 
 <details><summary>Запросы Graylog (очищенные)</summary>
 
@@ -1309,7 +1344,7 @@ source:"Keenetic-7625" AND message:"Lockout" AND message:"ban remote host"
 **KEENETIC - Новое устройство в сети**
 
 ```
-kn_event_type:DHCP_Request AND NOT message:STATE_RENEWING AND NOT kn_mac:(<белый список>)
+kn_event_type:DHCP_Request AND NOT message:STATE_RENEWING AND NOT kn_mac:(<белый список>) AND NOT message:"<MAC>"
 ```
 
 **KEENETIC - Сканирование веб-интерфейса из интернета**
@@ -1340,7 +1375,7 @@ process:pppd* AND message:("Connection terminated" OR "Modem hangup")
 
 ## FreeIPA и здоровье сервисов
 
-аудит FreeIPA и служебные проверки. Правил: 28. Сортировка: сначала высокий приоритет.
+аудит FreeIPA и служебные проверки. Правил: 29. Сортировка: сначала высокий приоритет.
 
 | Правило | Приоритет | Источник логов | Что проверяет | Корреляция | Тактика | Техника |
 |---|---|---|---|---|---|---|
@@ -1370,6 +1405,7 @@ process:pppd* AND message:("Connection terminated" OR "Modem hangup")
 | Тишина: auditd на <хост> (час) | средний | RedOS auditd Logs | За последний час от <хост> не пришло ни одного события auditd. Служба или доставка логов остановились. | число событий < 1 за 1 ч; повтор не чаще раза в 1 сут | — | — |
 | Kerberos: расхождение часов (CLOCK_SKEW) | низкий | FreeIPA Logs<br>приложение freeipa_krb5kdc | Клиент отправил запрос с расхождением часов больше допустимого. Kerberos перестанет работать для этого хоста. | каждое событие; повтор не чаще раза в 1 ч | — | — |
 | Успешный вход в веб-интерфейс | низкий | FreeIPA Logs<br>приложение freeipa_httpd_access | Успешный вход по паролю в веб-интерфейс FreeIPA. Входов мало (около 10 в месяц), все видны. | каждое событие; повтор не чаще раза в 1 ч | Initial Access | `T1078` Valid Accounts |
+| SOC canary: сквозная проверка | низкий | — | Ежедневная контрольная проверка цепочки GELF → Graylog → TicketBridge → IRIS. События создаются только инструментом soc_canary.py. Успешный тест автоматически закрывает собственный алерт… | число событий ≥ 1 за 1 мин, группировка по soc_canary_id | — | — |
 | Тишина: <хост> не шлёт логи (3 часа) | низкий | MacOS Logs | За 3 часа от <хост> не пришло ни одного сообщения. Ноутбук мог уснуть или выключиться, поэтому приоритет низкий. | число событий < 1 за 3 ч; повтор не чаще раза в 1 сут | — | — |
 | Тишина: macOS (сутки) | низкий | MacOS Logs | За сутки не пришло ни одного сообщения от Mac-хостов. Агент сбора остановился или все Mac выключены. | число событий < 1 за 1 сут; повтор не чаще раза в 1 сут | — | — |
 
@@ -1531,6 +1567,12 @@ application_name:freeipa_krb5kdc AND message:CLOCK_SKEW
 application_name:freeipa_httpd_access AND message:"login_password http 1.1 200"
 ```
 
+**HEALTH - SOC canary: сквозная проверка**
+
+```
+soc_canary:true
+```
+
 **HEALTH - Тишина: <хост> не шлёт логи (3 часа)**
 
 ```
@@ -1566,7 +1608,7 @@ Docker-логи через promtail и Filebeat; поток Containers. Прав
 | Контейнеры: MongoDB — ошибки | средний | Containers<br>контейнер komodo_mongo_1 | Сообщение уровня E (ошибка) в логе MongoDB (komodo_mongo_1). | число событий > 0 за 10 мин, группировка по container_name; повтор не чаще раза в 1 ч | — | — |
 | Контейнеры: netalertx — новое устройство в сети | средний | Containers<br>контейнер netalertx | Скан netalertx нашёл новые устройства (New Devices больше нуля). | число событий > 0 за 5 мин, группировка по container_name; повтор не чаще раза в 1 ч | Initial Access | `T1200` Hardware Additions |
 | Контейнеры: promtail не доставляет логи в Loki | средний | Containers<br>контейнер promtail | Больше 15 ошибок «context deadline exceeded» за 10 минут на одном хосте — promtail не может записать в Loki. | число событий > 15 за 10 мин, группировка по source; повтор не чаще раза в 1 ч | — | — |
-| Контейнеры: всплеск ошибок | средний | Containers | Больше 10 реальных ошибок за 5 минут в одном контейнере: loglevel error/warn/fatal (loki/promtail) или ключевые слова error/fatal/panic/exception/traceback в message. Исключены cadvisor,… | число событий > 10 за 5 мин, группировка по container_name | — | — |
+| Контейнеры: всплеск ошибок | средний | Containers<br>контейнер dozzle, контейнер netalertx | Больше 10 реальных ошибок за 5 минут в одном контейнере: loglevel error/fatal (loki/promtail) или error/fatal/panic/exception/traceback в message. [18.11 v2: убран warn (шум: caddy… | число событий > 10 за 5 мин, группировка по container_name | — | — |
 | Контейнеры: ошибки прав доступа | средний | Containers | Больше 50 сообщений Operation not permitted за 10 минут | число событий > 50 за 10 мин, группировка по container_name | — | — |
 | Контейнеры: netalertx — всплеск объёма логов | низкий | Containers<br>контейнер netalertx | Больше чем втрое выше обычного: более 4500 сообщений netalertx за 15 минут (норма около 1500). | число событий > 4500 за 15 мин, группировка по container_name; повтор не чаще раза в 1 ч | — | — |
 
@@ -1665,7 +1707,7 @@ message:"context deadline exceeded" AND container_name:promtail
 **Контейнеры: всплеск ошибок**
 
 ```
-(loglevel:(error OR warn OR fatal) OR message:(error OR fatal OR panic OR exception OR traceback)) AND _exists_:container_name AND NOT container_name:(cadvisor OR fluent-bit OR promtail)
+(loglevel:(error OR fatal) OR message:(error OR fatal OR panic OR exception OR traceback)) AND _exists_:container_name AND NOT container_name:(cadvisor OR fluent-bit OR promtail OR blackbox OR caddy) AND NOT message:"SSL_write() failed" AND NOT (container_name:dozzle AND message:"context deadline exceeded") AND NOT (container_name:netalertx AND message:"forcefully terminated")
 ```
 
 **Контейнеры: ошибки прав доступа**
@@ -1684,13 +1726,13 @@ container_name:netalertx
 
 ## Экосистема и служебные правила
 
-AUDIT, HOMEREPO, HOSTDECK, TRAFFICLENS, ZASLON, CANARY, COWRIE, DIFFWATCH, DIGEST, LABSCORE, LOGATLAS и SANDBOX. Правил: 45. Сортировка: сначала высокий приоритет.
+AUDIT, HOMEREPO, HOSTDECK, TRAFFICLENS, ZASLON, CANARY, COWRIE, DIFFWATCH, DIGEST, LABSCORE, LOGATLAS и SANDBOX. Правил: 49. Сортировка: сначала высокий приоритет.
 
 | Правило | Приоритет | Источник логов | Что проверяет | Корреляция | Тактика | Техника |
 |---|---|---|---|---|---|---|
-| Запуск программы из временного каталога | высокий | RedOS auditd Logs | Выполнен бинарник или скрипт из /tmp, /var/tmp или /dev/shm — классическое место распаковки дропперов и малвари. Команда и аргументы — в тексте события (EXECVE). | ОТКЛЮЧЕНО; каждое событие | — | — |
-| Изменение файлов учётных записей | высокий | RedOS auditd Logs | Изменены /etc/passwd, /etc/shadow, /etc/group или /etc/gshadow — создание или правка учётной записи (persistence). Файл и операция — в тексте события. | ОТКЛЮЧЕНО; каждое событие | — | — |
-| Работа с модулями ядра | высокий | RedOS auditd Logs<br>ключ kernel_modules, kernel_modules_config | Запущены insmod/modprobe/rmmod или изменён /etc/modprobe.d — загрузка или выгрузка модулей ядра (rootkit-активность). Команда — в тексте события. | каждое событие | — | — |
+| Запуск программы из временного каталога | высокий | RedOS auditd Logs | Выполнен бинарник или скрипт из /tmp, /var/tmp или /dev/shm — классическое место распаковки дропперов и малвари. Команда и аргументы — в тексте события (EXECVE). | каждое событие | — | — |
+| Изменение файлов учётных записей | высокий | RedOS auditd Logs | Изменены /etc/passwd, /etc/shadow, /etc/group или /etc/gshadow — создание или правка учётной записи (persistence). Файл и операция — в тексте события. | каждое событие | — | — |
+| Работа с модулями ядра | высокий | RedOS auditd Logs<br>auditd SYSCALL, ключ kernel_modules, kernel_modules_config | Успешный вызов init_module/finit_module/delete_module от insmod/modprobe/rmmod в интерактивной пользовательской сессии. SELinux AVC, записи PATH и фоновые события без auid не считаются… | каждое событие | — | — |
 | Логин в ловушку | высокий | Canary | Кто-то ввёл логин/пароль в ловушку canary (Telnet 2323 или HTTP Basic 8081). Легитимных обращений к ловушке нет: это сканер с подбором паролей или злоумышленник в сети. Логин и пароль —… | каждое событие | — | — |
 | Открытие honeytoken-файла | высокий | RedOS auditd Logs<br>auditd SYSCALL, ключ honeytoken | Чтение канареечного файла (passwords.xlsx, backup_credentials.txt) — признак разведки или компрометации хоста | число событий ≥ 1 за 1 мин, группировка по source | — | — |
 | Команда в honeypot | высокий | Cowrie | Внутри honeypot выполнена команда: разведка (uname, ip a), закачка (wget/curl), запуск вредоноса. Текст команды — в поле input, адрес — src_ip. | каждое событие | — | — |
@@ -1713,18 +1755,22 @@ AUDIT, HOMEREPO, HOSTDECK, TRAFFICLENS, ZASLON, CANARY, COWRIE, DIFFWATCH, DIGES
 | Подбор пароля к панели (5+ неудачных входов за 10 мин) | высокий | ZaSlon | Пять и более неудачных входов в панель ZaSlon с одного адреса за 10 минут. Своего ограничения частоты входа у панели нет, поэтому подбор замечает Graylog. Адрес клиента — поле… | число событий ≥ 5 за 10 мин, группировка по zs_client_ip; повтор не чаще раза в 1 ч | Credential Access | `T1110` Brute Force |
 | Base64-декодирование в командной строке | средний | RedOS auditd Logs | В командной строке выполнено base64 -d/--decode — обфускация команд (часто связка echo BASE64 \| base64 -d \| bash). Команда — в тексте события. | каждое событие | — | — |
 | Изменение systemd-юнитов | средний | RedOS auditd Logs | Изменены юниты systemd (/etc/systemd/system или ~/.config/systemd/user) — установка сервиса (persistence). Файл — в тексте события. | каждое событие | — | — |
-| Изменение расписаний cron | средний | RedOS auditd Logs | Изменены файлы cron (/etc/cron.d, /etc/crontab, /var/spool/cron) — создание или правка задачи (persistence). Файл — в тексте события. | ОТКЛЮЧЕНО; каждое событие | — | — |
+| Изменение расписаний cron | средний | RedOS auditd Logs | Изменены файлы cron (/etc/cron.d, /etc/crontab, /var/spool/cron) — создание или правка задачи (persistence). Файл — в тексте события. | каждое событие | — | — |
 | Касание ловушки | средний | Canary | TCP-подключение к порту-ловушке canary (SMB 445, MSSQL 1433, MySQL 3306, VNC 5900, Redis 6379, Memcached 11211, Docker API 2375 и др.). Легитимных обращений к ловушке нет: это… | каждое событие | — | — |
 | Изменение состава пакетов | средний | DiffWatch | DiffWatch: установка или удаление пакетов на хосте | каждое событие | — | — |
-| Агент молчит больше суток | средний | HomeRepo | Сторож HomeRepo: устройство не выходило на связь с панелью дольше суток — агент остановлен, хост выключен или сеть недоступна. Пока устройство молчит, напоминание приходит раз в сутки;… | каждое событие | Defense Evasion | `T1562.001` Disable or Modify Tools |
+| Агент молчит больше суток | средний | HomeRepo | Сторож HomeRepo: устройство не выходило на связь с панелью дольше суток — агент остановлен, хост выключен или сеть недоступна. Пока устройство молчит, напоминание приходит раз в сутки;… | каждое событие | Defense Impairment | `T1685` Disable or Modify Tools |
 | Деградация: молчат 3+ агентов | средний | HomeRepo | Пульс панели HomeRepo сообщает, что молчат 3 или больше агентов (hr_hosts_silent >= 3). Панель жива, но парк агентов деградирует — проверить, кто отвалился, на дашборде «Пульс… | число событий ≥ 1 за 9 ч; повтор не чаще раза в 1 сут | — | — |
 | Новое устройство в сети | средний | HomeRepo | Сканер HomeRepo нашёл адрес, которого раньше не видел: адрес, MAC, производитель, имя, открытые порты. Первое сканирование подсети событий не создаёт. | каждое событие | Initial Access | `T1200` Hardware Additions |
 | Пользователи, роли и токены | средний | HomeRepo | Создан или удалён пользователь, изменена роль, сброшен или сменён пароль, создан или удалён токен API, выдан доступ Ansible. | каждое событие | Persistence | `T1098` Account Manipulation |
 | Деградация: провалов проверок 3+ | средний | HostDeck | Пульс панели HostDeck сообщает о 3 или больше провалах проверок безопасности (hd_checks_failing >= 3). Панель жива, но состояние парка деградирует — открыть HostDeck и разобрать… | число событий ≥ 1 за 9 ч; повтор не чаще раза в 1 сут | — | — |
 | Открыта консоль root в браузере | средний | HostDeck | Из HostDeck открыта консоль root на хосте (или в ней отказано). Действие редкое и мощное: стоит знать о каждом. | каждое событие | Execution | `T1059.004` Unix Shell |
-| Важный алерт (уровень 9-11) | средний | Wazuh | Алерт Wazuh с уровнем 9-11 (входы в нерабочее время, изменения учёток и т.п.). В IRIS передаётся через TicketBridge с приоритетом Medium. Для правила 31151 исключены штатные ответы IRIS… | число событий ≥ 1 за 1 мин, группировка по wazuh_agent, rule_id, rule_level, wazuh_rule_desc, source; повтор не чаще раза в 1 ч | — | — |
-| Проблема на узле или сервисе | средний | Zabbix | Событие PROBLEM из Zabbix. В DFIR-IRIS передаётся через существующий TicketBridge; повторы того же zabbix_event_id не создают новый алерт. RESOLVED этим правилом не обрабатывается. | число событий ≥ 1 за 1 мин, группировка по zabbix_event_id, source, zabbix_event_status, zabbix_trigger_id, zabbix_severity, zabbix_nseverity, zabbix_trigger_description, zabbix_event_duration, zabbix_tags_json, zabbix_url, zabbix_host_conn, zabbix_trigger_name | — | — |
+| Шторм логов с источника (15000+ за 5 мин) | средний | — | Источник присылает аномально много сообщений (>15000 за 5 минут). Признак шторма логов, который может переполнить буферы Graylog и остановить приём. Пример 13.12.2026: задача… | число событий ≥ 15000 за 5 мин, группировка по source | — | — |
+| TicketBridge Case Lifecycle | средний | — | Технический сквозной тест жизненного цикла кейса TicketBridge. После проверки правило отключается. Не использовать для боевых событий. | ОТКЛЮЧЕНО; число событий ≥ 1 за 1 мин, группировка по tb_case_run | — | `T1059`  |
+| Важный алерт (уровень 9-11) | средний | Wazuh | Алерт Wazuh с уровнем 9-11 (входы в нерабочее время, изменения учёток и т.п.). В IRIS передаётся через TicketBridge с приоритетом Medium. | число событий ≥ 1 за 1 мин, группировка по wazuh_agent, rule_id, rule_level, wazuh_rule_desc, source; повтор не чаще раза в 1 ч | — | — |
+| Проблема на узле или сервисе | средний | Zabbix | Событие PROBLEM из Zabbix. В DFIR-IRIS передаётся через существующий TicketBridge; повторы того же zabbix_event_id не создают новый алерт. RESOLVED этим правилом не обрабатывается. | число событий ≥ 1 за 1 мин, группировка по zabbix_event_id, source, zabbix_event_status, zabbix_trigger_id, zabbix_severity, zabbix_nseverity, zabbix_trigger_description, zabbix_event_duration, zabbix_tags_json, zabbix_url, zabbix_host_conn, zabbix_trigger_name, maintenance_active, maintenance_until, maintenance_reason | — | — |
 | SELinux переведён в permissive или disabled из панели | средний | ZaSlon | Через ZaSlon SELinux на хосте переведён в разрешающий режим или отключён. Это легитимное действие администратора, но защита хоста ослаблена: событие позволяет отличить его от setenforce… | каждое событие | Defense Impairment | `T1685` Disable or Modify Tools |
+| Доступность: всплеск ошибок проб blackbox | средний | Containers<br>контейнер blackbox | Больше 5 ошибок проб (Probe failed) за 5 минут по одной цели blackbox (поле bb_target). 18.11. | число событий > 5 за 5 мин, группировка по bb_target | — | — |
+| Доступность: всплеск ошибок прокси caddy | средний | Containers<br>контейнер caddy | Больше 10 ошибок http.log.error за 5 минут от caddy (недоступность upstream: connection refused, i/o timeout). Следствие падения бэкендов — дополняет детектор blackbox. 18.11. | число событий > 10 за 5 мин, группировка по container_name | — | — |
 | Утренний дайджест экосистемы | низкий | — | Скрипт morning-digest.py на <хост> (systemd-таймер, 08:47 YEKT) присылает GELF-сообщение dg_event=digest с пульсами инструментов и сводкой алертов за сутки; это правило превращает его в… | каждое событие | — | — |
 | Агент вернулся на связь | низкий | HomeRepo | Агент снова шлёт heartbeat — TicketBridge автоматически закрывает открытый тикет инцидента. | каждое событие | — | — |
 | Проверка безопасности перешла в warn | низкий | HostDeck | Проверка HostDeck перешла в warn с учётом профиля и исключений. Без письма: для разбора на странице Alerts & Events. | каждое событие | — | — |
@@ -1751,7 +1797,7 @@ audit AND PATH AND ("/etc/passwd" OR "/etc/shadow" OR "/etc/group" OR "/etc/gsha
 **AUDIT - Работа с модулями ядра**
 
 ```
-audit AND (insmod OR modprobe OR rmmod) AND NOT key:(kernel_modules OR kernel_modules_config) AND NOT (source:wazuh-homelab AND message:modprobe AND (auid:4294967295 OR message:"auid=4294967295"))
+audit_type:SYSCALL AND key:(kernel_modules OR kernel_modules_config) AND comm:(insmod OR modprobe OR rmmod) AND success:yes AND NOT auid:4294967295 AND NOT log_type:macos_osquery
 ```
 
 **CANARY - Логин в ловушку**
@@ -1877,7 +1923,7 @@ zs_op:login_failed
 **AUDIT - Base64-декодирование в командной строке**
 
 ```
-audit AND EXECVE AND base64 AND ("-d" OR "--decode")
+audit AND EXECVE AND base64 AND ("-d" OR "--decode") AND NOT log_type:macos_osquery
 ```
 
 **AUDIT - Изменение systemd-юнитов**
@@ -1889,7 +1935,7 @@ audit AND PATH AND ("/etc/systemd/system" OR "config/systemd") AND (message:/.*(
 **AUDIT - Изменение расписаний cron**
 
 ```
-audit AND PATH AND cron AND NOT (message:"/var/lib/selinux/" OR full_message:"/var/lib/selinux/")
+audit AND PATH AND cron
 ```
 
 **CANARY - Касание ловушки**
@@ -1940,10 +1986,22 @@ hd_event:heartbeat AND hd_checks_failing:[3 TO *]
 hd_event:audit AND hd_action:(term-open OR term-denied)
 ```
 
+**SYSTEM - Шторм логов с источника (15000+ за 5 мин)**
+
+```
+*
+```
+
+**TEST - TicketBridge Case Lifecycle**
+
+```
+tb_case_lifecycle_test:true
+```
+
 **WAZUH - Важный алерт (уровень 9-11)**
 
 ```
-tool:wazuh AND rule_level:[9 TO 11] AND NOT (rule_id:31151 AND data_id:[400 TO 401] AND (data_url:"/api/v2/auth/refresh-token" OR data_url:"/api/v2/dashboard/reviews/list" OR data_url:"/api/v2/notifications/unread-count" OR data_url:"/api/v2/users/mentionable?q="))
+tool:wazuh AND rule_level:[9 TO 11] AND NOT (rule_id:31151 AND data_id:[400 TO 401] AND (data_url:"/api/v2/auth/refresh-token" OR data_url:"/api/v2/dashboard/reviews/list" OR data_url:"/api/v2/notifications/unread-count" OR data_url:"/api/v2/users/mentionable?q=")) AND NOT (rule_id:80710 AND data_audit_prom:0) AND NOT (rule_id:521 AND data_title:/.*\/var\/lib\/containers\/storage\/overlay\/.*/)
 ```
 
 **ZABBIX - Проблема на узле или сервисе**
@@ -1956,6 +2014,18 @@ _exists_:zabbix_event_id AND zabbix_event_status:PROBLEM
 
 ```
 zs_op:selinux_mode AND zs_ok:true AND zs_arg_mode:(permissive OR disabled)
+```
+
+**Доступность: всплеск ошибок проб blackbox**
+
+```
+container_name:blackbox AND message:"Probe failed"
+```
+
+**Доступность: всплеск ошибок прокси caddy**
+
+```
+container_name:caddy AND message:"http.log.error"
 ```
 
 **DIGEST - Утренний дайджест экосистемы**
