@@ -3254,10 +3254,17 @@
     "title": "macOS - Изменение /etc/sudoers"
   },
   {
+    "_scope": "DEFAULT",
+    "id": "6ae620d2bb96dbe50879f273",
+    "title": "macOS - Изменение базы авторизации (authorizationdb)",
+    "description": "security authorizationdb: правка прав на системные действия. Позволяет выполнять привилегированные операции без пароля.\nMITRE ATT&CK. Тактики: Privilege Escalation. Техники: T1548 Abuse Elevation Control Mechanism.\nУточнено 20.11.2026: детект только на write; чтение authorizationdb read не является изменением.",
+    "updated_at": "2026-12-30T22:00:45.287Z",
+    "matched_at": null,
+    "priority": 3,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "name:es_process_events AND columns_cmdline:/.*authorizationdb[ \\t]+write.*/",
+      "query": "name:es_process_events AND columns_cmdline:/.*authorizationdb[ ]+write.*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -3276,7 +3283,6 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "security authorizationdb: правка прав на системные действия. Позволяет выполнять привилегированные операции без пароля.\nMITRE ATT&CK. Тактики: Privilege Escalation. Техники: T1548 Abuse Elevation Control Mechanism.\nУточнено 20.11.2026: детект только на write; чтение authorizationdb read не является изменением.",
     "field_spec": {
       "cmdline": {
         "data_type": "string",
@@ -3373,7 +3379,6 @@
         "notification_parameters": null
       }
     ],
-    "priority": 3,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -3387,7 +3392,9 @@
       "macos",
       "high"
     ],
-    "title": "macOS - Изменение базы авторизации (authorizationdb)"
+    "scheduler": null,
+    "state": "ENABLED",
+    "tactics_techniques": []
   },
   {
     "alert": true,

@@ -40,7 +40,9 @@ MANUAL = HERE / "samples" / "manual.json"            # в репозитории
 VOL_MANUAL = DATA / "samples" / "manual.json"        # правки из интерфейса (том контейнера)
 HARVESTED = DATA / "samples" / "harvested.json"
 REPORTS = DATA / "reports"
-NUMERIC_DEFAULT = {"win_event_id"}
+# Поля, которые в индексах Graylog имеют числовой тип: строковое значение образца
+# вызовет mapper_parsing_exception и документ будет отвергнут при индексации.
+NUMERIC_DEFAULT = {"win_event_id", "zabbix_nseverity"}
 PLACEHOLDER = re.compile(r"<[^<>]*[А-Яа-яЁё][^<>]*>")
 # Пробел после '<' отсекает shell-перенаправления вроде '< /dev/null >'.
 ANY_PLACEHOLDER = re.compile(r"<[^\s<>][^<>]*>")
@@ -932,7 +934,9 @@ def cmd_fp_check(args):
 def diagnose(gl, run, sample, sids):
     """Сравнивает отправленные поля с проиндексированными: пайплайн мог изменить или убрать поле."""
     try:
-        _, msgs = gl.search_messages("rt_sample:%s" % sample["id"], sids, minutes=10, limit=1)
+        # rt_sample уникален только внутри одного прогона: без фильтра по rt_run
+        # можно сравнить документ чужого прогона и получить ложное «изменено пайплайном».
+        _, msgs = gl.search_messages("rt_run:%s AND rt_sample:%s" % (run, sample["id"]), sids, minutes=30, limit=1)
     except G.ApiError:
         return ""
     if not msgs:
