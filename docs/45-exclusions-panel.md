@@ -116,4 +116,6 @@ podman run -d --name exclusions --restart=always --network n8n-net \
 
 Внедрено 29.12.2026 (исторический адрес `exclusions.macminim2.local` на mDNS
 Mac mini выведен из эксплуатации — панель переехала в контейнер на
-redos-server). Статья в HomeWiki: «Панель исключений детектов Graylog».
+redos-server). Статья в HomeWiki: «Панель исключений детектов Graylog —
+конструктор критериев» (`/rules/art-graylog-exclusions-panel`; актуальный путь
+к базе вики — в lab-inventory, hosts.md).
