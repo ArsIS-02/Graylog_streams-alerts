@@ -321,8 +321,13 @@ def prepare_doc(sample, run, numeric):
     numeric = set(numeric) | set(sample.get("numeric", []))
     d = {}
     for k, v in sample["doc"].items():
-        if k in numeric and isinstance(v, str) and re.fullmatch(r"-?\d+", v):
-            v = int(v)
+        if k in numeric:
+            if isinstance(v, str) and re.fullmatch(r"-?\d+", v):
+                v = int(v)
+            elif not isinstance(v, (int, float)):
+                # строка в числовом поле индекса (например, заглушка «rt-group»)
+                # вызовет mapper_parsing_exception и документ будет отвергнут.
+                v = 1
         d[k] = v
     d.setdefault("source", "rt-tester")
     d["rt_run"] = run
