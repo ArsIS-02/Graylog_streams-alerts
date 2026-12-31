@@ -5,7 +5,7 @@ const FIELDS = [];            // каталог полей (из /api/fields)
 const OPS = ["равно","не равно","содержит","не содержит","в списке",
              "соответствует regex","существует","не существует","больше","меньше"];
 let LAST = null;              // последний ответ /api/search
-let COLUMNS = ["timestamp","source","host","severity","message"];
+let COLUMNS = [];             // закреплённых колонок нет — выбирает пользователь
 
 /* ----------------------------- утилиты ----------------------------- */
 const $ = id => document.getElementById(id);
@@ -238,6 +238,11 @@ function renderTable(){
   const cols = COLUMNS;
   $("rhead").innerHTML = cols.map(c => `<th>${esc(c)}</th>`).join("");
   const tb = $("tbody");
+  if(!cols.length){
+    $("rhead").innerHTML = "";
+    tb.innerHTML = '<tr><td class="hint" style="padding:18px">Колонки не выбраны — отметьте поля галочками в правой панели</td></tr>';
+    return;
+  }
   if(!msgs.length){
     tb.innerHTML = '<tr><td class="hint" style="padding:18px">Сообщений не найдено — расширьте интервал или измените условия</td></tr>';
     return;
@@ -302,7 +307,6 @@ function renderFieldsPanel(){
 function toggleCol(f, on){
   if(on && !COLUMNS.includes(f)) COLUMNS.push(f);
   if(!on) COLUMNS = COLUMNS.filter(c => c !== f);
-  if(COLUMNS.length === 0) COLUMNS = ["timestamp", "message"];
   renderTable();
   renderFieldsPanel();
 }
@@ -321,7 +325,7 @@ function renderAgg(){
 }
 function exportCSV(){
   if(!LAST?.messages?.length){ showErr("Нет данных для экспорта — выполните запрос."); return; }
-  const cols = COLUMNS;
+  const cols = COLUMNS.length ? COLUMNS : [...allFieldNames()]; // не выбрано — все поля выборки
   const lines = [cols.join(";")];
   LAST.messages.forEach(m => lines.push(cols.map(c => {
     const v = msgValue(c, m).replace(/"/g, '""');
