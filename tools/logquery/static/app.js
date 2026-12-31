@@ -6,6 +6,72 @@ const OPS = ["равно","не равно","содержит","не содер�
              "соответствует regex","существует","не существует","больше","меньше"];
 let LAST = null;              // последний ответ /api/search
 let COLUMNS = [];             // закреплённых колонок нет — выбирает пользователь
+let LANG = localStorage.getItem("lq_lang") || "ru";
+let THEME = localStorage.getItem("lq_theme") || "dark";
+
+/* ----------------------------- i18n и тема ----------------------------- */
+const I18N = {
+  ru: {
+    q_empty: "— добавьте условие (пустой запрос = все сообщения) —",
+    st_querying: "запрос к Graylog…",
+    st_events: "{n} событий · ответ Graylog {g} мс · всего {t} мс",
+    err_status: "ошибка запроса",
+    err_graylog: "Graylog не принял запрос:\n{msg}\n\nПроверьте синтаксис Lucene: поля без пробелов, regex в /…/, фразы в кавычках.",
+    err_custom: "Клик по гистограмме подставил момент времени в поле произвольного интервала.\nПроизвольный интервал в поиске подключим следующим шагом.",
+    no_cols: "Колонки не выбраны — отметьте поля галочками в правой панели",
+    no_msgs: "Сообщений не найдено — расширьте интервал или измените условия",
+    no_data: "Нет данных — выполните запрос",
+    agg_hint: "по выборке (до {n} сообщ.)",
+    fields_hint: "галочками слева собирайте колонки таблицы",
+    run_wait: "Выполняю…",
+    run: "Выполнить",
+    ph_field: "поле",
+    ph_value: "значение",
+    lbl_next: "след.",
+    in_group: "внутри группы",
+  },
+  en: {
+    q_empty: "— add a condition (empty query = all messages) —",
+    st_querying: "querying Graylog…",
+    st_events: "{n} events · Graylog {g} ms · total {t} ms",
+    err_status: "query failed",
+    err_graylog: "Graylog rejected the query:\n{msg}\n\nCheck Lucene syntax: fields without spaces, regex in /…/, phrases in quotes.",
+    err_custom: "Histogram click put the moment into the custom range field.\nCustom range search will be enabled in the next iteration.",
+    no_cols: "No columns selected — tick fields in the right panel",
+    no_msgs: "No messages found — widen the range or adjust conditions",
+    no_data: "No data — run the query",
+    agg_hint: "over sample (up to {n} msgs)",
+    fields_hint: "use the checkboxes to build table columns",
+    run_wait: "Running…",
+    run: "Run",
+    ph_field: "field",
+    ph_value: "value",
+    lbl_next: "next",
+    in_group: "inside group",
+  }
+};
+function t(k, p){
+  let s = (I18N[LANG] && I18N[LANG][k]) || I18N.ru[k] || k;
+  if(p) for(const key in p) s = s.replace("{" + key + "}", p[key]);
+  return s;
+}
+function applyLang(){
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $("langbtn").textContent = LANG === "ru" ? "EN" : "RU";
+  document.documentElement.lang = LANG;
+  localStorage.setItem("lq_lang", LANG);
+  renderQ();
+  if(LAST) renderResults(); else { renderTable(); renderFieldsPanel(); }
+}
+function toggleLang(){ LANG = LANG === "ru" ? "en" : "ru"; applyLang(); }
+function applyTheme(){
+  document.documentElement.dataset.theme = THEME;
+  $("themebtn").textContent = THEME === "dark" ? "🌙" : "☀️";
+  localStorage.setItem("lq_theme", THEME);
+  if(LAST) renderHist();
+}
+function toggleTheme(){ THEME = THEME === "dark" ? "light" : "dark"; applyTheme(); }
 
 /* ----------------------------- утилиты ----------------------------- */
 const $ = id => document.getElementById(id);
@@ -48,7 +114,7 @@ function setStat(html, isErr){
 
 /* ----------------------------- конструктор ----------------------------- */
 function fieldInput(val){
-  return `<input class="field" list="fieldlist" value="${esc(val)}" placeholder="поле" oninput="renderQ()">`;
+  return `<input class="field" list="fieldlist" value="${esc(val)}" data-i18n-ph="ph_field" placeholder="поле" oninput="renderQ()">`;
 }
 function opSelect(op){
   return `<select class="op" onchange="opChanged(this)">` +
@@ -77,8 +143,8 @@ function condRow(c){
   const d = document.createElement("div");
   d.className = "cond";
   d.innerHTML = `${fieldInput(c.f)}${opSelect(c.op)}
-    <input class="val" value="${esc(c.v)}" placeholder="значение" oninput="regexBadge(this.closest('.cond'));renderQ()">
-    <span class="join"><span class="lbl">след.</span>${andorBtns(c.join)}</span>
+    <input class="val" value="${esc(c.v)}" data-i18n-ph="ph_value" placeholder="значение" oninput="regexBadge(this.closest('.cond'));renderQ()">
+    <span class="join"><span class="lbl" data-i18n="lbl_next">след.</span>${andorBtns(c.join)}</span>
     <button class="del" title="удалить" onclick="this.parentElement.remove();renderQ()">🗑</button>`;
   regexBadge(d);
   return d;
@@ -93,7 +159,7 @@ function addGroup(){
   const g = document.createElement("div");
   g.className = "group";
   g.innerHTML = `<div class="ghead"><span class="tag">ГРУППА</span>${andorBtns("AND")}
-    <span class="hint">внутри группы</span>
+    <span class="hint" data-i18n="in_group">внутри группы</span>
     <button class="del" onclick="this.closest('.group').remove();renderQ()">🗑</button></div>
     <div class="indent"></div>
     <button class="btn" style="margin:4px 0 8px" onclick="addCondToGroup(this)">＋ условие в группу</button>`;
@@ -164,7 +230,7 @@ function buildQuery(){
 }
 function renderQ(){
   const q = buildQuery();
-  $("qtext").innerHTML = hl(q) || '<span class="hint">— добавьте условие (пустой запрос = все сообщения) —</span>';
+  $("qtext").innerHTML = hl(q) || '<span class="hint">' + esc(t("q_empty")) + '</span>';
 }
 
 /* ----------------------------- выполнение ----------------------------- */
@@ -184,8 +250,8 @@ async function runQuery(){
     return;
   }
   showErr(null);
-  btn.disabled = true; btn.textContent = "⏳ Выполняю…";
-  setStat("запрос к Graylog…");
+  btn.disabled = true; btn.innerHTML = "⏳ " + esc(t("run_wait"));
+  setStat(t("st_querying"));
   const t0 = performance.now();
   try{
     const d = await api("/api/search", {
@@ -196,15 +262,14 @@ async function runQuery(){
     });
     LAST = d;
     const took = Math.round(performance.now() - t0);
-    setStat(`${d.total.toLocaleString("ru-RU")} событий · ответ Graylog ${d.took_ms} мс · всего ${took} мс`);
+    setStat(t("st_events", {n: d.total.toLocaleString(LANG === "ru" ? "ru-RU" : "en-US"), g: d.took_ms, t: took}));
     $("fq").textContent = d.query;
     renderResults();
   }catch(e){
-    setStat("ошибка запроса", true);
-    showErr("Graylog не принял запрос:\n" + e.message +
-            "\n\nПроверьте синтаксис Lucene: поля без пробелов, regex в /…/, фразы в кавычках.");
+    setStat(t("err_status"), true);
+    showErr(t("err_graylog", {msg: e.message}));
   }finally{
-    btn.disabled = false; btn.textContent = "▶ Выполнить";
+    btn.disabled = false; btn.innerHTML = "▶ " + esc(t("run"));
   }
 }
 
@@ -240,11 +305,11 @@ function renderTable(){
   const tb = $("tbody");
   if(!cols.length){
     $("rhead").innerHTML = "";
-    tb.innerHTML = '<tr><td class="hint" style="padding:18px">Колонки не выбраны — отметьте поля галочками в правой панели</td></tr>';
+    tb.innerHTML = '<tr><td class="hint" style="padding:18px">' + esc(t("no_cols")) + '</td></tr>';
     return;
   }
   if(!msgs.length){
-    tb.innerHTML = '<tr><td class="hint" style="padding:18px">Сообщений не найдено — расширьте интервал или измените условия</td></tr>';
+    tb.innerHTML = '<tr><td class="hint" style="padding:18px">' + esc(t("no_msgs")) + '</td></tr>';
     return;
   }
   tb.innerHTML = msgs.map(m => `<tr>` + cols.map(c => {
@@ -287,7 +352,7 @@ function histClick(ev){
   const t = new Date(min + frac * (max - min));
   const local = new Date(t.getTime() - t.getTimezoneOffset() * 60000);
   $("cfrom").value = local.toISOString().slice(0,16);
-  showErr("Клик по гистограмме подставил момент времени в поле произвольного интервала.\nПроизвольный интервал в поиске подключим следующим шагом.");
+  showErr(t("err_custom"));
   $("range").value = "custom"; rangeChanged();
 }
 function renderFieldsPanel(){
@@ -302,7 +367,7 @@ function renderFieldsPanel(){
         <input type="checkbox" ${on ? "checked" : ""} onchange="toggleCol('${esc(f)}',this.checked)"> ${esc(f)}
         <span class="cnt">${cov(f)}%</span></label>`;
     }).join("") || '<span class="hint">—</span>';
-  $("ifields").innerHTML = '<span class="hint">галочками слева собирайте колонки таблицы</span>';
+  $("ifields").innerHTML = '<span class="hint">' + esc(t("fields_hint")) + '</span>';
 }
 function toggleCol(f, on){
   if(on && !COLUMNS.includes(f)) COLUMNS.push(f);
@@ -313,7 +378,7 @@ function toggleCol(f, on){
 function renderAgg(){
   const gb = $("gb");
   const msgs = LAST?.messages || [];
-  $("agg-hint").textContent = `по выборке (до ${msgs.length} сообщ.)`;
+  $("agg-hint").textContent = t("agg_hint", {n: msgs.length});
   if(!gb.value){ renderTable(); return; }
   const counts = {};
   msgs.forEach(m => { const k = msgValue(gb.value, m) || "—"; counts[k] = (counts[k] || 0) + 1; });
@@ -342,6 +407,7 @@ function logout(){ location.href = "/logout"; }
 
 /* ----------------------------- инициализация ----------------------------- */
 async function init(){
+  applyTheme();
   try{
     const me = await api("/api/whoami");
     $("userline").textContent = me.user + " · " + me.graylog;
@@ -357,6 +423,6 @@ async function init(){
     $("fieldlist").innerHTML = f.fields.map(x => `<option value="${esc(x)}">`).join("");
     $("gb").innerHTML = '<option value="">—</option>' + f.fields.map(x => `<option>${esc(x)}</option>`).join("");
   }catch(e){ /* поля останутся ручным вводом */ }
-  renderQ(); // пустой конструктор: первый запрос собирает сам пользователь
+  applyLang(); // язык + первичная отрисовка (конструктор стартует пустым)
 }
 init();
