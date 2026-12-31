@@ -2,8 +2,11 @@
 "use strict";
 
 const FIELDS = [];            // каталог полей (из /api/fields)
-// операторы — ключи; отображение через i18n (op_*), значение в запросе не зависит от языка
-const OPS = ["eq","neq","contains","notcontains","inlist","regex","exists","notexists","gt","lt"];
+// операторы — ключи; отображение через i18n (op_*), значение в запросе не зависит от языка.
+// Семантика — только то, что реально поддерживает Graylog 7.x / Lucene:
+// ведущий wildcard (*value) Graylog отклоняет — не используем.
+const OPS = ["eq","neq","token","phrase","starts","notcontains","inlist",
+             "regex","exists","notexists","gt","lt","range"];
 let LAST = null;              // последний ответ /api/search
 let COLUMNS = [];             // закреплённых колонок нет — выбирает пользователь
 let LANG = localStorage.getItem("lq_lang") || "ru";
@@ -24,10 +27,13 @@ const I18N = {
     clear: "Очистить всё", example: "Пример",
     builder_hint: "Поля можно вводить вручную — подсказки из каталога Graylog",
     agg: "АГРЕГАЦИЯ", group_by: "Группировка:",
-    op_eq: "равно", op_neq: "не равно", op_contains: "содержит",
-    op_notcontains: "не содержит", op_inlist: "в списке",
+    op_eq: "равно", op_neq: "не равно",
+    op_token: "содержит слово", op_phrase: "содержит фразу",
+    op_starts: "начинается с", op_notcontains: "не содержит слово",
+    op_inlist: "в списке",
     op_regex: "соответствует regex", op_exists: "существует",
     op_notexists: "не существует", op_gt: "больше", op_lt: "меньше",
+    op_range: "в диапазоне [a TO b]",
     query_title: "Запрос (Lucene)",
     run_first: "выполните запрос",
     no_data: "Нет данных — выполните запрос",
@@ -62,10 +68,13 @@ const I18N = {
     clear: "Clear all", example: "Example",
     builder_hint: "Type fields manually — suggestions come from the Graylog catalog",
     agg: "AGGREGATION", group_by: "Group by:",
-    op_eq: "equals", op_neq: "not equals", op_contains: "contains",
-    op_notcontains: "not contains", op_inlist: "in list",
+    op_eq: "equals", op_neq: "not equals",
+    op_token: "matches token", op_phrase: "contains phrase",
+    op_starts: "starts with", op_notcontains: "not token",
+    op_inlist: "in list",
     op_regex: "matches regex", op_exists: "exists",
     op_notexists: "not exists", op_gt: "greater", op_lt: "less",
+    op_range: "in range [a TO b]",
     query_title: "Query (Lucene)",
     run_first: "run the query",
     no_data: "No data — run the query",
@@ -223,7 +232,7 @@ function regexBadge(row){
 }
 function opChanged(sel){ regexBadge(sel.closest(".cond")); renderQ(); }
 function condRow(c){
-  c = c || {f:"", op:"contains", v:"", join:"AND"};
+  c = c || {f:"", op:"token", v:"", join:"AND"};
   const d = document.createElement("div");
   d.className = "cond";
   d.innerHTML = `${fieldInput(c.f)}${opSelect(c.op)}
@@ -256,7 +265,7 @@ function loadExample(){
   clearAll();
   const b = $("builder");
   b.appendChild(condRow({f:"source", op:"eq", v:"rt-tester", join:"AND"}));
-  b.appendChild(condRow({f:"message", op:"contains", v:"", join:null}));
+  b.appendChild(condRow({f:"message", op:"token", v:"", join:null}));
   renderQ();
 }
 
@@ -266,14 +275,17 @@ function luceneOp(f, op, v){
   switch(op){
     case "eq":        return v ? `${f}:"${escq(v)}"` : null;
     case "neq":       return v ? `NOT ${f}:"${escq(v)}"` : null;
-    case "contains":    return v ? `${f}:*${escq(v)}*` : null;
-    case "notcontains": return v ? `NOT ${f}:*${escq(v)}*` : null;
-    case "inlist":     return v ? `${f}:(${v.split(",").map(x=>'"'+escq(x.trim())+'"').join(" OR ")})` : null;
-    case "regex": return v ? `${f}:/${v}/` : null;
+    case "token":     return v ? `${f}:${escq(v)}` : null;
+    case "phrase":    return v ? `${f}:"${escq(v)}"` : null;
+    case "starts":    return v ? `${f}:${escq(v)}*` : null;
+    case "notcontains": return v ? `NOT ${f}:${escq(v)}` : null;
+    case "inlist":    return v ? `${f}:(${v.split(",").map(x=>'"'+escq(x.trim())+'"').join(" OR ")})` : null;
+    case "regex":     return v ? `${f}:/${v}/` : null;
     case "exists":    return `_exists_:${f}`;
     case "notexists": return `NOT _exists_:${f}`;
-    case "gt":       return v ? `${f}:>${v}` : null;
-    case "lt":       return v ? `${f}:<${v}` : null;
+    case "gt":        return v ? `${f}:>${v}` : null;
+    case "lt":        return v ? `${f}:<${v}` : null;
+    case "range":     return v ? `${f}:[${v}]` : null;
   }
   return null;
 }
