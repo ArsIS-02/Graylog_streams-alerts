@@ -97,11 +97,13 @@ function applyLang(){
 function toggleLang(){ LANG = LANG === "ru" ? "en" : "ru"; applyLang(); }
 function applyTheme(){
   document.documentElement.dataset.theme = THEME;
-  $("themebtn").textContent = THEME === "dark" ? "🌙" : "☀️";
+  const bd = $("btn-theme-dark"), bl = $("btn-theme-light");
+  if(bd) bd.classList.toggle("active", THEME === "dark");
+  if(bl) bl.classList.toggle("active", THEME === "light");
   localStorage.setItem("lq_theme", THEME);
   if(LAST) renderHist();
 }
-function toggleTheme(){ THEME = THEME === "dark" ? "light" : "dark"; applyTheme(); }
+function setTheme(theme){ THEME = theme === "light" ? "light" : "dark"; applyTheme(); }
 
 /* ----------------------------- утилиты ----------------------------- */
 const $ = id => document.getElementById(id);
@@ -144,7 +146,44 @@ function setStat(html, isErr){
 
 /* ----------------------------- конструктор ----------------------------- */
 function fieldInput(val){
-  return `<input class="field" list="fieldlist" value="${esc(val)}" data-i18n-ph="ph_field" placeholder="поле" oninput="renderQ()">`;
+  return `<span class="fldwrap"><input class="field" value="${esc(val)}" data-i18n-ph="ph_field" placeholder="поле" autocomplete="off" spellcheck="false"><div class="fldlist"></div></span>`;
+}
+function bindFieldDropdown(row){
+  const wrap = row.querySelector(".fldwrap");
+  if(!wrap) return;
+  const input = wrap.querySelector("input.field");
+  const list = wrap.querySelector(".fldlist");
+  let open = false;
+  function renderList(){
+    const q = input.value.trim().toLowerCase();
+    const items = FIELDS.filter(f => !q || f.toLowerCase().includes(q)).slice(0, 200);
+    list.innerHTML = items.map(f =>
+      `<div class="it ${f === input.value ? "on" : ""}" data-v="${esc(f)}">${esc(f)}</div>`).join("")
+      || `<div class="it" style="color:var(--dim);cursor:default">—</div>`;
+  }
+  function show(){ renderList(); list.classList.add("open"); open = true; }
+  function hide(){ list.classList.remove("open"); open = false; }
+  input.addEventListener("focus", show);
+  input.addEventListener("input", () => { renderQ(); open ? renderList() : show(); });
+  input.addEventListener("keydown", e => {
+    if(e.key === "Escape"){ hide(); input.blur(); }
+  });
+  list.addEventListener("mousedown", e => {
+    const it = e.target.closest(".it[data-v]");
+    if(!it) return;
+    e.preventDefault();
+    input.value = it.dataset.v;
+    hide();
+    renderQ();
+  });
+  if(!globalThis._fldDocBound){
+    globalThis._fldDocBound = true;
+    document.addEventListener("mousedown", e => {
+      document.querySelectorAll(".fldwrap").forEach(w => {
+        if(!w.contains(e.target)) w.querySelector(".fldlist").classList.remove("open");
+      });
+    });
+  }
 }
 function opSelect(op){
   return `<select class="op" onchange="opChanged(this)">` +
@@ -177,6 +216,7 @@ function condRow(c){
     <span class="join"><span class="lbl" data-i18n="lbl_next">след.</span>${andorBtns(c.join)}</span>
     <button class="del" title="удалить" onclick="this.parentElement.remove();renderQ()">🗑</button>`;
   regexBadge(d);
+  bindFieldDropdown(d);
   return d;
 }
 function setJoin(btn, kind){
@@ -450,7 +490,6 @@ async function init(){
   try{
     const f = await api("/api/fields");
     FIELDS.push(...f.fields);
-    $("fieldlist").innerHTML = f.fields.map(x => `<option value="${esc(x)}">`).join("");
     $("gb").innerHTML = '<option value="">—</option>' + f.fields.map(x => `<option>${esc(x)}</option>`).join("");
   }catch(e){ /* поля останутся ручным вводом */ }
   applyLang(); // язык + первичная отрисовка (конструктор стартует пустым)
