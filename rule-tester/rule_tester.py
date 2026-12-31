@@ -330,6 +330,13 @@ def prepare_doc(sample, run, numeric):
                 v = 1
         d[k] = v
     d.setdefault("source", "rt-tester")
+    # Единый маркер теста во всех образцах: event definitions Graylog не копируют
+    # rt_run в событие, поэтому без явного source/host=rt-tester IRIS не может
+    # отличить тестовый алерт от боевого. Запросы детектов по host: не фильтруют
+    # (проверено по всем 284 определениям), маршрутизацию ловит stream_fix.
+    d["source"] = "rt-tester"
+    d["host"] = "rt-tester"
+    d.setdefault("event", "rule-tester sample")
     d["rt_run"] = run
     d["rt_sample"] = sample["id"]
     return d
