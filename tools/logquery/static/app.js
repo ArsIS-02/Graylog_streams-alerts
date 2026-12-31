@@ -12,6 +12,23 @@ let THEME = localStorage.getItem("lq_theme") || "dark";
 /* ----------------------------- i18n и тема ----------------------------- */
 const I18N = {
   ru: {
+    app_name: "LogQuery",
+    r15: "Последние 15 минут", r60: "Последний час", r360: "Последние 6 часов",
+    r1440: "Последние 24 часа", r10080: "Последние 7 дней",
+    rcustom: "Произвольный интервал…", all_streams: "Все потоки",
+    streams_loading: "Все потоки (загрузка…)",
+    csv: "CSV", logout: "Выход", run: "Выполнить", run_wait: "Выполняю…",
+    ready: "готов",
+    builder: "Конструктор условий",
+    add_cond: "Добавить условие", add_group: "Создать группу",
+    clear: "Очистить всё", example: "Пример",
+    builder_hint: "Поля можно вводить вручную — подсказки из каталога Graylog",
+    agg: "АГРЕГАЦИЯ", group_by: "Группировка:",
+    query_title: "Запрос (Lucene)",
+    run_first: "выполните запрос",
+    no_data: "Нет данных — выполните запрос",
+    fields: "Поля", filter_fields: "Фильтр полей…",
+    fields_sel: "Поля выборки — колонки таблицы",
     q_empty: "— добавьте условие (пустой запрос = все сообщения) —",
     st_querying: "запрос к Graylog…",
     st_events: "{n} событий · ответ Graylog {g} мс · всего {t} мс",
@@ -20,17 +37,32 @@ const I18N = {
     err_custom: "Клик по гистограмме подставил момент времени в поле произвольного интервала.\nПроизвольный интервал в поиске подключим следующим шагом.",
     no_cols: "Колонки не выбраны — отметьте поля галочками в правой панели",
     no_msgs: "Сообщений не найдено — расширьте интервал или измените условия",
-    no_data: "Нет данных — выполните запрос",
+    no_data_dyn: "Нет данных — выполните запрос",
     agg_hint: "по выборке (до {n} сообщ.)",
     fields_hint: "галочками слева собирайте колонки таблицы",
-    run_wait: "Выполняю…",
-    run: "Выполнить",
     ph_field: "поле",
     ph_value: "значение",
     lbl_next: "след.",
     in_group: "внутри группы",
   },
   en: {
+    app_name: "LogQuery",
+    r15: "Last 15 minutes", r60: "Last hour", r360: "Last 6 hours",
+    r1440: "Last 24 hours", r10080: "Last 7 days",
+    rcustom: "Custom range…", all_streams: "All streams",
+    streams_loading: "All streams (loading…)",
+    csv: "CSV", logout: "Logout", run: "Run", run_wait: "Running…",
+    ready: "ready",
+    builder: "Condition builder",
+    add_cond: "Add condition", add_group: "Create group",
+    clear: "Clear all", example: "Example",
+    builder_hint: "Type fields manually — suggestions come from the Graylog catalog",
+    agg: "AGGREGATION", group_by: "Group by:",
+    query_title: "Query (Lucene)",
+    run_first: "run the query",
+    no_data: "No data — run the query",
+    fields: "Fields", filter_fields: "Filter fields…",
+    fields_sel: "Sample fields — table columns",
     q_empty: "— add a condition (empty query = all messages) —",
     st_querying: "querying Graylog…",
     st_events: "{n} events · Graylog {g} ms · total {t} ms",
@@ -39,11 +71,9 @@ const I18N = {
     err_custom: "Histogram click put the moment into the custom range field.\nCustom range search will be enabled in the next iteration.",
     no_cols: "No columns selected — tick fields in the right panel",
     no_msgs: "No messages found — widen the range or adjust conditions",
-    no_data: "No data — run the query",
+    no_data_dyn: "No data — run the query",
     agg_hint: "over sample (up to {n} msgs)",
     fields_hint: "use the checkboxes to build table columns",
-    run_wait: "Running…",
-    run: "Run",
     ph_field: "field",
     ph_value: "value",
     lbl_next: "next",
@@ -414,7 +444,7 @@ async function init(){
   }catch(e){ return; }
   try{
     const s = await api("/api/streams");
-    $("stream").innerHTML = '<option value="">Все потоки</option>' +
+    $("stream").innerHTML = '<option value="">' + esc(t("all_streams")) + '</option>' +
       s.streams.map(x => `<option value="${x.id}">${esc(x.title)}</option>`).join("");
   }catch(e){ showErr("Не удалось загрузить потоки: " + e.message); }
   try{
