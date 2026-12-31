@@ -958,12 +958,19 @@ def diagnose(gl, run, sample, sids):
     return (" | расхождения полей: " + ", ".join(diffs[:5])) if diffs else " | поля в индексе совпадают с отправленными — запрос не находит образец"
 
 
-def stream_fix(rules_, doc):
+def stream_fix(rules_, doc, allowed_inputs=None):
     unmet = []
     for sr in rules_:
         f, t, v, inv = sr.get("field"), sr.get("type"), sr.get("value", ""), sr.get("inverted")
         have = doc.get(f)
         if t == 7:
+            continue
+        if f == "gl2_source_input":
+            # Служебное поле Graylog: клиент не может его подделать в GELF-сообщении.
+            # Поток принимает сообщения только со своего входа — образец e2e туда не попадёт.
+            if allowed_inputs and not inv and str(v) in allowed_inputs:
+                continue
+            unmet.append("поток привязан к боевому входу %s — e2e невозможен, проверять через run-queries" % v)
             continue
         if t == 5:
             ok = have is not None
@@ -1004,6 +1011,15 @@ def cmd_run_e2e(args):
             pos.setdefault(s["rule"], s)
     run, num = run_id(), numeric_fields(args)
     stream_cache, plan, t0 = {}, [], G.now_utc()
+    test_inputs = set()
+    try:
+        from urllib.parse import urlparse
+        gelf_port = str(urlparse(args.gelf).port or "")
+        for inp in gl.get("/system/inputs").get("inputs", []):
+            if str(inp.get("attributes", {}).get("port", "")) == gelf_port:
+                test_inputs.add(inp.get("id"))
+    except Exception:
+        pass
     log("Запуск %s: правил %d. Сообщения пойдут в боевые потоки, сработают настоящие алерты." % (run, len(rules)))
     for r in rules:
         s = pos.get(r["title"])
@@ -1015,7 +1031,7 @@ def cmd_run_e2e(args):
         for sid_ in r["stream_ids"]:
             if sid_ not in stream_cache:
                 stream_cache[sid_] = gl.stream_rules(sid_)
-            unmet += stream_fix(stream_cache[sid_], doc)
+            unmet += stream_fix(stream_cache[sid_], doc, allowed_inputs=test_inputs)
         if unmet:
             plan.append((r, None, "поток не примет сообщение: " + "; ".join(unmet[:2])))
             continue
