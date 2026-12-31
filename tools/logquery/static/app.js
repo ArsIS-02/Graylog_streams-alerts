@@ -10,6 +10,20 @@ let COLUMNS = ["timestamp","source","host","severity","message"];
 /* ----------------------------- утилиты ----------------------------- */
 const $ = id => document.getElementById(id);
 function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+// Graylog хранит время в UTC ("yyyy-MM-dd HH:mm:ss.SSS") — показываем в Екатеринбурге
+const TZ = "Asia/Yekaterinburg";
+const fmtTime = new Intl.DateTimeFormat("ru-RU", { timeZone: TZ, day: "2-digit", month: "2-digit",
+  year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+function toMs(ts){
+  const m = String(ts || "").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?/);
+  if(!m) return NaN;
+  return Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}${m[7] ? "." + m[7].padEnd(3,"0") : ""}Z`);
+}
+function localTime(ts){
+  const ms = toMs(ts);
+  if(isNaN(ms)) return String(ts || "");
+  return fmtTime.format(ms).replace(",", "") + (String(ts).includes(".") ? "." + String(ts).split(".")[1].slice(0,3) : "");
+}
 function hl(s){ // подсветка токенов Lucene
   return esc(s)
     .replace(/\b(AND|OR|NOT|TO)\b/g,'<span class="tok-log">$1</span>')
@@ -231,7 +245,7 @@ function renderTable(){
   tb.innerHTML = msgs.map(m => `<tr>` + cols.map(c => {
     const v = msgValue(c, m);
     if(c === "severity" && v) return `<td>${severityBadge(v)}</td>`;
-    if(c === "timestamp") return `<td class="mono" style="color:var(--dim);white-space:nowrap">${esc(v)}</td>`;
+    if(c === "timestamp") return `<td class="mono" style="color:var(--dim);white-space:nowrap" title="UTC: ${esc(m.timestamp)}">${esc(localTime(v))}</td>`;
     return `<td class="msg">${esc(v)}</td>`;
   }).join("") + `</tr>`).join("");
 }
@@ -242,7 +256,7 @@ function renderHist(){
   ctx.clearRect(0,0,W,H);
   const msgs = LAST?.messages || [];
   if(!msgs.length){ $("hinfo").textContent = "нет данных"; return; }
-  const ts = msgs.map(m => new Date(m.timestamp).getTime()).filter(t => !isNaN(t));
+  const ts = msgs.map(m => toMs(m.timestamp)).filter(t => !isNaN(t));
   if(!ts.length){ $("hinfo").textContent = "нет данных"; return; }
   const min = Math.min(...ts), max = Math.max(...ts);
   const span = Math.max(max - min, 60000);
@@ -256,13 +270,14 @@ function renderHist(){
     ctx.fillStyle = "#2f7cf6";
     ctx.fillRect(i * bw + 1, H - h, Math.max(bw - 2, 1), h);
   }
-  $("hinfo").textContent = `${msgs.length} сообщ. · ${new Date(min).toLocaleTimeString("ru-RU")}–${new Date(max).toLocaleTimeString("ru-RU")} · пик ${peak}`;
+  const f = new Intl.DateTimeFormat("ru-RU", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+  $("hinfo").textContent = `${msgs.length} сообщ. · ${f.format(min)}–${f.format(max)} (Екб) · пик ${peak}`;
 }
 function histClick(ev){
   if(!LAST?.messages?.length) return;
   const c = $("hist"), r = c.getBoundingClientRect();
   const frac = (ev.clientX - r.left) / r.width;
-  const ts = LAST.messages.map(m => new Date(m.timestamp).getTime()).filter(t => !isNaN(t));
+  const ts = LAST.messages.map(m => toMs(m.timestamp)).filter(t => !isNaN(t));
   const min = Math.min(...ts), max = Math.max(...ts);
   const t = new Date(min + frac * (max - min));
   const local = new Date(t.getTime() - t.getTimezoneOffset() * 60000);
@@ -275,18 +290,21 @@ function renderFieldsPanel(){
   const filter = $("fsearch").value.trim().toLowerCase();
   const msgs = LAST?.messages || [];
   const cov = f => msgs.length ? Math.round(msgs.filter(m => m.fields[f] !== undefined).length / msgs.length * 100) : 0;
-  $("colfields").innerHTML = COLUMNS.map(f =>
-    `<label class="fitem"><input type="checkbox" checked disabled> ${esc(f)} <span class="cnt">колонка</span></label>`).join("") +
-    `<div style="margin-top:6px">${names.filter(f => !COLUMNS.includes(f) && (!filter || f.toLowerCase().includes(filter)))
-      .slice(0, 40)
-      .map(f => `<label class="fitem" title="клик — добавить колонку"><input type="checkbox" onchange="toggleCol('${esc(f)}',this.checked)"> ${esc(f)} <span class="cnt">${cov(f)}%</span></label>`).join("")}</div>`;
-  $("ifields").innerHTML = names.slice(0, 60).map(f =>
-    `<label class="fitem" style="cursor:default"><input type="checkbox" disabled ${cov(f)>0?"checked":""}> ${esc(f)} <span class="cnt">${cov(f)}%</span></label>`).join("") || '<span class="hint">—</span>';
+  $("colfields").innerHTML = names.filter(f => !filter || f.toLowerCase().includes(filter)).slice(0, 80)
+    .map(f => {
+      const on = COLUMNS.includes(f);
+      return `<label class="fitem" title="${on ? "убрать колонку" : "добавить колонку"}">
+        <input type="checkbox" ${on ? "checked" : ""} onchange="toggleCol('${esc(f)}',this.checked)"> ${esc(f)}
+        <span class="cnt">${cov(f)}%</span></label>`;
+    }).join("") || '<span class="hint">—</span>';
+  $("ifields").innerHTML = '<span class="hint">галочками слева собирайте колонки таблицы</span>';
 }
 function toggleCol(f, on){
   if(on && !COLUMNS.includes(f)) COLUMNS.push(f);
   if(!on) COLUMNS = COLUMNS.filter(c => c !== f);
+  if(COLUMNS.length === 0) COLUMNS = ["timestamp", "message"];
   renderTable();
+  renderFieldsPanel();
 }
 function renderAgg(){
   const gb = $("gb");
@@ -335,6 +353,6 @@ async function init(){
     $("fieldlist").innerHTML = f.fields.map(x => `<option value="${esc(x)}">`).join("");
     $("gb").innerHTML = '<option value="">—</option>' + f.fields.map(x => `<option>${esc(x)}</option>`).join("");
   }catch(e){ /* поля останутся ручным вводом */ }
-  loadExample();
+  renderQ(); // пустой конструктор: первый запрос собирает сам пользователь
 }
 init();
