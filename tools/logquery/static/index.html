@@ -80,6 +80,9 @@
   .fldlist .it:hover { background: var(--pill); }
   .fldlist .it.on { color: var(--acc); font-weight: 600; }
   .fldlist .it.on::before { content: "✓"; position: absolute; left: 9px; }
+  .fldlist .it input { accent-color: var(--acc); margin-right: 7px; }
+  .gbwrap { position: relative; display: inline-flex; }
+  .gbwrap #gbbtn { min-width: 230px; justify-content: flex-start; font-family: var(--mono); font-size: 12px; }
   .join { display: flex; align-items: center; gap: 6px; }
   .join .lbl { font-size: 10.5px; color: var(--dim); }
   .andor { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; background: var(--bg); }
@@ -183,7 +186,10 @@
         <div class="agg-row">
           <span class="tag" data-i18n="agg">АГРЕГАЦИЯ</span>
           <label class="hint" data-i18n="group_by">Группировка:</label>
-          <select id="gb" onchange="renderAgg()"><option value="">—</option></select>
+          <span class="gbwrap">
+            <button class="btn" id="gbbtn" onclick="toggleGbList()">—</button>
+            <div class="fldlist" id="gblist"></div>
+          </span>
           <span class="hint" id="agg-hint"></span>
         </div>
         <h3 style="margin-top:14px" data-i18n="query_title">Запрос (Lucene)</h3>

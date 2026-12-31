@@ -2,8 +2,8 @@
 "use strict";
 
 const FIELDS = [];            // каталог полей (из /api/fields)
-const OPS = ["равно","не равно","содержит","не содержит","в списке",
-             "соответствует regex","существует","не существует","больше","меньше"];
+// операторы — ключи; отображение через i18n (op_*), значение в запросе не зависит от языка
+const OPS = ["eq","neq","contains","notcontains","inlist","regex","exists","notexists","gt","lt"];
 let LAST = null;              // последний ответ /api/search
 let COLUMNS = [];             // закреплённых колонок нет — выбирает пользователь
 let LANG = localStorage.getItem("lq_lang") || "ru";
@@ -24,6 +24,10 @@ const I18N = {
     clear: "Очистить всё", example: "Пример",
     builder_hint: "Поля можно вводить вручную — подсказки из каталога Graylog",
     agg: "АГРЕГАЦИЯ", group_by: "Группировка:",
+    op_eq: "равно", op_neq: "не равно", op_contains: "содержит",
+    op_notcontains: "не содержит", op_inlist: "в списке",
+    op_regex: "соответствует regex", op_exists: "существует",
+    op_notexists: "не существует", op_gt: "больше", op_lt: "меньше",
     query_title: "Запрос (Lucene)",
     run_first: "выполните запрос",
     no_data: "Нет данных — выполните запрос",
@@ -58,6 +62,10 @@ const I18N = {
     clear: "Clear all", example: "Example",
     builder_hint: "Type fields manually — suggestions come from the Graylog catalog",
     agg: "AGGREGATION", group_by: "Group by:",
+    op_eq: "equals", op_neq: "not equals", op_contains: "contains",
+    op_notcontains: "not contains", op_inlist: "in list",
+    op_regex: "matches regex", op_exists: "exists",
+    op_notexists: "not exists", op_gt: "greater", op_lt: "less",
     query_title: "Query (Lucene)",
     run_first: "run the query",
     no_data: "No data — run the query",
@@ -88,6 +96,13 @@ function t(k, p){
 function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  // селекты операторов в строках условий — переводим, сохраняя выбранный ключ
+  document.querySelectorAll(".cond select.op").forEach(sel => {
+    const cur = sel.value;
+    sel.innerHTML = OPS.map(k => `<option value="${k}">${esc(t("op_" + k))}</option>`).join("");
+    sel.value = cur;
+  });
+  renderGbBtn();
   $("langbtn").textContent = LANG === "ru" ? "EN" : "RU";
   document.documentElement.lang = LANG;
   localStorage.setItem("lq_lang", LANG);
@@ -179,7 +194,7 @@ function bindFieldDropdown(row){
   if(!globalThis._fldDocBound){
     globalThis._fldDocBound = true;
     document.addEventListener("mousedown", e => {
-      document.querySelectorAll(".fldwrap").forEach(w => {
+      document.querySelectorAll(".fldwrap, .gbwrap").forEach(w => {
         if(!w.contains(e.target)) w.querySelector(".fldlist").classList.remove("open");
       });
     });
@@ -187,7 +202,7 @@ function bindFieldDropdown(row){
 }
 function opSelect(op){
   return `<select class="op" onchange="opChanged(this)">` +
-    OPS.map(o => `<option ${o===op?"selected":""}>${o}</option>`).join("") + `</select>`;
+    OPS.map(k => `<option value="${k}" ${k===op?"selected":""}>${esc(t("op_" + k))}</option>`).join("") + `</select>`;
 }
 function andorBtns(join){
   return `<div class="andor">
@@ -198,7 +213,7 @@ function regexBadge(row){
   const op = row.querySelector(".op").value;
   const old = row.querySelector(".rxb");
   if(old) old.remove();
-  if(!op.includes("regex")) return;
+  if(op !== "regex") return;
   const v = row.querySelector(".val").value;
   const span = document.createElement("span");
   span.className = "rxb";
@@ -208,7 +223,7 @@ function regexBadge(row){
 }
 function opChanged(sel){ regexBadge(sel.closest(".cond")); renderQ(); }
 function condRow(c){
-  c = c || {f:"", op:"содержит", v:"", join:"AND"};
+  c = c || {f:"", op:"contains", v:"", join:"AND"};
   const d = document.createElement("div");
   d.className = "cond";
   d.innerHTML = `${fieldInput(c.f)}${opSelect(c.op)}
@@ -240,8 +255,8 @@ function clearAll(){ $("builder").innerHTML = ""; renderQ(); }
 function loadExample(){
   clearAll();
   const b = $("builder");
-  b.appendChild(condRow({f:"source", op:"равно", v:"rt-tester", join:"AND"}));
-  b.appendChild(condRow({f:"message", op:"содержит", v:"", join:null}));
+  b.appendChild(condRow({f:"source", op:"eq", v:"rt-tester", join:"AND"}));
+  b.appendChild(condRow({f:"message", op:"contains", v:"", join:null}));
   renderQ();
 }
 
@@ -249,16 +264,16 @@ function luceneOp(f, op, v){
   v = (v || "").trim();
   const escq = s => s.replace(/"/g, '\\"');
   switch(op){
-    case "равно":        return v ? `${f}:"${escq(v)}"` : null;
-    case "не равно":     return v ? `NOT ${f}:"${escq(v)}"` : null;
-    case "содержит":     return v ? `${f}:*${escq(v)}*` : null;
-    case "не содержит":  return v ? `NOT ${f}:*${escq(v)}*` : null;
-    case "в списке":     return v ? `${f}:(${v.split(",").map(x=>'"'+escq(x.trim())+'"').join(" OR ")})` : null;
-    case "соответствует regex": return v ? `${f}:/${v}/` : null;
-    case "существует":    return `_exists_:${f}`;
-    case "не существует": return `NOT _exists_:${f}`;
-    case "больше":       return v ? `${f}:>${v}` : null;
-    case "меньше":       return v ? `${f}:<${v}` : null;
+    case "eq":        return v ? `${f}:"${escq(v)}"` : null;
+    case "neq":       return v ? `NOT ${f}:"${escq(v)}"` : null;
+    case "contains":    return v ? `${f}:*${escq(v)}*` : null;
+    case "notcontains": return v ? `NOT ${f}:*${escq(v)}*` : null;
+    case "inlist":     return v ? `${f}:(${v.split(",").map(x=>'"'+escq(x.trim())+'"').join(" OR ")})` : null;
+    case "regex": return v ? `${f}:/${v}/` : null;
+    case "exists":    return `_exists_:${f}`;
+    case "notexists": return `NOT _exists_:${f}`;
+    case "gt":       return v ? `${f}:>${v}` : null;
+    case "lt":       return v ? `${f}:<${v}` : null;
   }
   return null;
 }
@@ -341,6 +356,32 @@ async function runQuery(){
   }finally{
     btn.disabled = false; btn.innerHTML = "▶ " + esc(t("run"));
   }
+}
+
+/* ----------------------------- группировка (несколько полей) ----------------------------- */
+let GB = [];  // выбранные поля группировки
+function renderGbBtn(){
+  const b = $("gbbtn");
+  if(!b) return;
+  b.textContent = GB.length ? GB.join(", ") : "—";
+}
+function toggleGbList(){
+  const list = $("gblist");
+  const open = list.classList.toggle("open");
+  if(open) renderGbList();
+}
+function renderGbList(){
+  const list = $("gblist");
+  list.innerHTML = FIELDS.map(f =>
+    `<div class="it"><label style="display:flex;align-items:center;cursor:pointer">
+       <input type="checkbox" ${GB.includes(f) ? "checked" : ""} onchange="toggleGbField('${esc(f)}',this.checked)"> ${esc(f)}
+     </label></div>`).join("");
+}
+function toggleGbField(f, on){
+  if(on && !GB.includes(f)) GB.push(f);
+  if(!on) GB = GB.filter(x => x !== f);
+  renderGbBtn();
+  renderAgg();
 }
 
 /* ----------------------------- результаты ----------------------------- */
@@ -446,17 +487,19 @@ function toggleCol(f, on){
   renderFieldsPanel();
 }
 function renderAgg(){
-  const gb = $("gb");
   const msgs = LAST?.messages || [];
   $("agg-hint").textContent = t("agg_hint", {n: msgs.length});
-  if(!gb.value){ renderTable(); return; }
+  if(!GB.length){ renderTable(); return; }
   const counts = {};
-  msgs.forEach(m => { const k = msgValue(gb.value, m) || "—"; counts[k] = (counts[k] || 0) + 1; });
+  msgs.forEach(m => {
+    const k = GB.map(f => msgValue(f, m) || "—").join(" | ") || "—";
+    counts[k] = (counts[k] || 0) + 1;
+  });
   const rows = Object.entries(counts).sort((a,b) => b[1]-a[1]).slice(0,100);
-  $("rhead").innerHTML = `<th>${esc(gb.value)}</th><th>count</th>`;
+  $("rhead").innerHTML = GB.map(f => `<th>${esc(f)}</th>`).join("") + `<th>count</th>`;
   $("tbody").innerHTML = rows.length
-    ? rows.map(([k,v]) => `<tr><td class="msg">${esc(k)}</td><td class="mono">${v}</td></tr>`).join("")
-    : '<tr><td class="hint" style="padding:18px">пусто</td></tr>';
+    ? rows.map(([k,v]) => `<tr>${k.split(" | ").map(c => `<td class="msg">${esc(c)}</td>`).join("")}<td class="mono">${v}</td></tr>`).join("")
+    : '<tr><td class="hint" style="padding:18px">—</td></tr>';
 }
 function exportCSV(){
   if(!LAST?.messages?.length){ showErr("Нет данных для экспорта — выполните запрос."); return; }
@@ -490,7 +533,7 @@ async function init(){
   try{
     const f = await api("/api/fields");
     FIELDS.push(...f.fields);
-    $("gb").innerHTML = '<option value="">—</option>' + f.fields.map(x => `<option>${esc(x)}</option>`).join("");
+    $("gbbtn").textContent = "—";
   }catch(e){ /* поля останутся ручным вводом */ }
   applyLang(); // язык + первичная отрисовка (конструктор стартует пустым)
 }
