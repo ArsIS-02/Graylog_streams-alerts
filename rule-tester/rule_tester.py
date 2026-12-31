@@ -1025,7 +1025,7 @@ def cmd_run_e2e(args):
         if not doc:
             continue
         for _ in range(threshold(r["cond"])):
-            G.send_gelf(args.gelf, doc, ctx=gl.ctx)
+            G.send_gelf(args.gelf, doc, ctx=gl.ctx, timeout=60)
         send_times[r["id"]] = G.now_utc()
         sent.append(r)
         log("  отправлено: %s (копий %d)" % (r["title"][:80], threshold(r["cond"])))
