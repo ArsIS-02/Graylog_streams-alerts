@@ -89,7 +89,7 @@
   "key_spec": [
     "tb_case_run"
   ],
-  "matched_at": "2026-12-31T06:03:51.561Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 1,
     "grace_period_ms": 0

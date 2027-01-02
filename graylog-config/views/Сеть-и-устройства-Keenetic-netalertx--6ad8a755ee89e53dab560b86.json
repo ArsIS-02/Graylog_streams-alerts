@@ -118,44 +118,6 @@
       "widgets": [
         {
           "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "source",
-              "message"
-            ],
-            "show_message_row": false,
-            "show_summary": false,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "c27a7f58-20c5-4a7b-881f-cab7fdc9404e",
-          "query": {
-            "query_string": "container_name:netalertx AND message:\"Scan Stats\" AND message:\"New Devices\"",
-            "type": "elasticsearch"
-          },
-          "stream_categories": [],
-          "streams": [
-            "6ad43d3fcc18050c4f1fa113"
-          ],
-          "timerange": {
-            "from": 86400,
-            "type": "relative"
-          },
-          "type": "messages"
-        },
-        {
-          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -370,6 +332,44 @@
             "type": "relative"
           },
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "source",
+              "message"
+            ],
+            "show_message_row": false,
+            "show_summary": false,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "c27a7f58-20c5-4a7b-881f-cab7fdc9404e",
+          "query": {
+            "query_string": "container_name:netalertx AND message:\"Scan Stats\" AND message:\"New Devices\"",
+            "type": "elasticsearch"
+          },
+          "stream_categories": [],
+          "streams": [
+            "6ad43d3fcc18050c4f1fa113"
+          ],
+          "timerange": {
+            "from": 86400,
+            "type": "relative"
+          },
+          "type": "messages"
         },
         {
           "config": {

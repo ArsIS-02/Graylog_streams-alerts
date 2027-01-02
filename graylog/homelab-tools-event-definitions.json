@@ -936,9 +936,6 @@
     "title": "HOMEREPO - Агент вернулся на связь"
   },
   {
-    "title": "HOMEREPO - Агент молчит больше суток",
-    "description": "Сторож HomeRepo: устройство не выходило на связь с панелью дольше суток — агент остановлен, хост выключен или сеть недоступна. Пока устройство молчит, напоминание приходит раз в сутки; возвращение на связь — событие hr_event=agent_recovered в журнале.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1685 Disable or Modify Tools: Disable or Modify Tools (возможная трактовка: мониторинг на хосте отключён).",
-    "priority": 2,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
@@ -961,6 +958,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
+    "description": "Сторож HomeRepo: устройство не выходило на связь с панелью дольше суток — агент остановлен, хост выключен или сеть недоступна. Пока устройство молчит, напоминание приходит раз в сутки; возвращение на связь — событие hr_event=agent_recovered в журнале.\nMITRE ATT&CK. Тактики: Defense Evasion. Техники: T1562.001 Impair Defenses: Disable or Modify Tools (возможная трактовка: мониторинг на хосте отключён).",
     "field_spec": {
       "event": {
         "data_type": "string",
@@ -1017,45 +1015,12 @@
           }
         ]
       },
-      "maintenance_active": {
-        "data_type": "string",
-        "providers": [
-          {
-            "type": "template-v1",
-            "template": "${source.maintenance_active}",
-            "require_values": false,
-            "exclude_empty_fields": true
-          }
-        ]
-      },
-      "maintenance_reason": {
-        "data_type": "string",
-        "providers": [
-          {
-            "type": "template-v1",
-            "template": "${source.maintenance_reason}",
-            "require_values": false,
-            "exclude_empty_fields": true
-          }
-        ]
-      },
-      "maintenance_until": {
-        "data_type": "string",
-        "providers": [
-          {
-            "type": "template-v1",
-            "template": "${source.maintenance_until}",
-            "require_values": false,
-            "exclude_empty_fields": true
-          }
-        ]
-      },
       "mitre_tactic": {
         "data_type": "string",
         "providers": [
           {
             "type": "template-v1",
-            "template": "Defense Impairment",
+            "template": "Defense Evasion",
             "require_values": false,
             "exclude_empty_fields": false
           }
@@ -1066,7 +1031,7 @@
         "providers": [
           {
             "type": "template-v1",
-            "template": "T1685 Disable or Modify Tools",
+            "template": "T1562.001 Disable or Modify Tools",
             "require_values": false,
             "exclude_empty_fields": false
           }
@@ -1077,7 +1042,7 @@
         "providers": [
           {
             "type": "template-v1",
-            "template": "T1685",
+            "template": "T1562.001",
             "require_values": false,
             "exclude_empty_fields": false
           }
@@ -1095,8 +1060,13 @@
       {
         "notification_id": "6af1cf9b61b983feab6b8a3a",
         "notification_parameters": null
+      },
+      {
+        "notification_id": "6aefecd4bb96dbe508883d5e",
+        "notification_parameters": null
       }
     ],
+    "priority": 2,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -1109,7 +1079,8 @@
       "detection",
       "homerepo",
       "medium"
-    ]
+    ],
+    "title": "HOMEREPO - Агент молчит больше суток"
   },
   {
     "alert": true,
@@ -2677,13 +2648,10 @@
     "title": "SANDBOX - Подозрительное поведение файла"
   },
   {
-    "title": "WAZUH - Важный алерт (уровень 9-11)",
-    "description": "Алерт Wazuh с уровнем 9-11 (входы в нерабочее время, изменения учёток и т.п.). В IRIS передаётся через TicketBridge с приоритетом Medium.\nBaseline 13.12.2026: для 80710 исключены события выхода из promiscuous mode (prom=0); вход в режим (prom=256, old_prom=0) по-прежнему детектируется. Для 521 исключены известные stat/readdir-расхождения rootcheck в /var/lib/containers/storage/overlay/: это артефакт overlayfs, а не самостоятельный признак rootkit. Другие пути и алерты Wazuh 9-11 сохранены. Проверка 90 минут: 161 → 0; за 7 дней остаются 248 событий других сигнатур и реальные входы в promiscuous mode.",
-    "priority": 2,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "tool:wazuh AND rule_level:[9 TO 11] AND NOT (rule_id:31151 AND data_id:[400 TO 401] AND (data_url:\"/api/v2/auth/refresh-token\" OR data_url:\"/api/v2/dashboard/reviews/list\" OR data_url:\"/api/v2/notifications/unread-count\" OR data_url:\"/api/v2/users/mentionable?q=\")) AND NOT (rule_id:80710 AND data_audit_prom:0) AND NOT (rule_id:521 AND data_title:/.*\\/var\\/lib\\/containers\\/storage\\/overlay\\/.*/)",
+      "query": "tool:wazuh AND rule_level:[9 TO 11] AND NOT (rule_id:31151 AND data_id:[400 TO 401] AND (data_url:\"/api/v2/auth/refresh-token\" OR data_url:\"/api/v2/dashboard/reviews/list\" OR data_url:\"/api/v2/notifications/unread-count\" OR data_url:\"/api/v2/users/mentionable?q=\"))",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -2724,6 +2692,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
+    "description": "Алерт Wazuh с уровнем 9-11 (входы в нерабочее время, изменения учёток и т.п.). В IRIS передаётся через TicketBridge с приоритетом Medium. Для правила 31151 исключены штатные ответы IRIS 400/401 на четырёх API-точках обновления сессии и фоновых запросов.",
     "field_spec": {
       "event": {
         "data_type": "string",
@@ -2828,6 +2797,7 @@
         "notification_parameters": null
       }
     ],
+    "priority": 2,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -2836,7 +2806,8 @@
         ]
       }
     ],
-    "tags": []
+    "tags": [],
+    "title": "WAZUH - Важный алерт (уровень 9-11)"
   },
   {
     "alert": true,

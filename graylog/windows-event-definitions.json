@@ -1744,17 +1744,10 @@
     "title": "Windows - Автозагрузка через ключ реестра Run"
   },
   {
-    "_scope": "DEFAULT",
-    "id": "6ae6c4a2bb96dbe5087ac552",
-    "title": "Windows - Архивация не из проводника (7z, WinRAR, Compress-Archive)",
-    "description": "Запуск архиватора (7-Zip, WinRAR, zip) не из проводника, либо Compress-Archive и tar -c. Установщики во временных папках и ручной запуск из проводника исключены.\nMITRE ATT&CK. Тактики: Collection. Техники: T1560.001 Archive via Utility.",
-    "updated_at": "2026-12-30T22:13:59.107Z",
-    "matched_at": "2026-12-21T13:23:47.376Z",
-    "priority": 1,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND ((win_image:/.*(7[zZ]|7[zZ][aA]|7[zZ][gG]|[wW][iI][nN][rR][aA][rR]|[rR][aA][rR]|[zZ][iI][pP])[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*explorer[.]exe/ AND NOT win_image:/.*[Tt]emp.*/) OR win_command_line:/.*([Cc]ompress-[Aa]rchive|tar([.]exe)?[ ]+-[a-zA-Z]*c[a-zA-Z]*[ ]).*/) AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe.{0,4}\\/c .*/",
+      "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND ((win_image:/.*(7[zZ]|7[zZ][aA]|7[zZ][gG]|[wW][iI][nN][rR][aA][rR]|[rR][aA][rR]|[zZ][iI][pP])[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*explorer[.]exe/ AND NOT win_image:/.*[Tt]emp.*/) OR win_command_line:/.*([Cc]ompress-[Aa]rchive|tar([.]exe)?[ ]+-[a-zA-Z]*c[a-zA-Z]*[ ]).*/)",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -1773,6 +1766,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
+    "description": "Запуск архиватора (7-Zip, WinRAR, zip) не из проводника, либо Compress-Archive и tar -c. Установщики во временных папках и ручной запуск из проводника исключены.\nMITRE ATT&CK. Тактики: Collection. Техники: T1560.001 Archive via Utility.",
     "field_spec": {
       "event": {
         "data_type": "string",
@@ -1847,6 +1841,7 @@
         "notification_parameters": null
       }
     ],
+    "priority": 1,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -1860,9 +1855,7 @@
       "windows",
       "low"
     ],
-    "scheduler": null,
-    "state": "ENABLED",
-    "tactics_techniques": []
+    "title": "Windows - Архивация не из проводника (7z, WinRAR, Compress-Archive)"
   },
   {
     "alert": true,
@@ -6138,17 +6131,10 @@
     "title": "Windows - Подозрительно длинные DNS-имена (туннель, DGA)"
   },
   {
-    "_scope": "DEFAULT",
-    "id": "6ae6c4a1bb96dbe5087ac4fd",
-    "title": "Windows - Поиск паролей в файлах (findstr, Select-String)",
-    "description": "Рекурсивный поиск слов password, secret, credential, id_rsa и подобных по файлам (findstr /s, Select-String -Recurse). Проверки политики паролей через secedit исключены.\nMITRE ATT&CK. Тактики: Credential Access. Техники: T1552.001 Credentials In Files.",
-    "updated_at": "2026-12-30T22:13:59.225Z",
-    "matched_at": null,
-    "priority": 2,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND win_command_line:/.*(findstr.*[ ]\\/[a-zA-Z]*[sS]|[Rr]ecurse.*[Ss]elect-[Ss]tring).*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*/ AND NOT win_command_line:/.*secedit.*/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe.{0,4}\\/c .*/",
+      "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND win_command_line:/.*(findstr.*[ ]\\/[a-zA-Z]*[sS]|[Rr]ecurse.*[Ss]elect-[Ss]tring).*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*/ AND NOT win_command_line:/.*secedit.*/",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -6167,6 +6153,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
+    "description": "Рекурсивный поиск слов password, secret, credential, id_rsa и подобных по файлам (findstr /s, Select-String -Recurse). Проверки политики паролей через secedit исключены.\nMITRE ATT&CK. Тактики: Credential Access. Техники: T1552.001 Credentials In Files.",
     "field_spec": {
       "event": {
         "data_type": "string",
@@ -6241,6 +6228,7 @@
         "notification_parameters": null
       }
     ],
+    "priority": 2,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -6254,9 +6242,7 @@
       "windows",
       "medium"
     ],
-    "scheduler": null,
-    "state": "ENABLED",
-    "tactics_techniques": []
+    "title": "Windows - Поиск паролей в файлах (findstr, Select-String)"
   },
   {
     "alert": true,
@@ -6487,17 +6473,10 @@
     "title": "Windows - Признаки шифровальщика (расширения и записки)"
   },
   {
-    "_scope": "DEFAULT",
-    "id": "6ae6c4a0bb96dbe5087ac4b4",
-    "title": "Windows - Разведка в домене (nltest, dsquery, AdFind, SharpHound)",
-    "description": "Запущены утилиты разведки в Active Directory (nltest, dsquery, AdFind, SharpHound, ldifde, csvde) или команды Get-AD* и nltest /dclist, /domain_trusts.\nMITRE ATT&CK. Тактики: Discovery. Техники: T1087.002 Domain Account.",
-    "updated_at": "2026-12-30T22:13:59.373Z",
-    "matched_at": "2026-11-17T15:20:27.069Z",
-    "priority": 2,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND (win_image:/.*([nN][lL][tT][eE][sS][tT]|[dD][sS][qQ][uU][eE][rR][yY]|[aA][dD][fF][iI][nN][dD]|[sS][hH][aA][rR][pP][hH][oO][uU][nN][dD]|[bB][lL][oO][oO][dD][hH][oO][uU][nN][dD]|[lL][dD][iI][fF][dD][eE]|[cC][sS][vV][dD][eE]).*/ OR win_command_line:/.*(domain_trusts|dclist|[Gg]et-[Aa][Dd][A-Za-z]+).*/) AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe.{0,4}\\/c .*/",
+      "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND (win_image:/.*([nN][lL][tT][eE][sS][tT]|[dD][sS][qQ][uU][eE][rR][yY]|[aA][dD][fF][iI][nN][dD]|[sS][hH][aA][rR][pP][hH][oO][uU][nN][dD]|[bB][lL][oO][oO][dD][hH][oO][uU][nN][dD]|[lL][dD][iI][fF][dD][eE]|[cC][sS][vV][dD][eE]).*/ OR win_command_line:/.*(domain_trusts|dclist|[Gg]et-[Aa][Dd][A-Za-z]+).*/)",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -6516,6 +6495,7 @@
       "cron_timezone": null,
       "event_limit": 100
     },
+    "description": "Запущены утилиты разведки в Active Directory (nltest, dsquery, AdFind, SharpHound, ldifde, csvde) или команды Get-AD* и nltest /dclist, /domain_trusts.\nMITRE ATT&CK. Тактики: Discovery. Техники: T1087.002 Domain Account.",
     "field_spec": {
       "event": {
         "data_type": "string",
@@ -6590,6 +6570,7 @@
         "notification_parameters": null
       }
     ],
+    "priority": 2,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -6603,9 +6584,7 @@
       "windows",
       "medium"
     ],
-    "scheduler": null,
-    "state": "ENABLED",
-    "tactics_techniques": []
+    "title": "Windows - Разведка в домене (nltest, dsquery, AdFind, SharpHound)"
   },
   {
     "alert": true,

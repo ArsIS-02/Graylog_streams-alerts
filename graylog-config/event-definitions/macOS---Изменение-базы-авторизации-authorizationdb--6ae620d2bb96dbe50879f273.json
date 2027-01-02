@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "name:es_process_events AND columns_cmdline:/.*authorizationdb[ ]+write.*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
+    "query": "name:es_process_events AND columns_cmdline:/.*authorizationdb[ \\t]+write.*/ AND NOT columns_cmdline:/.*Documents\\/kimi\\/tasks.*/ AND NOT columns_cmdline:/.*sshpw\\.exp.*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -106,7 +106,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-31T05:33:38.795Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 300000
@@ -139,5 +139,5 @@
     "high"
   ],
   "title": "macOS - Изменение базы авторизации (authorizationdb)",
-  "updated_at": "2026-12-30T22:00:45.287Z"
+  "updated_at": "2026-12-06T08:01:44.479Z"
 }

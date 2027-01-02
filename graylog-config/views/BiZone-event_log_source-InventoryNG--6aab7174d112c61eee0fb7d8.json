@@ -53,6 +53,41 @@
       "widgets": [
         {
           "config": {
+            "decorators": [],
+            "fields": [
+              "timestamp",
+              "Action",
+              "SystemHostname",
+              "source",
+              "rule_name",
+              "inventory_task_name",
+              "EventID",
+              "event_log_source"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "2afabf82-33d5-4735-aa04-715378037ccd",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
+        },
+        {
+          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -110,41 +145,6 @@
           "streams": [],
           "timerange": null,
           "type": "aggregation"
-        },
-        {
-          "config": {
-            "decorators": [],
-            "fields": [
-              "timestamp",
-              "Action",
-              "SystemHostname",
-              "source",
-              "rule_name",
-              "inventory_task_name",
-              "EventID",
-              "event_log_source"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "2afabf82-33d5-4735-aa04-715378037ccd",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": null,
-          "type": "messages"
         }
       ]
     }

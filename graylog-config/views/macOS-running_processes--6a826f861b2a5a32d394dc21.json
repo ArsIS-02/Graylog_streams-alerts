@@ -55,38 +55,6 @@
       "widgets": [
         {
           "config": {
-            "decorators": [],
-            "fields": [
-              "calendarTime",
-              "source",
-              "log_file_path",
-              "columns_command",
-              "columns_uid"
-            ],
-            "show_message_row": true,
-            "show_summary": true,
-            "sort": [
-              {
-                "direction": "Descending",
-                "field": "timestamp",
-                "type": "pivot"
-              }
-            ],
-            "units": {}
-          },
-          "context": null,
-          "description": null,
-          "filter": null,
-          "filters": [],
-          "id": "e4ec2d9f-5a6a-4561-a56d-dfc26530916a",
-          "query": null,
-          "stream_categories": [],
-          "streams": [],
-          "timerange": null,
-          "type": "messages"
-        },
-        {
-          "config": {
             "column_limit": null,
             "column_pivots": [],
             "event_annotation": false,
@@ -144,6 +112,38 @@
           "streams": [],
           "timerange": null,
           "type": "aggregation"
+        },
+        {
+          "config": {
+            "decorators": [],
+            "fields": [
+              "calendarTime",
+              "source",
+              "log_file_path",
+              "columns_command",
+              "columns_uid"
+            ],
+            "show_message_row": true,
+            "show_summary": true,
+            "sort": [
+              {
+                "direction": "Descending",
+                "field": "timestamp",
+                "type": "pivot"
+              }
+            ],
+            "units": {}
+          },
+          "context": null,
+          "description": null,
+          "filter": null,
+          "filters": [],
+          "id": "e4ec2d9f-5a6a-4561-a56d-dfc26530916a",
+          "query": null,
+          "stream_categories": [],
+          "streams": [],
+          "timerange": null,
+          "type": "messages"
         }
       ]
     }

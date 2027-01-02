@@ -107,7 +107,7 @@
     "host",
     "mac"
   ],
-  "matched_at": "2026-12-31T05:33:37.580Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 3,
     "grace_period_ms": 604800000

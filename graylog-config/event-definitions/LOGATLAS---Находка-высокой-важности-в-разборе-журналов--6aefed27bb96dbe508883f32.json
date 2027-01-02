@@ -118,7 +118,7 @@
     "host",
     "rule"
   ],
-  "matched_at": "2026-12-31T05:33:38.705Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 0

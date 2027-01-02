@@ -244,7 +244,6 @@ bash rule-tester/deploy/install.sh        # первый запуск созда
 | 41 | [Подавление шума HostDeck: учётка automation и доводка правил](docs/41-noise-tuning-hostdeck-automation.md) | Сервисная учётка для автоматики HostDeck, исключения шума и точность правил |
 | 42 | [Ошибки индексирования event_code (Wazuh audit)](docs/42-event-code-index-failures.md) | Текстовые значения Linux-audit (SYSCALL, USER_START) в поле event_code типа long; guard-пайплайн на все 16 потоков default index set |
 | 44 | [Штормовые правила: пороги по измеренной базе](docs/44-storm-thresholds-by-baseline.md) | Одно правило 30k шумело на ночном окне (164k/5 мин), а шторм W11 13.12 (6.2k/5 мин) был ниже серверного фона; три класса источников — тяжёлые 300k, средние 15k, тихие 5k — с обоснованием порогов замером |
-| 45 | [Панель исключений детектов](docs/45-exclusions-panel.md) | Именованные whitelist-факторы `поле:шаблон`, гасящие срабатывания: суффикс `AND NOT (...)` в запросе детекта через Graylog API, идемпотентная замена и откат; контейнер podman за Caddy, журнал исключений в JSON |
 
 ### Дашборды
 

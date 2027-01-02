@@ -11,7 +11,7 @@
     "execute_every_ms": 300000,
     "filters": [],
     "group_by": [],
-    "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND win_command_line:/.*(findstr.*[ ]\\/[a-zA-Z]*[sS]|[Rr]ecurse.*[Ss]elect-[Ss]tring).*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*/ AND NOT win_command_line:/.*secedit.*/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe.{0,4}\\/c .*/",
+    "query": "win_channel:\"Microsoft-Windows-Sysmon/Operational\" AND win_event_id:1 AND win_command_line:/.*(findstr.*[ ]\\/[a-zA-Z]*[sS]|[Rr]ecurse.*[Ss]elect-[Ss]tring).*([pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI][kK][eE][yY]|[iI][dD]_[rR][sS][aA]|[kK][dD][bB][xX]).*/ AND NOT win_command_line:/.*secedit.*/ AND NOT winlogbeat_winlog_event_data_ParentImage:/.*OpenSSH.sshd[.]exe/ AND NOT winlogbeat_winlog_event_data_ParentCommandLine:/.*cmd[.]exe\" \\/c .*/",
     "query_parameters": [],
     "search_within_ms": 300000,
     "series": [],
@@ -84,7 +84,7 @@
   "key_spec": [
     "host"
   ],
-  "matched_at": "2026-12-31T06:03:38.647Z",
+  "matched_at": null,
   "notification_settings": {
     "backlog_size": 5,
     "grace_period_ms": 3600000
@@ -117,5 +117,5 @@
     "medium"
   ],
   "title": "Windows - Поиск паролей в файлах (findstr, Select-String)",
-  "updated_at": "2026-12-30T22:13:59.225Z"
+  "updated_at": "2026-12-06T08:30:43.372Z"
 }
