@@ -64,7 +64,7 @@ async function exportCatalog(opts = {}) {
       if (!e) return null;
       if (['>', '>=', '<', '<=', '=='].includes(e.expr) && e.right && e.right.expr === 'number') {
         const out = {op: e.expr, value: e.right.value};
-        if (nested && e.left && e.left.expr === 'number-ref') out.ref = e.left.ref || 'count-';
+        if (e.left && e.left.expr === 'number-ref') out.ref = e.left.ref || 'count-';
         return out;
       }
       if (['&&', '||'].includes(e.expr)) {

@@ -40,7 +40,9 @@ MANUAL = HERE / "samples" / "manual.json"            # в репозитории
 VOL_MANUAL = DATA / "samples" / "manual.json"        # правки из интерфейса (том контейнера)
 HARVESTED = DATA / "samples" / "harvested.json"
 REPORTS = DATA / "reports"
-NUMERIC_DEFAULT = {"win_event_id"}
+# Поля, которые в индексах Graylog имеют числовой тип: строковое значение образца
+# вызовет mapper_parsing_exception и документ будет отвергнут при индексации.
+NUMERIC_DEFAULT = {"win_event_id", "zabbix_nseverity"}
 PLACEHOLDER = re.compile(r"<[^<>]*[А-Яа-яЁё][^<>]*>")
 # Пробел после '<' отсекает shell-перенаправления вроде '< /dev/null >'.
 ANY_PLACEHOLDER = re.compile(r"<[^\s<>][^<>]*>")
@@ -319,10 +321,22 @@ def prepare_doc(sample, run, numeric):
     numeric = set(numeric) | set(sample.get("numeric", []))
     d = {}
     for k, v in sample["doc"].items():
-        if k in numeric and isinstance(v, str) and re.fullmatch(r"-?\d+", v):
-            v = int(v)
+        if k in numeric:
+            if isinstance(v, str) and re.fullmatch(r"-?\d+", v):
+                v = int(v)
+            elif not isinstance(v, (int, float)):
+                # строка в числовом поле индекса (например, заглушка «rt-group»)
+                # вызовет mapper_parsing_exception и документ будет отвергнут.
+                v = 1
         d[k] = v
     d.setdefault("source", "rt-tester")
+    # Единый маркер теста во всех образцах: event definitions Graylog не копируют
+    # rt_run в событие, поэтому без явного source/host=rt-tester IRIS не может
+    # отличить тестовый алерт от боевого. Запросы детектов по host: не фильтруют
+    # (проверено по всем 284 определениям), маршрутизацию ловит stream_fix.
+    d["source"] = "rt-tester"
+    d["host"] = "rt-tester"
+    d.setdefault("event", "rule-tester sample")
     d["rt_run"] = run
     d["rt_sample"] = sample["id"]
     return d
@@ -932,7 +946,9 @@ def cmd_fp_check(args):
 def diagnose(gl, run, sample, sids):
     """Сравнивает отправленные поля с проиндексированными: пайплайн мог изменить или убрать поле."""
     try:
-        _, msgs = gl.search_messages("rt_sample:%s" % sample["id"], sids, minutes=10, limit=1)
+        # rt_sample уникален только внутри одного прогона: без фильтра по rt_run
+        # можно сравнить документ чужого прогона и получить ложное «изменено пайплайном».
+        _, msgs = gl.search_messages("rt_run:%s AND rt_sample:%s" % (run, sample["id"]), sids, minutes=30, limit=1)
     except G.ApiError:
         return ""
     if not msgs:
@@ -949,12 +965,19 @@ def diagnose(gl, run, sample, sids):
     return (" | расхождения полей: " + ", ".join(diffs[:5])) if diffs else " | поля в индексе совпадают с отправленными — запрос не находит образец"
 
 
-def stream_fix(rules_, doc):
+def stream_fix(rules_, doc, allowed_inputs=None):
     unmet = []
     for sr in rules_:
         f, t, v, inv = sr.get("field"), sr.get("type"), sr.get("value", ""), sr.get("inverted")
         have = doc.get(f)
         if t == 7:
+            continue
+        if f == "gl2_source_input":
+            # Служебное поле Graylog: клиент не может его подделать в GELF-сообщении.
+            # Поток принимает сообщения только со своего входа — образец e2e туда не попадёт.
+            if allowed_inputs and not inv and str(v) in allowed_inputs:
+                continue
+            unmet.append("поток привязан к боевому входу %s — e2e невозможен, проверять через run-queries" % v)
             continue
         if t == 5:
             ok = have is not None
@@ -995,6 +1018,15 @@ def cmd_run_e2e(args):
             pos.setdefault(s["rule"], s)
     run, num = run_id(), numeric_fields(args)
     stream_cache, plan, t0 = {}, [], G.now_utc()
+    test_inputs = set()
+    try:
+        from urllib.parse import urlparse
+        gelf_port = str(urlparse(args.gelf).port or "")
+        for inp in gl.get("/system/inputs").get("inputs", []):
+            if str(inp.get("attributes", {}).get("port", "")) == gelf_port:
+                test_inputs.add(inp.get("id"))
+    except Exception:
+        pass
     log("Запуск %s: правил %d. Сообщения пойдут в боевые потоки, сработают настоящие алерты." % (run, len(rules)))
     for r in rules:
         s = pos.get(r["title"])
@@ -1006,7 +1038,7 @@ def cmd_run_e2e(args):
         for sid_ in r["stream_ids"]:
             if sid_ not in stream_cache:
                 stream_cache[sid_] = gl.stream_rules(sid_)
-            unmet += stream_fix(stream_cache[sid_], doc)
+            unmet += stream_fix(stream_cache[sid_], doc, allowed_inputs=test_inputs)
         if unmet:
             plan.append((r, None, "поток не примет сообщение: " + "; ".join(unmet[:2])))
             continue
@@ -1016,7 +1048,7 @@ def cmd_run_e2e(args):
         if not doc:
             continue
         for _ in range(threshold(r["cond"])):
-            G.send_gelf(args.gelf, doc, ctx=gl.ctx)
+            G.send_gelf(args.gelf, doc, ctx=gl.ctx, timeout=60)
         send_times[r["id"]] = G.now_utc()
         sent.append(r)
         log("  отправлено: %s (копий %d)" % (r["title"][:80], threshold(r["cond"])))

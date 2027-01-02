@@ -81,7 +81,11 @@ def correlation(d):
             op = {'>=': '≥', '>': '>', '<': '<', '<=': '≤', '=': '='}.get(c['op'], c['op'])
             v = c['value']
             v = int(v) if isinstance(v, (int, float)) and float(v).is_integer() else v
-            s = f'число событий {op} {v} за {fmt_min(d["window_min"])}'
+            ref = c.get('ref') or 'count-'
+            if ref.startswith('card-'):
+                s = f'разных значений {ref[5:]} {op} {v} за {fmt_min(d["window_min"])}'
+            else:
+                s = f'число событий {op} {v} за {fmt_min(d["window_min"])}'
         if gb: s += f', группировка по {gb}'
         parts.append(s)
     elif d.get('aggregated'):

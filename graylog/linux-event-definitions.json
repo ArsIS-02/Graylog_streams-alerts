@@ -316,10 +316,13 @@
     "title": "AUDIT - Изменение файлов учётных записей"
   },
   {
+    "title": "AUDIT - Работа с модулями ядра",
+    "description": "Успешный вызов init_module/finit_module/delete_module от insmod/modprobe/rmmod в интерактивной пользовательской сессии. SELinux AVC, записи PATH и фоновые события без auid не считаются этим детектом; общая загрузка модулей также контролируется правилом LNX - Загрузка модуля ядра.\nMITRE ATT&CK. Тактики: Persistence, Privilege Escalation. Техника: T1547.006 Kernel Modules and Extensions.\nИсправлено 13.12.2026 после ложных срабатываний на AVC rlimitinh процесса modprobe.",
+    "priority": 3,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "audit AND (insmod OR modprobe OR rmmod) AND NOT (source:wazuh-homelab AND message:modprobe AND (auid:4294967295 OR message:\"auid=4294967295\"))",
+      "query": "audit_type:SYSCALL AND key:(kernel_modules OR kernel_modules_config) AND comm:(insmod OR modprobe OR rmmod) AND success:yes AND NOT auid:4294967295 AND NOT log_type:macos_osquery",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -338,7 +341,6 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "Запущены insmod/modprobe/rmmod или изменён /etc/modprobe.d — загрузка или выгрузка модулей ядра (rootkit-активность). Команда — в тексте события.\nMITRE ATT&CK. Тактика: Persistence / Defense Evasion. Техника: T1547.006 Boot or Logon Autostart Execution: Kernel Modules and Extensions.",
     "field_spec": {
       "event": {
         "data_type": "string",
@@ -367,7 +369,6 @@
         "notification_parameters": null
       }
     ],
-    "priority": 3,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -376,8 +377,7 @@
         ]
       }
     ],
-    "tags": [],
-    "title": "AUDIT - Работа с модулями ядра"
+    "tags": []
   },
   {
     "alert": true,
@@ -1398,6 +1398,130 @@
     ],
     "tags": [],
     "title": "LNX - Добавление/удаление пользователя"
+  },
+  {
+    "title": "LNX - Доступ к файлам паролей и application credentials (командная строка)",
+    "description": "EXECVE с командами чтения, копирования или архивации /etc/shadow, /etc/gshadow и файлов application credentials (.git-credentials, .netrc, .pgpass, AWS, GitHub CLI, Docker). Учитываются прямые запуски и sudo. Это детект командной строки, а не полноценный файловый read-watch: чтение другими программами и API без EXECVE не видно. Уведомления включены 13.12.2026 по штатным каналам Linux-детектов.\nMITRE ATT&CK. Тактика: Credential Access. Техники: T1003.008 /etc/passwd and /etc/shadow; T1697 Steal Application Specific Passwords.",
+    "priority": 2,
+    "alert": true,
+    "config": {
+      "type": "aggregation-v1",
+      "query": "audit_type:EXECVE AND (a0:/(.*\\/)?(cat|less|more|head|tail|cp|scp|rsync|base64|tar|zip|7z|unshadow)/ OR (a0:sudo AND message:(cat OR less OR more OR head OR tail OR cp OR scp OR rsync OR base64 OR tar OR zip OR 7z OR unshadow))) AND message:(\"/etc/shadow\" OR \"/etc/gshadow\" OR \".git-credentials\" OR \".netrc\" OR \".pgpass\" OR \".aws/credentials\" OR \".config/gh/hosts.yml\" OR \".docker/config.json\") AND NOT auid:4294967295",
+      "query_parameters": [],
+      "filters": [],
+      "streams": [
+        "6aafbd5619d17c02a62559a4"
+      ],
+      "stream_categories": [],
+      "group_by": [],
+      "series": [],
+      "conditions": {
+        "expression": null
+      },
+      "search_within_ms": 300000,
+      "execute_every_ms": 300000,
+      "use_cron_scheduling": false,
+      "cron_expression": null,
+      "cron_timezone": null,
+      "event_limit": 100
+    },
+    "field_spec": {
+      "audit_user": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.auid_decoded}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "command": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.a0}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "host": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.source}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_tactic": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "Credential Access",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_technique": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1003.008 /etc/passwd and /etc/shadow",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_techniques": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1003.008, T1697",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      }
+    },
+    "key_spec": [
+      "host"
+    ],
+    "notification_settings": {
+      "grace_period_ms": 0,
+      "backlog_size": 5
+    },
+    "notifications": [
+      {
+        "notification_id": "6af1cf9b61b983feab6b8a3a",
+        "notification_parameters": null
+      },
+      {
+        "notification_id": "6ace4abfa68bf21dfabba04d",
+        "notification_parameters": null
+      }
+    ],
+    "storage": [
+      {
+        "type": "persist-to-streams-v1",
+        "streams": [
+          "000000000000000000000002"
+        ]
+      }
+    ],
+    "tags": [
+      "detection",
+      "linux"
+    ]
   },
   {
     "alert": true,
@@ -2712,10 +2836,13 @@
     "title": "LNX - Изменение sshd_config"
   },
   {
+    "title": "LNX - Изменение прав доступа (chmod)",
+    "description": "Опасное ослабление прав через chmod/fchmod/fchmodat: в новом режиме установлен бит записи для others (world-writable). Обычные chmod 0600/0640/0644/0700/0750/0755 и другие режимы без записи для others не создают оповещение. Setuid/setgid детектируются отдельными правилами «LNX - Установка setuid или setgid» и «LNX - Установка бита setuid или setgid (chmod u+s)».\nMITRE ATT&CK. Тактика: Defense Impairment. Техника: T1222.002 Linux and Mac Permissions.\nИсправлено 13.12.2026 по baseline: вместо любого успешного chmod анализируются младшие биты режима для syscall 52/53/90/91/268. Проверка истории: 255 → 0 совпадений за 30 дней.",
+    "priority": 2,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "audit_type:SYSCALL AND comm:chmod AND success:yes AND -uid:\"1001\"",
+      "query": "audit_type:SYSCALL AND comm:chmod AND success:yes AND key:perm_modification AND ((syscall:(53 OR 268) AND a2:/.*[2367abef]/) OR (syscall:(52 OR 90 OR 91) AND a1:/.*[2367abef]/)) AND NOT auid:4294967295 AND NOT log_type:macos_osquery",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -2752,7 +2879,6 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "Изменение прав доступа через chmod (кроме uid 1001). В исходных сообщениях: режим, файл и пользователь.\nMITRE ATT&CK. Тактики: Defense Impairment. Техники: T1222.002 Linux and Mac Permissions.",
     "field_spec": {
       "host": {
         "data_type": "string",
@@ -2816,7 +2942,6 @@
         "notification_parameters": null
       }
     ],
-    "priority": 2,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -2825,8 +2950,7 @@
         ]
       }
     ],
-    "tags": [],
-    "title": "LNX - Изменение прав доступа (chmod)"
+    "tags": []
   },
   {
     "alert": true,
@@ -3090,10 +3214,13 @@
     "title": "LNX - Изменение сетевых настроек и /etc/hosts"
   },
   {
+    "title": "LNX - Исполнение из памяти (memfd_create)",
+    "description": "Создан анонимный файл в памяти (memfd_create). Так работают fileless-загрузчики; легитимно — некоторые AppImage.\nMITRE ATT&CK. Тактики: Stealth. Техники: T1620 Reflective Code Loading.\nИсправлено 13.12.2026: правило анализирует интерактивные пользовательские сессии; системные GUI-процессы с auid=4294967295 исключены.",
+    "priority": 2,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "key:anon_file_create AND audit_type:SYSCALL AND NOT exe:(\"/usr/bin/python3.11\" OR \"/usr/lib/systemd/systemd\" OR \"/usr/bin/pipewire\" OR \"/usr/bin/dbus-broker-launch\" OR \"/usr/bin/dbus-broker\" OR \"/usr/bin/gjs-console\" OR \"/usr/bin/wireplumber\" OR \"/usr/bin/gnome-shell\" OR \"/usr/lib64/chromium-browser/chromium-browser\" OR \"/opt/yandex/browser/yandex_browser\" OR \"/usr/libexec/gsd-media-keys\" OR \"/usr/libexec/gnome-session-check-accelerated-gl-helper\") AND NOT outline",
+      "query": "key:anon_file_create AND audit_type:SYSCALL AND NOT exe:(\"/usr/bin/python3.11\" OR \"/usr/lib/systemd/systemd\" OR \"/usr/bin/pipewire\" OR \"/usr/bin/dbus-broker-launch\" OR \"/usr/bin/dbus-broker\" OR \"/usr/bin/gjs-console\" OR \"/usr/bin/wireplumber\" OR \"/usr/bin/gnome-shell\" OR \"/usr/lib64/chromium-browser/chromium-browser\" OR \"/opt/yandex/browser/yandex_browser\" OR \"/usr/libexec/gsd-media-keys\" OR \"/usr/libexec/gnome-session-check-accelerated-gl-helper\") AND NOT outline AND NOT auid:4294967295",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -3112,7 +3239,6 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "Создан анонимный файл в памяти (memfd_create). Так работают fileless-загрузчики; легитимно — некоторые AppImage.\nMITRE ATT&CK. Тактики: Stealth. Техники: T1620 Reflective Code Loading.",
     "field_spec": {
       "audit_key": {
         "data_type": "string",
@@ -3220,7 +3346,6 @@
         "notification_parameters": null
       }
     ],
-    "priority": 2,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -3233,14 +3358,20 @@
       "detection",
       "linux",
       "medium"
-    ],
-    "title": "LNX - Исполнение из памяти (memfd_create)"
+    ]
   },
   {
+    "_scope": "DEFAULT",
+    "id": "6ad2f614f79a5f5fc59ed46e",
+    "title": "LNX - Использование sudo",
+    "description": "Выполнение команды через sudo (кроме uid 1001). Команда собирается из аргументов a0 a1 a2 a3 в исходных сообщениях.\nMITRE ATT&CK. Тактики: Privilege Escalation. Техники: T1548.003 Sudo and Sudo Caching.\n2026-12-12: исключён homerepo-ansible (sudo из ansible-прогонов HomeRepo), пары хост:uid.",
+    "updated_at": "2026-12-30T22:00:42.968Z",
+    "matched_at": null,
+    "priority": 1,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "audit_type:EXECVE AND a0:\"sudo\" AND NOT uid:\"1001\" AND NOT a2=\"/usr/local/libexec/zaslon/agent\"",
+      "query": "audit_type:EXECVE AND a0:\"sudo\" AND NOT uid:\"1001\" AND NOT a2:\"/usr/local/libexec/zaslon/agent\" AND NOT ((source:homelab AND uid:1002) OR (source:redosrp16 AND uid:1003) OR (source:server AND uid:1003) OR (source:redos-raspi AND uid:1003) OR (source:redos-server AND uid:1004) OR (source:homeserver AND uid:1005) OR (source:wazuh AND uid:1005) OR (source:wazuh-homelab AND uid:1005))",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -3277,7 +3408,6 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "Выполнение команды через sudo (кроме uid 1001). Команда собирается из аргументов a0 a1 a2 a3 в исходных сообщениях.\nMITRE ATT&CK. Тактики: Privilege Escalation. Техники: T1548.003 Sudo and Sudo Caching.",
     "field_spec": {
       "host": {
         "data_type": "string",
@@ -3341,7 +3471,6 @@
         "notification_parameters": null
       }
     ],
-    "priority": 1,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -3351,7 +3480,9 @@
       }
     ],
     "tags": [],
-    "title": "LNX - Использование sudo"
+    "scheduler": null,
+    "state": "ENABLED",
+    "tactics_techniques": []
   },
   {
     "alert": true,
@@ -4034,6 +4165,122 @@
     "title": "LNX - Обратная оболочка (python, perl, nc, socat, mkfifo)"
   },
   {
+    "title": "LNX - Обход политики SELinux (отключение, permissive, смена политики)",
+    "description": "Детект обхода/ослабления SELinux и аудита: команды setenforce 0 / auditctl -e 0 / semanage permissive / SELINUX=disabled (PROCTITLE); смена режима enforcing (MAC_STATUS); загрузка политики (MAC_POLICY_LOAD, искл. штатный dbus-broker); отказы в permissive-режиме (permissive=1) — признак выключенного enforcing; процессы в unconfined_t; внутренние ошибки SELinux (SELINUX_ERR, напр. запрещённые bounded-переходы). MITRE ATT&CK: Defense Impairment / Disable or Modify Tools (T1685, T1685.001).",
+    "priority": 3,
+    "alert": true,
+    "config": {
+      "type": "aggregation-v1",
+      "query": "((audit_type:PROCTITLE AND proctitle:/.*(setenforce[ ]+0|auditctl[ ]+-e[ ]+0|semanage[ ]+permissive|SELINUX=(disabled|permissive)).*/) OR audit_type:MAC_STATUS OR audit_type:USER_MAC_STATUS OR audit_type:MAC_POLICY_LOAD OR audit_type:USER_MAC_POLICY_LOAD OR audit_type:SELINUX_ERR OR (audit_type:AVC AND permissive:1) OR (audit_type:AVC AND scontext:unconfined_t)) AND NOT exe:\"/usr/bin/dbus-broker\"",
+      "query_parameters": [],
+      "filters": [],
+      "streams": [
+        "6aafbd5619d17c02a62559a4"
+      ],
+      "stream_categories": [],
+      "group_by": [],
+      "series": [],
+      "conditions": {
+        "expression": null
+      },
+      "search_within_ms": 300000,
+      "execute_every_ms": 300000,
+      "use_cron_scheduling": false,
+      "cron_expression": null,
+      "cron_timezone": null,
+      "event_limit": 100
+    },
+    "field_spec": {
+      "event": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.message}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "host": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.source}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_tactic": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "Defense Impairment",
+            "require_values": false,
+            "exclude_empty_fields": false
+          }
+        ]
+      },
+      "mitre_technique": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1685 Disable or Modify Tools",
+            "require_values": false,
+            "exclude_empty_fields": false
+          }
+        ]
+      },
+      "mitre_techniques": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1685",
+            "require_values": false,
+            "exclude_empty_fields": false
+          }
+        ]
+      }
+    },
+    "key_spec": [
+      "host"
+    ],
+    "notification_settings": {
+      "grace_period_ms": 3600000,
+      "backlog_size": 5
+    },
+    "notifications": [
+      {
+        "notification_id": "6af1cf9b61b983feab6b8a3a",
+        "notification_parameters": null
+      },
+      {
+        "notification_id": "6ace4abfa68bf21dfabba04d",
+        "notification_parameters": null
+      }
+    ],
+    "storage": [
+      {
+        "type": "persist-to-streams-v1",
+        "streams": [
+          "000000000000000000000002"
+        ]
+      }
+    ],
+    "tags": [
+      "detection",
+      "high",
+      "linux",
+      "selinux",
+      "defense-evasion"
+    ]
+  },
+  {
     "alert": true,
     "config": {
       "type": "aggregation-v1",
@@ -4146,6 +4393,130 @@
       "high"
     ],
     "title": "LNX - Опасный запуск контейнера (--privileged, -v /:/, docker.sock)"
+  },
+  {
+    "title": "LNX - Ослабление SOC и автономной защиты",
+    "description": "Остановка, отключение, маскировка или удаление компонентов Graylog, OpenSearch, MongoDB, Wazuh, osquery и filebeat через systemctl или podman, включая запуск через sudo. Обычные status и restart не детектируются. Правило дополняет существующий детект остановки auditd/rsyslog. Уведомления включены 13.12.2026 по штатным каналам Linux-детектов.\nMITRE ATT&CK. Тактика: Defense Impairment. Техника: T1685 Disable or Modify Tools.",
+    "priority": 2,
+    "alert": true,
+    "config": {
+      "type": "aggregation-v1",
+      "query": "audit_type:EXECVE AND ((a0:/(.*\\/)?systemctl/ AND a1:(stop OR disable OR mask)) OR (a0:sudo AND message:systemctl AND message:(stop OR disable OR mask)) OR (a0:/(.*\\/)?podman/ AND a1:(stop OR kill OR rm)) OR (a0:sudo AND message:podman AND message:(stop OR kill OR rm))) AND message:(graylog OR opensearch OR mongod OR mongodb OR wazuh OR osquery OR filebeat) AND NOT auid:4294967295",
+      "query_parameters": [],
+      "filters": [],
+      "streams": [
+        "6aafbd5619d17c02a62559a4"
+      ],
+      "stream_categories": [],
+      "group_by": [],
+      "series": [],
+      "conditions": {
+        "expression": null
+      },
+      "search_within_ms": 300000,
+      "execute_every_ms": 300000,
+      "use_cron_scheduling": false,
+      "cron_expression": null,
+      "cron_timezone": null,
+      "event_limit": 100
+    },
+    "field_spec": {
+      "audit_user": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.auid_decoded}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "command": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.a0}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "host": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.source}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_tactic": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "Defense Impairment",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_technique": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1685 Disable or Modify Tools",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_techniques": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1685",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      }
+    },
+    "key_spec": [
+      "host"
+    ],
+    "notification_settings": {
+      "grace_period_ms": 0,
+      "backlog_size": 5
+    },
+    "notifications": [
+      {
+        "notification_id": "6af1cf9b61b983feab6b8a3a",
+        "notification_parameters": null
+      },
+      {
+        "notification_id": "6ace4abfa68bf21dfabba04d",
+        "notification_parameters": null
+      }
+    ],
+    "storage": [
+      {
+        "type": "persist-to-streams-v1",
+        "streams": [
+          "000000000000000000000002"
+        ]
+      }
+    ],
+    "tags": [
+      "detection",
+      "linux"
+    ]
   },
   {
     "alert": true,
@@ -4379,10 +4750,13 @@
     "title": "LNX - Остановка службы (systemctl stop)"
   },
   {
+    "title": "LNX - Отказ SELinux (AVC)",
+    "description": "SELinux-отказ в режиме enforcing. Оповещения сохранены для новых и нехарактерных сигнатур. По baseline 13.12.2026 исключены штатные переходы доменов (rlimitinh/noatsecure/siginh/nnp_transition/nosuid_transition), известные отказы php-fpm/httpd, Zabbix, NetworkManager Dispatcher, SNMP при обнаружении podman/veth и шесть подтверждённых контейнерных сигнатур. Отказы permissive и попытки обхода политики контролируются отдельным правилом «LNX - Обход политики SELinux». Проверка истории: 843 → 0 совпадений за 7 дней; это отфильтрованные отказы легитимных сервисов, а не отключение AVC-мониторинга.",
+    "priority": 1,
     "alert": true,
     "config": {
       "type": "aggregation-v1",
-      "query": "audit_type:AVC AND NOT comm:ftdc AND NOT comm:\"flb-pipeline\" AND NOT comm:portainer",
+      "query": "audit_type:AVC AND permissive:0 AND NOT comm:ftdc AND NOT comm:\"flb-pipeline\" AND NOT comm:portainer AND NOT comm:modprobe AND NOT comm:kworker* AND NOT message:(rlimitinh OR noatsecure OR siginh OR nnp_transition OR nosuid_transition) AND NOT (message:net_admin AND comm:(systemd-tmpfile OR \"f2b/f.sshd\" OR systemd-user-ru)) AND NOT (comm:snmpd AND message:module_request AND message:(podman0 OR veth0)) AND NOT (source:homeserver AND comm:php-fpm83 AND message:app.conf) AND NOT (source:wazuh AND comm:agent AND message:podman.sock) AND NOT (source:redos-server AND comm:chown AND message:fifo_file) AND NOT (source:redos-server AND comm:head AND message:rabbitmq.conf) AND NOT (source:redos-server AND comm:cat AND message:probe) AND NOT (scontext:\"system_u:system_r:httpd_t:s0\" AND tcontext:\"system_u:system_r:httpd_t:s0\" AND message:net_admin) AND NOT (scontext:\"system_u:system_r:zabbix_agent_t:s0\" AND (tcontext:\"system_u:object_r:devlog_t:s0\" OR tcontext:\"system_u:object_r:rpm_exec_t:s0\")) AND NOT scontext:/system_u:system_r:NetworkManager_dispatcher.*/ AND NOT (comm:(php-fpm OR php-fpm83) AND tcontext:\"system_u:object_r:var_log_t:s0\") AND NOT (comm:rsyslogd AND message:name_bind AND message:\"src=1514\")",
       "query_parameters": [],
       "filters": [],
       "streams": [
@@ -4401,7 +4775,6 @@
       "cron_timezone": null,
       "event_limit": 100
     },
-    "description": "SELinux запретил действие процессу. Может указывать на попытку обхода политики или на ошибку настройки.",
     "field_spec": {
       "audit_key": {
         "data_type": "string",
@@ -4487,7 +4860,6 @@
         "notification_parameters": null
       }
     ],
-    "priority": 1,
     "storage": [
       {
         "type": "persist-to-streams-v1",
@@ -4500,8 +4872,7 @@
       "detection",
       "linux",
       "low"
-    ],
-    "title": "LNX - Отказ SELinux (AVC)"
+    ]
   },
   {
     "alert": true,
@@ -5265,6 +5636,130 @@
     "title": "LNX - Подбор пароля и успешный вход по SSH (6+ событий за 15 мин)"
   },
   {
+    "title": "LNX - Подозрительное закрепление через shell startup files",
+    "description": "Команда shell, редактора или интерпретатора одновременно упоминает startup-файл (.bashrc, .zshrc, .profile, /etc/profile и аналоги) и загрузку/выполнение кода (curl, wget, base64, nc, socat, LD_PRELOAD, DYLD_INSERT_LIBRARIES). Любое обычное редактирование .bashrc не вызывает событие. Правило видит только командную строку EXECVE; изменения файлов без таких маркеров требуют отдельного file integrity monitoring. Уведомления включены 13.12.2026 по штатным каналам Linux-детектов.\nMITRE ATT&CK. Тактика: Persistence. Техника: T1546.004 Unix Shell Configuration Modification.",
+    "priority": 2,
+    "alert": true,
+    "config": {
+      "type": "aggregation-v1",
+      "query": "audit_type:EXECVE AND a0:/(.*\\/)?(sh|bash|zsh|sed|tee|vi|vim|nano|ed|python|python3|perl|ruby|base64)/ AND message:(.bashrc OR .zshrc OR .profile OR /etc/profile OR /etc/bashrc OR /etc/zshrc) AND message:(curl OR wget OR base64 OR nc OR socat OR LD_PRELOAD OR DYLD_INSERT_LIBRARIES) AND NOT auid:4294967295",
+      "query_parameters": [],
+      "filters": [],
+      "streams": [
+        "6aafbd5619d17c02a62559a4"
+      ],
+      "stream_categories": [],
+      "group_by": [],
+      "series": [],
+      "conditions": {
+        "expression": null
+      },
+      "search_within_ms": 300000,
+      "execute_every_ms": 300000,
+      "use_cron_scheduling": false,
+      "cron_expression": null,
+      "cron_timezone": null,
+      "event_limit": 100
+    },
+    "field_spec": {
+      "audit_user": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.auid_decoded}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "command": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.a0}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "host": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.source}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_tactic": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "Persistence",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_technique": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1546.004 Unix Shell Configuration Modification",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_techniques": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1546.004",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      }
+    },
+    "key_spec": [
+      "host"
+    ],
+    "notification_settings": {
+      "grace_period_ms": 0,
+      "backlog_size": 5
+    },
+    "notifications": [
+      {
+        "notification_id": "6af1cf9b61b983feab6b8a3a",
+        "notification_parameters": null
+      },
+      {
+        "notification_id": "6ace4abfa68bf21dfabba04d",
+        "notification_parameters": null
+      }
+    ],
+    "storage": [
+      {
+        "type": "persist-to-streams-v1",
+        "streams": [
+          "000000000000000000000002"
+        ]
+      }
+    ],
+    "tags": [
+      "detection",
+      "linux"
+    ]
+  },
+  {
     "alert": true,
     "config": {
       "type": "aggregation-v1",
@@ -6013,6 +6508,148 @@
       "low"
     ],
     "title": "LNX - Ручная смена системного времени"
+  },
+  {
+    "title": "LNX - Серия разных discovery-команд на хосте (4+ за 5 мин)",
+    "description": "Не менее четырёх разных непосредственно запущенных discovery-команд на одном хосте за пять минут: id, whoami, groups, ip, hostname, ss, netstat, ps, getent, find или ls. Группировка по source: у EXECVE в текущей телеметрии нет auid, поэтому это серия на хосте, а не доказанная серия одной пользовательской сессии. Команды внутри sudo/shell без отдельного EXECVE в cardinality не попадают. Уведомления включены 13.12.2026 по штатным каналам Linux-детектов.\nMITRE ATT&CK. Тактика: Discovery. Техники: T1016, T1057, T1069, T1083.",
+    "priority": 3,
+    "alert": true,
+    "config": {
+      "type": "aggregation-v1",
+      "query": "audit_type:EXECVE AND a0:/(.*\\/)?(id|whoami|groups|ip|hostname|ss|netstat|ps|getent|find|ls)/ AND NOT auid:4294967295",
+      "query_parameters": [],
+      "filters": [],
+      "streams": [
+        "6aafbd5619d17c02a62559a4"
+      ],
+      "stream_categories": [],
+      "group_by": [
+        "source"
+      ],
+      "series": [
+        {
+          "type": "card",
+          "id": "card-a0",
+          "field": "a0"
+        }
+      ],
+      "conditions": {
+        "expression": {
+          "expr": ">=",
+          "left": {
+            "expr": "number-ref",
+            "ref": "card-a0"
+          },
+          "right": {
+            "expr": "number",
+            "value": 4.0
+          }
+        }
+      },
+      "search_within_ms": 300000,
+      "execute_every_ms": 300000,
+      "use_cron_scheduling": false,
+      "cron_expression": null,
+      "cron_timezone": null,
+      "event_limit": 100
+    },
+    "field_spec": {
+      "audit_user": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.auid_decoded}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "command": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.a0}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "host": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "${source.source}",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_tactic": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "Discovery",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_technique": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1016 System Network Configuration Discovery",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      },
+      "mitre_techniques": {
+        "data_type": "string",
+        "providers": [
+          {
+            "type": "template-v1",
+            "template": "T1016, T1057, T1069, T1083",
+            "require_values": false,
+            "exclude_empty_fields": true
+          }
+        ]
+      }
+    },
+    "key_spec": [
+      "host"
+    ],
+    "notification_settings": {
+      "grace_period_ms": 0,
+      "backlog_size": 5
+    },
+    "notifications": [
+      {
+        "notification_id": "6af1cf9b61b983feab6b8a3a",
+        "notification_parameters": null
+      },
+      {
+        "notification_id": "6ace4abfa68bf21dfabba04d",
+        "notification_parameters": null
+      }
+    ],
+    "storage": [
+      {
+        "type": "persist-to-streams-v1",
+        "streams": [
+          "000000000000000000000002"
+        ]
+      }
+    ],
+    "tags": [
+      "detection",
+      "linux"
+    ]
   },
   {
     "alert": true,
